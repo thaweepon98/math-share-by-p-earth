@@ -358,7 +358,7 @@ input[type=range]{ accent-color:var(--primary); }
         <div class="row">
           <button class="btn" id="m-apply" onclick="M.apply()">ใช้ตัวเลขนี้</button>
           <button class="btn ghost" onclick="M.reset()">กลับเลขตามแผน</button>
-          <span class="hint">น้ำหวาน 1-4 ถ้วย · น้ำเปล่าต้องหารด้วยน้ำหวานลงตัว · รวมไม่เกิน 20 ถ้วยต่อเหยือก</span>
+          <span class="hint">น้ำหวาน 1-4 ถ้วย · น้ำหวานหรือน้ำเปล่าต้องเท่ากันหนึ่งอย่าง · รวมไม่เกิน 20 ถ้วยต่อเหยือก</span>
         </div>
       </details>
     </div>
@@ -480,22 +480,23 @@ const conc = j => j.s / (j.s + j.w);
 const tintOf = (j, other) => 0.95 * conc(j) / Math.max(conc(j), conc(other));
 
 /* ───────── แท็บ ① ความหมายของอัตราส่วน (แผนที่ 1) ───────── */
-const PLAN1 = { A: { s: 2, w: 6 }, B: { s: 3, w: 12 } };
+const PLAN1 = { A: { s: 1, w: 3 }, B: { s: 1, w: 5 } };   // มติ grill 2026-12-20: น้ำหวานเท่ากัน อ่านอัตราส่วนแล้วตอบได้ (เทียบตอนน้ำหวานไม่เท่ากัน = แผน 3)
 const M = {
   i: 0, nums: JSON.parse(JSON.stringify(PLAN1)), draft: JSON.parse(JSON.stringify(PLAN1)), jugs: null,
   scenes() {
-    const A = this.nums.A, B = this.nums.B, ka = A.w / A.s, kb = B.w / B.s, win = sweeter(A, B);
-    const more = A.s === B.s ? null : (A.s > B.s ? 'A' : 'B');
-    let verdict, note = '', joke = '';
-    if (win === '=') {
-      verdict = 'หวานเท่ากัน';
-      note = `เพราะน้ำหวาน 1 ถ้วย คู่กับน้ำเปล่า ${ka} ถ้วย เท่ากันทั้งสองเหยือก`;
+    const A = this.nums.A, B = this.nums.B, win = sweeter(A, B);
+    const sameS = A.s === B.s;
+    let verdict, note;
+    if (win === '=') { verdict = 'หวานเท่ากัน'; note = 'เพราะน้ำหวานเท่ากัน และน้ำเปล่าก็เท่ากัน'; }
+    else if (sameS) {
+      verdict = `เหยือก ${win} หวานกว่า`;
+      note = `เพราะน้ำหวานเท่ากัน (${A.s} ถ้วย) แต่เหยือก ${win} ใส่น้ำเปล่าน้อยกว่า น้ำหวานจึงถูกเจือจางน้อยกว่า`;
     } else {
-      const lo = win, hi = win === 'A' ? 'B' : 'A', kl = Math.min(ka, kb), kh = Math.max(ka, kb);
-      verdict = `เหยือก ${lo} หวานกว่า`;
-      note = `เพราะน้ำหวาน 1 ถ้วย ถูกเจือจางด้วยน้ำเปล่าน้อยกว่า (${kl} ถ้วย เทียบกับ ${kh} ถ้วย)`;
-      if (more && more !== win) joke = `เหยือก ${more} ใส่น้ำหวานเยอะกว่าก็จริง แต่โดนน้ำเปล่าตามไปเจือจางจนจืด เหมือนชาเย็นที่ใส่น้ำแข็งจนล้นแก้ว`;
+      verdict = `เหยือก ${win} หวานกว่า`;
+      note = `เพราะน้ำเปล่าเท่ากัน (${A.w} ถ้วย) แต่เหยือก ${win} ใส่น้ำหวานมากกว่า`;
     }
+    const same = sameS ? `น้ำหวานเท่ากัน (${A.s} ถ้วย)` : `น้ำเปล่าเท่ากัน (${A.w} ถ้วย)`;
+    const diff = sameS ? `น้ำเปล่า (A ${A.w} ถ้วย · B ${B.w} ถ้วย)` : `น้ำหวาน (A ${A.s} ถ้วย · B ${B.s} ถ้วย)`;
     const blocks = (n, cls, t) => Array.from({ length: n }, () => `<span class="lb ${cls}">${t || ''}</span>`).join('');
     const life = (id, name, desc, pic, key, ans) =>
       `<div class="life-card"><div class="life-name">${name}</div><div class="life-desc">${desc}</div>` +
@@ -513,18 +514,15 @@ const M = {
       `</div>`;
     return [
       { title: 'อัตราส่วนรอบตัว', intro: true, q: intro },
-      { title: 'ทบทวนการหาร', only: 'A', grouped: false,
-        q: qBox(`If ${A.w} cups of water are shared equally among ${A.s} cup${A.s > 1 ? 's' : ''} of syrup, how many cups of water does each cup of syrup get?`,
-          `ถ้าแบ่งน้ำเปล่า ${A.w} ถ้วย ให้น้ำหวาน ${A.s} ถ้วยเท่า ๆ กัน น้ำหวานแต่ละถ้วยจะได้น้ำเปล่ากี่ถ้วย`,
-          `${A.w} ÷ ${A.s} = ${ka} ถ้วย`, 'm-a0') },
-      { title: 'ดูแถบของทั้งสองเหยือก แล้วลองจับกลุ่ม', grouped: null, q: '' },
-      { title: 'จับกลุ่มแล้ว นับน้ำเปล่า', grouped: true, labelsOn: 'm-a2',
-        q: qBox('For 1 cup of syrup, how many cups of water are in jug A? In jug B?',
-          'น้ำหวาน 1 ถ้วย คู่กับน้ำเปล่ากี่ถ้วย ในเหยือก A และเหยือก B',
-          `เหยือก A ${ka} ถ้วย &nbsp;·&nbsp; เหยือก B ${kb} ถ้วย`, 'm-a2') },
-      { title: 'สรุปว่าเหยือกไหนหวานกว่า', grouped: true, labels: true, tintOn: 'm-a3',
-        q: qBox('So, which jug is sweeter?', 'สรุปว่าเหยือกไหนหวานกว่า',
-          `${verdict}<span class="note">${note}</span>${joke ? `<span class="joke">${joke}</span>` : ''}`, 'm-a3') }
+      { title: 'เขียนอัตราส่วนของแต่ละเหยือก', grouped: false,
+        q: qBox('Write the ratio of syrup to water for each jug.', 'เขียนอัตราส่วนของน้ำหวานต่อน้ำเปล่าของแต่ละเหยือก',
+          `เหยือก A ${A.s} : ${A.w} &nbsp;·&nbsp; เหยือก B ${B.s} : ${B.w}`, 'm-a1') },
+      { title: 'อะไรเหมือน อะไรต่าง', grouped: false,
+        q: qBox('What is the same in both jugs? What is different?', 'ทั้งสองเหยือกมีอะไรเหมือนกัน และอะไรต่างกัน',
+          `เหมือนกันที่${same} &nbsp;·&nbsp; ต่างกันที่${diff}`, 'm-a2') },
+      { title: 'เหยือกไหนหวานกว่า', grouped: false, tintOn: 'm-a3',
+        q: qBox('Which jug is sweeter? Why?', 'เหยือกไหนหวานกว่า เพราะอะไร',
+          `${verdict}<span class="note">${note}</span><span class="note">ถ้าน้ำหวานไม่เท่ากันและน้ำเปล่าก็ไม่เท่ากัน จะเทียบอย่างไร? เก็บไว้เป็นคดีของแผนที่ 3</span>`, 'm-a3') }
     ];
   },
   build() {
@@ -554,7 +552,7 @@ const M = {
     const lab = !!sc.labels;
     J.A.bar.showLabel(lab); J.B.bar.showLabel(lab);
     J.A.tint(null); J.B.tint(null);
-    document.getElementById('m-group-row').style.display = sc.grouped === null && !sc.intro ? '' : 'none';
+    document.getElementById('m-group-row').style.display = 'none';   // แผนใหม่ไม่จับกลุ่ม (2026-12-20)
     this.syncGroupBtn();
     document.getElementById('m-q').innerHTML = sc.q;
   },
@@ -579,13 +577,14 @@ const M = {
   bump(j, f, d) { const v = this.draft[j][f] + d; if (v < 1 || v > 19) return; this.draft[j][f] = v; document.getElementById(`m-${j}${f}`).textContent = v; this.check(); },
   check() {
     let msg = '';
+    const A = this.draft.A, B = this.draft.B;
     for (const j of ['A', 'B']) {
       const { s, w } = this.draft[j];
       if (s > 4) msg = `เหยือก ${j}: น้ำหวานใส่ได้ไม่เกิน 4 ถ้วย`;
-      else if (w % s) msg = `เหยือก ${j}: น้ำเปล่า ${w} ถ้วย แบ่งให้น้ำหวาน ${s} ถ้วยเท่า ๆ กันไม่ลงตัว`;
       else if (s + w > 20) msg = `เหยือก ${j}: รวม ${s + w} ถ้วย เกิน 20 ถ้วย`;
       if (msg) break;
     }
+    if (!msg && A.s !== B.s && A.w !== B.w) msg = 'น้ำหวานหรือน้ำเปล่าต้องเท่ากันหนึ่งอย่าง จึงอ่านอัตราส่วนแล้วตอบได้ (ถ้าไม่เท่ากันทั้งคู่ เป็นเรื่องของแผนที่ 3)';
     document.getElementById('m-warn').textContent = msg;
     document.getElementById('m-apply').disabled = !!msg;
     return !msg;
@@ -605,9 +604,14 @@ window.onReveal = function (id) {
 const GAME = {
   meaning: {
     name: '① ความหมายของอัตราส่วน', prompt: 'เหยือกไหนหวานกว่า?',
-    items: [  // [A น้ำหวาน, A น้ำเปล่า, B น้ำหวาน, B น้ำเปล่า] — Earth ตรวจแล้วค่อยใช้จริง
-      [1, 2, 1, 3], [2, 4, 3, 9], [4, 8, 1, 1], [3, 12, 2, 6],
-      [2, 6, 3, 6], [1, 5, 2, 12], [2, 2, 4, 8], [1, 4, 4, 8]
+    // มติ grill 2026-12-20: แผน 1 ไม่เปรียบเทียบอัตราส่วน → เหยือกต้องน้ำหวานหรือน้ำเปล่าเท่ากัน + ข้อ "เขียนแบบไหนถูก"
+    // (ชุดเดิมที่น้ำหวานไม่เท่ากัน [1,2,1,3] [2,4,3,9] [4,8,1,1] [3,12,2,6] [2,6,3,6] [1,5,2,12] [2,2,4,8] [1,4,4,8] เก็บไว้ใช้เกมเรื่อง ③)
+    items: [  // เหยือก = [A น้ำหวาน, A น้ำเปล่า, B น้ำหวาน, B น้ำเปล่า] · เขียน = { text, ask, A, B, ans, why }
+      [2, 5, 2, 7], [1, 6, 1, 4], [3, 4, 1, 4], [2, 6, 4, 6],
+      { text: 'ปากกาด้ามละ 8 บาท', ask: 'จำนวนปากกาต่อราคา', A: '8 : 1', B: '1 ด้าม : 8 บาท', ans: 'B', why: 'ด้ามละ 8 บาท = ปากกา 1 ด้าม ราคา 8 บาท · ปากกามาก่อน จึงเป็น 1 : 8' },
+      { text: 'ห้องนี้มีนักเรียนชาย 15 คน นักเรียนหญิง 20 คน', ask: 'นักเรียนหญิงต่อนักเรียนชาย', A: '20 : 15', B: '15 : 20', ans: 'A', why: 'โจทย์ถาม หญิง ต่อ ชาย จำนวนหญิงจึงมาก่อน' },
+      { text: 'ในถุงมีลูกแก้วสีแดง 4 ลูก สีฟ้า 6 ลูก', ask: 'ลูกแก้วสีแดงต่อลูกแก้วทั้งหมด', A: '4 : 6', B: '4 : 10', ans: 'B', why: 'ทั้งหมด = 4 + 6 = 10 ลูก · 4 : 6 คือ แดงต่อฟ้า' },
+      { text: 'รถตู้ 1 คัน นั่งได้ 12 คน', ask: 'จำนวนคนต่อจำนวนรถตู้', A: '12 : 1', B: '1 : 12', ans: 'A', why: 'โจทย์ถาม คน ต่อ รถตู้ จำนวนคนจึงมาก่อน' }
     ]
   }
 };
@@ -635,28 +639,43 @@ const G = {
     clearInterval(this.timer);
     if (this.i >= this.q.length) return this.end();
     const { k, it } = this.q[this.i];
+    this.revealed = false; this.paused = false; this.t = SECS;
+    if (!Array.isArray(it)) return this.showWrite(k, it);
     const A = { s: it[0], w: it[1] }, B = { s: it[2], w: it[3] };
     this.cur = { A, B, win: sweeter(A, B) };
-    this.revealed = false; this.paused = false; this.t = SECS;
     const card = (n, j) => `<div class="g-card" id="g-${n}"><div class="g-letter">${n}</div>` +
       `<div class="g-amt">น้ำหวาน <b>${j.s}</b> ถ้วย · น้ำเปล่า <b>${j.w}</b> ถ้วย</div><div class="g-bar"></div>` +
-      `<div class="g-why">น้ำหวาน 1 ถ้วย : น้ำเปล่า ${j.w / j.s} ถ้วย</div></div>`;
-    document.getElementById('g-box').innerHTML =
-      `<div class="g-top"><span class="g-count">ข้อ ${this.i + 1} / ${this.q.length} · ${GAME[k].name}</span>` +
-      `<div class="g-timer" id="g-timer"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--border)" stroke-width="8"/>` +
-      `<circle id="g-ring" cx="42" cy="42" r="36" fill="none" stroke="var(--syrup)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0"/></svg>` +
-      `<div class="t-num" id="g-num">${SECS}</div></div></div>` +
+      `<div class="g-why">น้ำหวาน : น้ำเปล่า = ${j.s} : ${j.w}</div></div>`;
+    document.getElementById('g-box').innerHTML = this.top(k) +
       `<div class="g-prompt">${GAME[k].prompt}</div>` +
-      `<div class="g-cards" id="g-cards">${card('A', A)}${card('B', B)}</div>` +
-      `<div class="g-msg" id="g-msg"></div>` +
-      `<div class="row g-ctrl"><button class="btn ghost" id="g-pause" onclick="G.pause()">⏸ หยุดเวลา</button>` +
-      `<button class="btn" id="g-reveal" onclick="G.reveal()">เฉลย</button>` +
-      `<button class="btn" id="g-next" onclick="G.next()" style="display:none">${this.i + 1 < this.q.length ? 'ข้อต่อไป ▶' : 'จบเกม ▶'}</button></div>`;
+      `<div class="g-cards" id="g-cards">${card('A', A)}${card('B', B)}</div>` + this.ctrl();
     this.bars = {
       A: jugBar(document.querySelector('#g-A .g-bar'), A.s, A.w, { max: 30, label: false }),
       B: jugBar(document.querySelector('#g-B .g-bar'), B.s, B.w, { max: 30, label: false })
     };
     pairBars(this.bars.A, this.bars.B);
+    this.timer = setInterval(() => this.tick(), 1000);
+  },
+  top(k) {
+    return `<div class="g-top"><span class="g-count">ข้อ ${this.i + 1} / ${this.q.length} · ${GAME[k].name}</span>` +
+      `<div class="g-timer" id="g-timer"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--border)" stroke-width="8"/>` +
+      `<circle id="g-ring" cx="42" cy="42" r="36" fill="none" stroke="var(--syrup)" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0"/></svg>` +
+      `<div class="t-num" id="g-num">${SECS}</div></div></div>`;
+  },
+  ctrl() {
+    return `<div class="g-msg" id="g-msg"></div>` +
+      `<div class="row g-ctrl"><button class="btn ghost" id="g-pause" onclick="G.pause()">⏸ หยุดเวลา</button>` +
+      `<button class="btn" id="g-reveal" onclick="G.reveal()">เฉลย</button>` +
+      `<button class="btn" id="g-next" onclick="G.next()" style="display:none">${this.i + 1 < this.q.length ? 'ข้อต่อไป ▶' : 'จบเกม ▶'}</button></div>`;
+  },
+  /* ข้อ "เขียนแบบไหนถูก": ข้อความ + คำถาม แล้วให้เลือกอัตราส่วน A หรือ B */
+  showWrite(k, it) {
+    this.cur = { write: it };
+    const card = n => `<div class="g-card" id="g-${n}"><div class="g-letter">${n}</div>` +
+      `<div class="g-amt" style="font-size:2rem"><b>${it[n]}</b></div><div class="g-why"></div></div>`;
+    document.getElementById('g-box').innerHTML = this.top(k) +
+      `<div class="g-prompt">${it.text}<br><span style="font-size:.8em">อัตราส่วนของ${it.ask} เขียนแบบไหนถูก?</span></div>` +
+      `<div class="g-cards" id="g-cards">${card('A')}${card('B')}</div>` + this.ctrl();
     this.timer = setInterval(() => this.tick(), 1000);
   },
   tick() {
@@ -677,22 +696,18 @@ const G = {
   },
   reveal() {
     this.revealed = true; clearInterval(this.timer);
-    const { A, B, win } = this.cur;
+    const { A, B, win, write } = this.cur;
+    const ans = write ? write.ans : win;
     document.getElementById('g-cards').classList.add('g-reveal');
     ['A', 'B'].forEach(n => {
       const c = document.getElementById('g-' + n);
-      if (win === '=') c.classList.add('win'); else c.classList.add(n === win ? 'win' : 'lose');
-      this.bars[n].setGrouped(true);
+      if (ans === '=') c.classList.add('win'); else c.classList.add(n === ans ? 'win' : 'lose');
     });
-    const ka = A.w / A.s, kb = B.w / B.s;
     let msg;
-    if (win === '=') msg = `หวานเท่ากัน<span class="sub">น้ำหวาน 1 ถ้วย คู่กับน้ำเปล่า ${ka} ถ้วย เท่ากัน</span>`;
-    else {
-      const lo = win, kl = Math.min(ka, kb), kh = Math.max(ka, kb);
-      const more = A.s === B.s ? null : (A.s > B.s ? 'A' : 'B');
-      const trap = more && more !== win ? ` · ${more} ใส่น้ำหวานเยอะกว่า แต่โดนน้ำเปล่าเจือจางมากกว่า` : '';
-      msg = `✓ ${lo} หวานกว่า<span class="sub">น้ำหวาน 1 ถ้วย คู่กับน้ำเปล่าแค่ ${kl} ถ้วย (อีกเหยือก ${kh} ถ้วย)${trap}</span>`;
-    }
+    if (write) msg = `✓ ${ans} ถูก<span class="sub">${write.why}</span>`;
+    else if (win === '=') msg = `หวานเท่ากัน<span class="sub">น้ำหวานและน้ำเปล่าเท่ากันทั้งคู่</span>`;
+    else if (A.s === B.s) msg = `✓ ${win} หวานกว่า<span class="sub">น้ำหวานเท่ากัน (${A.s} ถ้วย) แต่ ${win} ใส่น้ำเปล่าน้อยกว่า</span>`;
+    else msg = `✓ ${win} หวานกว่า<span class="sub">น้ำเปล่าเท่ากัน (${A.w} ถ้วย) แต่ ${win} ใส่น้ำหวานมากกว่า</span>`;
     document.getElementById('g-msg').innerHTML = msg;
     document.getElementById('g-msg').style.color = 'var(--ok)';
     document.getElementById('g-pause').style.display = 'none';
