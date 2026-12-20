@@ -94,6 +94,24 @@
   .q-ans .note { display: block; font-size: 1rem; font-weight: 500; color: var(--text); margin-top: 6px; }
   .joke { display: block; font-size: .98rem; font-weight: 500; color: var(--muted); border: 2px dashed var(--syrup); border-radius: 10px; padding: 8px 14px; margin-top: 10px; }
 
+  /* ── ฉากอัตราส่วนรอบตัว ── */
+  .life { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .life-card { border: 2px solid var(--border); border-radius: 16px; padding: 16px 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+  .life-name { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+  .life-desc { font-size: .98rem; color: var(--muted); line-height: 1.45; min-height: 2.9em; }
+  .life-pic { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; min-height: 92px; }
+  .lb { width: 36px; height: 36px; border-radius: 8px; border: 2px solid #6B7686; display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; }
+  .lb.red { background: #E2463A; border-color: #9E2A21; }
+  .lb.white { background: #fff; }
+  .lb.keeper { background: #F2C230; border-color: #A8840F; border-radius: 50%; }
+  .lb.player { background: #3F8FD9; border-color: #225E96; border-radius: 50%; }
+  .lb.win { background: #2E9E62; border-color: #1C6B40; color: #fff; }
+  .lb.lose { background: #C9CFD8; border-color: #7F8996; color: #3A4350; }
+  .life-key { font-size: .88rem; color: var(--muted); }
+  .life .q-ans { margin-top: 0; font-size: 1.15rem; }
+  .life .btn { align-self: center; }
+  @media (max-width: 900px) { .life { grid-template-columns: 1fr; } }
+
   /* ── สรุป (ซ่อน) ── */
   .sum { display: none; border: 2px solid var(--sum); background: var(--sum-bg); border-radius: 14px; padding: 18px 24px; margin-top: 14px; line-height: 1.9; font-size: 1.12rem; }
   .sum.show { display: block; }
@@ -312,7 +330,7 @@ input[type=range]{ accent-color:var(--primary); }
         <span class="scene-title" id="m-title"></span>
         <div class="dots" id="m-dots"></div>
       </div>
-      <div class="legend">
+      <div class="legend" id="m-legend">
         <span><i class="chip s"></i>= น้ำหวาน 1 ถ้วย</span>
         <span><i class="chip w"></i>= น้ำเปล่า 1 ถ้วย</span>
       </div>
@@ -478,7 +496,23 @@ const M = {
       note = `เพราะน้ำหวาน 1 ถ้วย ถูกเจือจางด้วยน้ำเปล่าน้อยกว่า (${kl} ถ้วย เทียบกับ ${kh} ถ้วย)`;
       if (more && more !== win) joke = `เหยือก ${more} ใส่น้ำหวานเยอะกว่าก็จริง แต่โดนน้ำเปล่าตามไปเจือจางจนจืด เหมือนชาเย็นที่ใส่น้ำแข็งจนล้นแก้ว`;
     }
+    const blocks = (n, cls, t) => Array.from({ length: n }, () => `<span class="lb ${cls}">${t || ''}</span>`).join('');
+    const life = (id, name, desc, pic, key, ans) =>
+      `<div class="life-card"><div class="life-name">${name}</div><div class="life-desc">${desc}</div>` +
+      `<div class="life-pic">${pic}</div><div class="life-key">${key}</div>` +
+      `<button class="btn" onclick="revealAns('${id}', this)">เฉลย</button><div class="q-ans" id="${id}">${ans}</div></div>`;
+    const intro =
+      `<div class="q" style="margin:0 0 16px"><div class="q-en">What is being compared with what?</div><div class="q-th">(แต่ละภาพเทียบอะไรกับอะไร เขียนเป็นอัตราส่วนได้อย่างไร)</div></div>` +
+      `<div class="life">` +
+      life('m-l1', 'ผสมสีโปสเตอร์ชมพู', 'สีแดง 1 ช้อน ผสมสีขาว 3 ช้อน', blocks(1, 'red') + blocks(3, 'white'),
+        'บล็อก 1 อัน = สี 1 ช้อน', 'สีแดง : สีขาว = 1 : 3') +
+      life('m-l2', 'ทีมฟุตบอล', 'ผู้รักษาประตู 1 คน ผู้เล่นอื่น 10 คน', blocks(1, 'keeper') + blocks(10, 'player'),
+        '<span style="color:#A8840F">●</span> ผู้รักษาประตู &nbsp; <span style="color:#225E96">●</span> ผู้เล่นอื่น', 'ผู้รักษาประตู : ผู้เล่นอื่น = 1 : 10') +
+      life('m-l3', 'เกมแข่งของห้องเรา', 'แข่งไป 10 นัด ชนะ 7 นัด แพ้ 3 นัด', blocks(7, 'win', 'ชนะ') + blocks(3, 'lose', 'แพ้'),
+        'บล็อก 1 อัน = 1 นัด', 'ชนะ : แพ้ = 7 : 3') +
+      `</div>`;
     return [
+      { title: 'อัตราส่วนรอบตัว', intro: true, q: intro },
       { title: 'ทบทวนการหาร', only: 'A', grouped: false,
         q: qBox(`If ${A.w} cups of water are shared equally among ${A.s} cup${A.s > 1 ? 's' : ''} of syrup, how many cups of water does each cup of syrup get?`,
           `ถ้าแบ่งน้ำเปล่า ${A.w} ถ้วย ให้น้ำหวาน ${A.s} ถ้วยเท่า ๆ กัน น้ำหวานแต่ละถ้วยจะได้น้ำเปล่ากี่ถ้วย`,
@@ -512,13 +546,15 @@ const M = {
     document.querySelectorAll('#m-dots .dot').forEach((d, j) => d.classList.toggle('on', j === k));
     document.getElementById('m-prev').disabled = k === 0;
     document.getElementById('m-next').disabled = k === this.list.length - 1;
+    ['m-jugs', 'm-legend'].forEach(x => { document.getElementById(x).style.display = sc.intro ? 'none' : ''; });
     J.A.el.classList.toggle('dim', sc.only === 'B');
     J.B.el.classList.toggle('dim', sc.only === 'A');
-    if (sc.grouped !== null) { J.A.bar.setGrouped(sc.grouped); J.B.bar.setGrouped(sc.grouped); }
+    if (sc.grouped !== null) { J.A.bar.setGrouped(!!sc.grouped); J.B.bar.setGrouped(!!sc.grouped); }
+    if (!sc.intro) requestAnimationFrame(layoutAll);   // แถบถูกซ่อนในฉากแรก วัดความกว้างใหม่ตอนโผล่
     const lab = !!sc.labels;
     J.A.bar.showLabel(lab); J.B.bar.showLabel(lab);
     J.A.tint(null); J.B.tint(null);
-    document.getElementById('m-group-row').style.display = sc.grouped === null ? '' : 'none';
+    document.getElementById('m-group-row').style.display = sc.grouped === null && !sc.intro ? '' : 'none';
     this.syncGroupBtn();
     document.getElementById('m-q').innerHTML = sc.q;
   },
@@ -554,8 +590,8 @@ const M = {
     document.getElementById('m-apply').disabled = !!msg;
     return !msg;
   },
-  apply() { if (!this.check()) return; this.nums = JSON.parse(JSON.stringify(this.draft)); this.i = 0; this.build(); },
-  reset() { this.draft = JSON.parse(JSON.stringify(PLAN1)); this.nums = JSON.parse(JSON.stringify(PLAN1)); this.i = 0; this.editUI(); this.build(); }
+  apply() { if (!this.check()) return; this.nums = JSON.parse(JSON.stringify(this.draft)); this.i = 1; this.build();   // ไปฉากเหยือกแรก (ข้ามฉากอัตราส่วนรอบตัว) },
+  reset() { this.draft = JSON.parse(JSON.stringify(PLAN1)); this.nums = JSON.parse(JSON.stringify(PLAN1)); this.i = 1; this.editUI(); this.build(); }
 };
 window.onReveal = function (id) {
   const sc = M.list && M.list[M.i];
