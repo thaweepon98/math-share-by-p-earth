@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- site-icon:start -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='9' fill='%23FFFFFF'/%3E%3Crect x='0.75' y='0.75' width='38.5' height='38.5' rx='8.4' fill='none' stroke='%23B5D4F4' stroke-width='1.5'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30.5 V9.5 H17 C25.5 9.5 25.5 21.5 17 21.5 H10' stroke='%230064E0' stroke-width='4.6'/%3E%3Cpath d='M32.4 6.6 L30.4 12.6' stroke='%23EF9F27' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<!-- site-icon:end -->
+<script id="theme-boot">(function(){var t='light';try{t=localStorage.getItem('siteTheme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการสอน : การดำเนินการพหุนามและการแยกตัวประกอบ ม.4</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1C3B22; --secondary: #FF8A3D; --accent: #68EF3F; --accent-2: #3FA82E; --warning: #FFB347;
+    --bg: #F3F7EC; --card: #FFFFFF; --text: #2D3748; --muted: #718096; --border: #E2E8F0;
+    --shadow: 0 4px 24px rgba(28,59,34,0.10); --radius: 16px;
+    --pos: #047857; --pos-bg: #ECFDF5; --neg: #BE185D; --neg-bg: #FFF4EC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Anuphan', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header { background: linear-gradient(135deg, #1C3B22 0%, #2E5936 100%); color: white; padding: 28px 40px 20px; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+  header h1 { font-size: 2rem; font-weight: 800; letter-spacing: .5px; }
+  header p { font-size: 1rem; opacity: .85; margin-top: 4px; }
+  .back-link { position: absolute; top: 14px; left: 20px; color: white; text-decoration: none; font-size: .85rem; font-weight: 600; opacity: .9; z-index: 2; }
+  .back-link:hover { opacity: 1; text-decoration: underline; }
+  .lang-toggle { position: absolute; top: 14px; right: 20px; background: rgba(255,255,255,.15); color: white; border: 1.5px solid rgba(255,255,255,.5); border-radius: 20px; padding: 5px 14px; font-family: 'Anuphan', sans-serif; font-size: .8rem; font-weight: 700; cursor: pointer; z-index: 2; }
+  .lang-toggle:hover { background: rgba(255,255,255,.28); }
+
+  nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 20px 24px 0; background: white; border-bottom: 3px solid var(--border); }
+  .tab-btn { padding: 10px 18px; border: none; background: transparent; border-radius: 10px 10px 0 0; font-family: 'Anuphan', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .25s; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+  .tab-btn:hover { color: var(--primary); background: #E3F3D8; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #E3F3D8; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  .tab-panel { display: none; animation: fadeIn .35s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 24px; }
+  .card-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .card-title .icon { font-size: 1.5rem; }
+  .intro { font-size: 1.02rem; line-height: 1.8; margin-bottom: 14px; }
+  .box-info { background: #EEF7E6; border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .box-warn { background: #FFF7ED; border-left: 4px solid var(--warning); border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .box-ok   { background: #ECFDF5; border-left: 4px solid var(--accent);  border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .formula { background: linear-gradient(135deg,#1C3B22,#2E5936); color: white; border-radius: 12px; padding: 14px 24px; text-align: center; font-size: 1.3rem; font-weight: 700; margin: 14px 0; letter-spacing: .5px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px; }
+
+  .btn { padding: 10px 24px; background: var(--primary); color: white; border: none; border-radius: 30px; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, opacity .2s; }
+  .btn:hover:not(:disabled) { background: #2E5936; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .btn.ghost:hover:not(:disabled) { background: #E3F3D8; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { padding: 8px 16px; border: 2px solid var(--border); border-radius: 30px; background: #fff; font-family: 'Anuphan', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.wrong { border-color: var(--neg); background: var(--neg-bg); color: var(--neg); }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-weight: 700; line-height: 1; vertical-align: middle; margin: 0 4px; }
+  .frac .num { font-size: 1em; border-bottom: 2.5px solid currentColor; padding-bottom: 2px; min-width: 18px; text-align: center; white-space: nowrap; }
+  .frac .den { font-size: 1em; padding-top: 3px; min-width: 18px; text-align: center; white-space: nowrap; }
+
+  .align { display: grid; grid-template-columns: auto auto auto; justify-content: start; column-gap: .55em; row-gap: 3px; align-items: center; margin: 4px 0; }
+  .align .l { justify-self: end; text-align: right; }
+  .align .m { justify-self: center; font-weight: 700; }
+  .align .r { justify-self: start; }
+  .align .full { grid-column: 1 / -1; }
+
+  .wk-cell { position: relative; background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px 16px 12px 52px; margin-bottom: 12px; line-height: 1.8; }
+  .wk-cell.fresh { animation: rowIn .5s ease; }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .wk-cell .stepno { position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: .85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+  /* พจน์กำลังเดียวกันติดสีเดียวกันเพื่อให้เห็นว่ารวมกลุ่มกัน */
+  .g0 { background: #DBEAFE; color: #1E40AF; border-radius: 5px; padding: 0 4px; }
+  .g1 { background: #FDE68A; color: #92400E; border-radius: 5px; padding: 0 4px; }
+  .g2 { background: #FBCFE8; color: #9D174D; border-radius: 5px; padding: 0 4px; }
+  .g3 { background: #D9F99D; color: #3F6212; border-radius: 5px; padding: 0 4px; }
+
+  svg.diag { display: block; width: 100%; max-width: 460px; height: auto; margin: 10px auto; }
+  /* ลูกศรกระจาย: วัดตำแหน่งจริงจาก DOM แล้วค่อยวาด svg ทับ จึงตรงกับตัวอักษรเป๊ะไม่ว่าจอกว้างแค่ไหน */
+  .dist-wrap { position: relative; display: inline-block; font-size: 1.2rem; font-weight: 800; padding: 30px 4px 2px; color: var(--text); }
+  .dist-wrap .dt { display: inline-block; }
+  .dist-wrap .dt.active { color: var(--secondary); }
+  .dist-wrap .dt.dim { opacity: .32; }
+  .slider-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+  .slider-row b { min-width: 34px; }
+  input[type=range] { accent-color: var(--primary); width: min(320px, 100%); }
+  .slider-val { font-weight: 800; color: var(--primary); font-size: 1.1rem; min-width: 44px; }
+  .err-msg { color: var(--neg); font-weight: 600; font-size: .95rem; min-height: 22px; margin-top: 4px; }
+
+  /* วงกลมตัวเลขจับคู่ตัวประกอบ (สไตล์ลูกศร/วงกลมลายมือ) */
+  .numcircle { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 6px; border-radius: 19px; border: 2.5px solid var(--border); font-weight: 800; font-size: 1.05rem; background: #fff; color: var(--text); }
+  .numcircle.hit { border-color: #3F6212; color: #3F6212; background: #ECFDF0; }
+  .numcircle.sel { border-color: var(--primary); background: #E3F3D8; }
+  .numcircle.wrong { border-color: var(--neg); color: var(--neg); background: var(--neg-bg); }
+  .numcircle.c-green { border-color: #3F6212; color: #3F6212; background: #ECFDF0; }
+  .numcircle.c-purple { border-color: #7C3AED; color: #5B21B6; background: #F5F3FF; }
+  /* ต้นไม้ตัวประกอบ: เขียนพหุนาม แล้วคู่ตัวเลขห้อยใต้พจน์ที่ถูกแตก (ตำแหน่งวัดจาก DOM ใน layoutFtrees) */
+  /* overflow-anchor: none กัน Chrome เลื่อนจอชดเชยตอนความสูงการ์ดเปลี่ยน ซึ่งทำให้ตำแหน่งที่วัดไว้ก่อนหน้ากลายเป็นค่าเก่า (ดูสาเหตุจริงใน layoutFtrees) */
+  .ftree { position: relative; margin: 16px 0 10px 8px; width: fit-content; max-width: 100%; overflow-anchor: none; }
+  .ft-poly { display: flex; gap: .35em; align-items: baseline; font-size: 1.35rem; font-weight: 800; white-space: nowrap; }
+  .ft-cols { position: relative; }
+  .ft-col { position: absolute; top: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .ft-row { position: relative; display: flex; gap: 6px; background: none; border: none; padding: 0; font: inherit; }
+  button.ft-row { cursor: pointer; }
+  button.ft-row:hover .numcircle { border-color: var(--primary); }
+  .ft-row.dim { opacity: .35; }
+  .ft-notes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .ft-note { white-space: nowrap; font-weight: 700; font-size: .95rem; }
+  .ft-note.hit { color: #047857; }
+  .ft-note.wrong { color: var(--neg); }
+  .ft-sum { font-weight: 700; margin-top: 2px; }
+  /* แถบทดลอง: คู่หน้า + คู่หลังที่ลองแล้วผิด พร้อมเส้นจับคู่/ผลคูณ ใต้แผนภาพหลัก */
+  .ft-trial { position: relative; margin: 14px 0 4px; padding-top: 2px; overflow-anchor: none; }
+  .ft-trial-row { display: flex; gap: 44px; margin: 4px 0 66px; align-items: center; }
+  /* ชิ้นส่วนตอนดึงตัวร่วม: ส้ม = ชิ้นร่วมทุกพจน์มี, ฟ้า = ชิ้นที่เหลือ */
+  /* ภาพเคลื่อนไหวกำลังสองสมบูรณ์ */
+  svg.sq-anim [data-sq] { transition: transform .9s ease, fill .6s, stroke .6s, stroke-width .6s, opacity .6s; }
+  svg.sq-anim.sq-instant [data-sq] { transition: none !important; }
+  .sq-eq { text-align: center; font-size: 1.25rem; font-weight: 800; color: var(--primary); margin: 6px 0 4px; min-height: 5.6em; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .pc { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 32px; padding: 0 6px; border-radius: 9px; font-weight: 800; font-size: 1.05rem; }
+  .pc.com { background: #FFEDD5; border: 2.5px solid #F97316; color: #9A3412; }
+  .pc.rest { background: #DBEAFE; border: 2.5px solid #2563EB; color: #1E40AF; }
+  .pc-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 800; font-size: 1.1rem; margin: 8px 0; }
+  .pc-row .pc-label { min-width: 52px; text-align: right; }
+  /* ดึงตัวร่วมออกหน้าวงเล็บ: แถวบนกระจาย [3x²]∙(x)+[3x²]∙(2) แถวล่างรวมเป็น [3x²]( (x)+(2) ) ลูกศรวัดจาก DOM (drawPullOut) */
+  .pullout { position: relative; padding: 4px 4px 40px; overflow-anchor: none; }
+  .po-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 800; font-size: 1.1rem; }
+  .po-row + .po-row { margin-top: 48px; }
+
+  .pascal { display: flex; justify-content: center; gap: 30px; margin: 18px 0; flex-wrap: wrap; }
+  .pterm { text-align: center; }
+  .pterm .co { font-size: 1.3rem; font-weight: 800; color: var(--secondary); }
+  .pterm .expr { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+  .pterm .arrows { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+  .quiz-q { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .quiz-opt { padding: 10px 20px; border: 2px solid var(--border); border-radius: 30px; cursor: pointer; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 600; transition: all .2s; background: white; }
+  .quiz-opt:hover { border-color: var(--primary); color: var(--primary); }
+  .quiz-opt.correct { border-color: var(--accent); background: #ECFDF5; color: #047857; }
+  .quiz-opt.wrong { border-color: var(--secondary); background: #FFF4EC; color: #BE185D; }
+  .quiz-feedback { font-weight: 700; font-size: 1rem; min-height: 24px; }
+  .quiz-feedback.ok { color: #047857; }
+  .quiz-feedback.err { color: #BE185D; }
+  .btn-next { margin-top: 10px; padding: 10px 28px; background: var(--primary); color: white; border: none; border-radius: 30px; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .btn-next:hover { background: #142B1A; }
+  .score-badge { display: inline-block; background: linear-gradient(135deg,#68EF3F,#1C3B22); color: white; border-radius: 30px; padding: 6px 20px; font-weight: 700; font-size: 1rem; }
+
+  @media (max-width: 700px) {
+    header h1 { font-size: 1.4rem; }
+    .card { padding: 20px 14px; }
+    .tab-btn { font-size: .85rem; padding: 8px 10px; }
+    .wk-cell { padding-left: 46px; }
+    .pascal { gap: 14px; }
+  }
+/* ── theme:start — สร้างโดย tools/build_lessons.py ห้ามแก้มือ (แก้ที่สคริปต์แล้วรันใหม่) ── */
+/* ธีมชุดเดียวกับหน้าสารบัญ (tools/build_index.py · DESIGN.md หมวด Meta-inspired) — สีของเรื่องอยู่ที่ปกและในตัวบทเรียน กรอบหน้าเป็นสีกลาง */
+:root{ --page:#2E4A8C; }
+:root[data-theme="light"]{
+  --bg:#ffffff; --surface:#ffffff; --card:#ffffff; --panel:#f1f4f7; --raise:#e4e9ee;
+  --text:#1c1e21; --muted:#5d6c7b; --dim:#8595a4; --line:#ced0d4; --line-soft:#dee3e9; --border:#ced0d4;
+  --ink:#000000; --on-ink:#ffffff; --ink-hover:#2b3138; --link:#0064e0; --strong:#1c1e21; --shadow:none;
+  --primary:color-mix(in srgb, var(--page) 86%, #000); --primary-2:color-mix(in srgb, var(--page) 62%, #000);
+  --secondary:#C2540A; --secondary-light:#F2A15F; --accent:#68EF3F; --accent-2:#2E9E3F;
+  --g-x:#E53935; --g-y:#2E9E4F; --g-z:#3949AB; --g-curve:#F07400; --g-curve-fill:rgba(240,116,0,.12);
+  --g-pink:#D81B60; --g-plane:rgba(60,190,200,.28); --g-cone:rgba(153,51,0,.20); --g-cone-line:rgba(153,51,0,.35);
+  --g-blue:#1E66D0; --g-red:#D32F2F; --g-green:#2E9E4F; --g-purple:#7B3FC4; --g-orange:#E8710A; --g-teal:#0F8A80;
+  --g-ring:#FFFFFF;
+}
+:root[data-theme="dark"]{
+  --bg:#0a1317; --surface:#0a1317; --card:#0a1317; --panel:#1c1e21; --raise:#2b3138;
+  --text:#ffffff; --muted:#9aa8b5; --dim:#6b7884; --line:#444950; --line-soft:#32383e; --border:#444950;
+  --ink:#ffffff; --on-ink:#000000; --ink-hover:#d5dbe1; --link:#4da3ff; --strong:#2b3138; --shadow:none;
+  --primary:#8ca3d9; --primary-2:#abbbe3;
+  --secondary:#FFB37A; --secondary-light:#FFD0A8; --accent:#8AF25E; --accent-2:#5BD27E;
+  --g-x:#FF6B6B; --g-y:#5BD27E; --g-z:#8C9BFF; --g-curve:#FFA040; --g-curve-fill:rgba(255,160,64,.16);
+  --g-pink:#FF5C9A; --g-plane:rgba(90,220,230,.26); --g-cone:rgba(255,170,110,.18); --g-cone-line:rgba(255,170,110,.45);
+  --g-blue:#6AA8FF; --g-red:#FF6B6B; --g-green:#5BD27E; --g-purple:#B48CFF; --g-orange:#FFA040; --g-teal:#4FD1C5;
+  --g-ring:#0a1317;
+}
+html{ background:var(--bg); color-scheme:light; }
+html[data-theme="dark"]{ color-scheme:dark; }
+body{ font-family:'Anuphan',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+
+/* หัวหน้า: แผ่นสีอ่อนมุมโค้ง ตัวหนังสือเข้ม + ปกข้างชื่อ (สีของเรื่องอยู่ที่ปก) */
+header{
+  background:var(--panel); color:var(--text); text-align:left; overflow:hidden;
+  display:grid; grid-template-columns:auto 1fr; column-gap:24px; align-items:end;
+  margin:8px 8px 0; padding:74px 32px 28px; border-radius:32px; box-shadow:none;
+}
+header::before, header::after{ display:none !important; }
+header > *:not(.lesson-cover):not(.back-link):not(.lang-toggle):not(.theme-toggle){ grid-column:2; }
+.lesson-cover{ grid-column:1; grid-row:1 / span 6; align-self:end; width:clamp(96px, 11vw, 136px); aspect-ratio:1; border-radius:16px; overflow:hidden; box-shadow:none; }
+.lesson-cover svg{ display:block; width:100%; height:100%; }
+header h1{ font-size:clamp(1.9rem, 4.4vw, 3.2rem); font-weight:500; letter-spacing:0; line-height:1.25; margin:0; color:var(--text); }
+header p{ font-size:1.02rem; opacity:1; margin:8px 0 0; color:var(--muted); line-height:1.55; }
+.back-link{
+  position:absolute; top:16px; left:16px; z-index:2; display:inline-flex; align-items:center; gap:6px;
+  height:38px; padding:0 16px; border-radius:100px; background:var(--surface); color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--line); font-size:.92rem; font-weight:700; opacity:1; text-decoration:none;
+}
+.back-link:hover{ background:var(--raise); opacity:1; text-decoration:none; }
+.lang-toggle, .theme-toggle{
+  position:absolute; top:16px; height:38px; border-radius:100px; font-family:inherit; font-weight:700; font-size:.88rem;
+  cursor:pointer; z-index:2; transition:transform .12s, background .12s;
+}
+.lang-toggle{ right:16px; min-width:64px; padding:0 16px; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); }
+.lang-toggle:hover{ background:var(--ink); border-color:var(--ink); transform:scale(1.04); }
+.theme-toggle{ right:88px; width:38px; padding:0; display:grid; place-items:center; background:var(--surface); color:var(--text); border:1px solid var(--line); }
+.theme-toggle svg{ width:18px; height:18px; }
+.theme-toggle:hover{ background:var(--raise); border-color:var(--line); }
+body > .lang-toggle, body > .theme-toggle{ position:fixed; top:14px; z-index:50; }
+body > .lang-toggle{ right:14px; } body > .theme-toggle{ right:86px; }
+header:not(:has(.back-link)):not(:has(.lang-toggle)){ padding-top:28px; }
+
+/* แถบแท็บ: ชิปขอบบาง ตัวที่เลือก = สีหมึก (ดำ / โหมดมืดขาว) */
+nav{ background:var(--bg); border-bottom:0; padding:16px 16px 8px; gap:8px; box-shadow:none; }
+.tab-btn{
+  font-family:inherit; border:0; margin:0; border-radius:100px; padding:8px 18px;
+  background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--line); font-weight:600; font-size:.95rem;
+}
+.tab-btn:hover{ background:var(--raise); color:var(--text); }
+.tab-btn.active{ background:var(--ink); color:var(--on-ink); box-shadow:none; border-bottom-color:transparent; }
+
+/* การ์ดและกล่อง: พื้นเรียบ ขอบ 1px ไม่มีเงา */
+.card{ background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:none; }
+.card-title{ color:var(--text); font-size:1.2rem; }
+.card-title .icon{ display:none; }
+.desc-text{ color:var(--text); font-size:1rem; }
+.formula, .step.result, .stats{ background:var(--strong) !important; color:#fff; border-radius:16px; letter-spacing:0; }
+.stat .k, .step-tag{ text-transform:none; letter-spacing:0; }
+
+/* ปุ่ม: หลัก = แคปซูลหมึก, รอง = แคปซูลขอบบาง */
+.btn-action{ font-family:inherit; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); border-radius:100px; }
+.btn-action:hover:not(:disabled){ background:var(--ink-hover); border-color:var(--ink-hover); }
+.btn-action.secondary{ background:transparent; color:var(--text); border:1px solid var(--line); }
+.btn-action.secondary:hover:not(:disabled){ background:var(--raise); }
+.mode-btn{ font-family:inherit; border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:100px; }
+.mode-btn:hover{ border-color:var(--text); color:var(--text); }
+.mode-btn.active{ background:var(--ink); border-color:var(--ink); color:var(--on-ink); }
+input[type=range]{ accent-color:var(--primary); }
+
+@media (max-width:600px){
+  header{ margin:0; border-radius:0 0 24px 24px; padding:64px 16px 20px; column-gap:14px; }
+  .lesson-cover{ width:72px; border-radius:12px; }
+  header h1{ font-size:clamp(1.5rem, 7vw, 2rem); }
+  header p{ font-size:.95rem; }
+  .back-link{ top:14px; left:12px; height:36px; padding:0 14px; max-width:calc(100% - 150px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; line-height:36px; }
+  .lang-toggle, .theme-toggle{ top:14px; height:36px; }
+  .lang-toggle{ right:12px; min-width:58px; padding:0 12px; }
+  .theme-toggle{ right:78px; width:36px; }
+  nav{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding:12px 12px 6px; }
+  nav .tab-btn{ flex:0 0 auto; white-space:nowrap; }   /* ชื่อแท็บบรรทัดเดียว ปัดแถบซ้าย-ขวาแทน (ไม่บีบจนตัดคำ) */
+  nav::-webkit-scrollbar{ display:none; }
+}
+/* สีกรอบธีมเก่าที่หน้านี้ฝังไว้เอง → โทเคนธีมใหม่ ทั้ง 2 โหมด (สร้างอัตโนมัติ) */
+:root[data-theme] .box-info{background:var(--panel)}
+:root[data-theme] .btn{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn:hover:not(:disabled){background:var(--ink-hover);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+:root[data-theme] .btn.ghost:hover:not(:disabled){background:var(--raise)}
+:root[data-theme] .chip.active{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .numcircle.sel{background:var(--raise)}
+:root[data-theme] .btn-next{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn-next:hover{background:var(--ink-hover);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .score-badge{background:var(--strong)}
+/* โหมดมืด: สีที่หน้านี้ฝังไว้เอง (สร้างอัตโนมัติ) */
+:root[data-theme="dark"]{--pos:#a8f8e1;--pos-bg:#102a1d;--neg:#f18fb8;--neg-bg:#291a0f}
+:root[data-theme="dark"] .box-warn{background:#281d0f}
+:root[data-theme="dark"] .box-ok{background:#102a1d}
+:root[data-theme="dark"] .chip{background:#171717}
+:root[data-theme="dark"] .wk-cell{background:#171717}
+:root[data-theme="dark"] .wk-cell .stepno{background:var(--strong)}
+:root[data-theme="dark"] .g0{background:#121f30;color:#96abed}
+:root[data-theme="dark"] .g1{background:#51471f;color:#f6bf9d}
+:root[data-theme="dark"] .g2{background:#361428;color:#f09cbe}
+:root[data-theme="dark"] .g3{background:#3b4b1c;color:#d5f1b2}
+:root[data-theme="dark"] .numcircle{background:#171717}
+:root[data-theme="dark"] .numcircle.hit{color:#d5f1b2;background:#102a16}
+:root[data-theme="dark"] .numcircle.c-green{color:#d5f1b2;background:#102a16}
+:root[data-theme="dark"] .numcircle.c-purple{color:#b694ec;background:#120e26}
+:root[data-theme="dark"] .ft-note.hit{color:#a8f8e1}
+:root[data-theme="dark"] .pc.com{background:#322513;color:#f3b19b}
+:root[data-theme="dark"] .pc.rest{background:#121f30;color:#96abed}
+:root[data-theme="dark"] .quiz-opt{background:#171717}
+:root[data-theme="dark"] .quiz-opt.correct{background:#102a1d;color:#a8f8e1}
+:root[data-theme="dark"] .quiz-opt.wrong{background:#291a0f;color:#f18fb8}
+:root[data-theme="dark"] .quiz-feedback.ok{color:#a8f8e1}
+:root[data-theme="dark"] .quiz-feedback.err{color:#f18fb8}
+  /* ═══ ปากกาสี (คู่กับ tools/pen_ink.js · build_lessons.py ใส่ให้ทุกหน้า) — สีปุ่มใช้โทเคน --g-* เปลี่ยนตามโหมดสว่าง/มืดเอง ═══ */
+  #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
+  .pen-bar { position: fixed; right: 18px; bottom: 18px; z-index: 9001; display: flex; align-items: center; gap: 6px; padding: 6px;
+    background: var(--card, #fff); border: 1px solid var(--line, #ced0d4); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.16);
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .pen-bar:not(.open) { padding: 4px; }
+  .pen-tools { display: none; align-items: center; gap: 4px; padding-left: 4px; }
+  .pen-bar.open .pen-tools { display: flex; }
+  .pen-bar button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--text, #1c1e21);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; }
+  .pen-bar button:hover { background: var(--raise, #e4e9ee); }
+  .pen-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pen-bar .pen-main { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-bar .pen-main:hover { background: var(--ink-hover, #2b3138); }
+  .pen-bar .pen-btn.sel { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-sw span { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform .15s; }
+  .pen-sw.sel span { transform: scale(1.12); box-shadow: 0 0 0 2px var(--card, #fff), 0 0 0 4px var(--text, #1c1e21); }
+  .pen-c-red span { background: var(--g-red, #D32F2F); }
+  .pen-c-blue span { background: var(--g-blue, #1E66D0); }
+  .pen-c-green span { background: var(--g-green, #2E9E4F); }
+  .pen-c-yellow span { background: #FFC400; }
+  .pen-c-ink span { background: var(--ink, #000); }
+  .pen-sep { width: 1px; height: 26px; background: var(--line, #ced0d4); margin: 0 4px; }
+  html.pen-on body, html.pen-on body * { cursor: crosshair; }
+  html.pen-on.pen-erase body, html.pen-on.pen-erase body * { cursor: cell; }
+  html.pen-on .pen-bar, html.pen-on .pen-bar * { cursor: pointer; }
+  html.pen-finger { touch-action: none; }
+  html.pen-on body { -webkit-user-select: none; user-select: none; }
+  @media (max-width: 560px) {
+    .pen-bar { right: 8px; bottom: 8px; gap: 2px; }
+    .pen-bar button { width: 32px; height: 32px; }
+    .pen-sw span { width: 19px; height: 19px; }
+    .pen-sep { margin: 0 1px; }
+  }
+  @media print { #penCanvas, .pen-bar { display: none !important; } }
+  /* ═══ END ปากกาสี ═══ */
+/* ── theme:end ── */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="120" height="120" fill="#2E4A8C"/><circle cx="104" cy="108" r="46" fill="#000" fill-opacity=".14"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="32" width="46" height="46" fill="#fff" fill-opacity=".9" stroke-width="2"/><rect x="72" y="32" width="13" height="46" fill="#fff" fill-opacity=".5" stroke-width="2"/><rect x="85" y="32" width="13" height="46" fill="#fff" fill-opacity=".5" stroke-width="2"/><rect x="26" y="78" width="46" height="13" fill="#fff" fill-opacity=".5" stroke-width="2"/><rect x="72" y="78" width="13" height="13" fill="#fff" fill-opacity=".25" stroke-width="2"/><rect x="85" y="78" width="13" height="13" fill="#fff" fill-opacity=".25" stroke-width="2"/><text x="62.0" y="24" font-size="13" font-weight="700" fill="#fff" stroke="none" text-anchor="middle" font-family="Anuphan, system-ui, sans-serif">x+2</text><text x="15" y="65.5" font-size="13" font-weight="700" fill="#fff" stroke="none" text-anchor="middle" font-family="Anuphan, system-ui, sans-serif">x+1</text></g></svg></div>
+  <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button id="langToggle" class="lang-toggle" onclick="toggleLang()">EN</button>
+  <h1 data-th="พหุนามและการแยกตัวประกอบ" data-en="Polynomials & Factoring">พหุนามและการแยกตัวประกอบ</h1>
+  <p data-th="บวก ลบ คูณ • ดึงตัวร่วม • แยกตัวประกอบไขว้ • กำลังสองสมบูรณ์ • สูตร 4 สูตร • ม.4" data-en="Add/subtract/multiply • common factor • cross-method • completing the square • the 4 formulas">บวก ลบ คูณ • ดึงตัวร่วม • แยกตัวประกอบไขว้ • กำลังสองสมบูรณ์ • สูตร 4 สูตร • ม.4</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('op')" data-th="การดำเนินการ" data-en="Operations">การดำเนินการ</button>
+  <button class="tab-btn" onclick="showTab('fac')" data-th="แยกตัวประกอบ" data-en="Factoring">แยกตัวประกอบ</button>
+  <button class="tab-btn" onclick="showTab('sq')" data-th="กำลังสองสมบูรณ์" data-en="Completing the Square">กำลังสองสมบูรณ์</button>
+  <button class="tab-btn" onclick="showTab('form')" data-th="สูตร 4 สูตร" data-en="The 4 Formulas">สูตร 4 สูตร</button>
+  <button class="tab-btn" onclick="showTab('quiz')" data-th="แบบฝึกหัด" data-en="Quiz">แบบฝึกหัด</button>
+</nav>
+
+<main>
+  <section id="tab-op" class="tab-panel active"></section>
+  <section id="tab-fac" class="tab-panel"></section>
+  <section id="tab-sq" class="tab-panel"></section>
+  <section id="tab-form" class="tab-panel"></section>
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span class="icon">🎯</span><span data-th="แบบฝึกหัด — ทดสอบความเข้าใจ" data-en="Quiz — Test Your Understanding">แบบฝึกหัด — ทดสอบความเข้าใจ</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+        <span id="quizProgress" style="color:var(--muted); font-size:1rem;"></span>
+        <span class="score-badge"><span data-th="คะแนน:" data-en="Score:">คะแนน:</span> <span id="quizScore">0</span> / <span id="quizTotal">10</span></span>
+      </div>
+      <div id="quizBox"></div>
+      <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()" style="display:none;" data-th="ข้อต่อไป ▶" data-en="Next ▶">ข้อต่อไป ▶</button>
+        <button class="btn-next" id="btnRetry" onclick="initQuiz()" style="display:none; background:var(--accent);" data-th="เล่นใหม่ 🔄" data-en="Play Again 🔄">เล่นใหม่ 🔄</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ══════════════ ภาษาไทย/อังกฤษ (ค่าใน data-th/data-en ถือเป็น HTML — ดู docs/adr/0002) ══════════════
+const PAGE_TITLE = { th: "สื่อการสอน : การดำเนินการพหุนามและการแยกตัวประกอบ ม.4", en: "Teaching Aid: Polynomial Operations & Factoring" };
+let langMemory = 'th';
+function getLang() { try { return localStorage.getItem('siteLang') || 'th'; } catch (e) { return langMemory; } }
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.title = PAGE_TITLE[lang];
+  document.querySelectorAll('[data-th]').forEach(el => { el.innerHTML = (lang === 'en' && el.dataset.en) ? el.dataset.en : el.dataset.th; });
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'en' ? 'ไทย' : 'EN';
+  if (typeof onLangChange === 'function') onLangChange(lang);
+}
+function toggleLang() {
+  const next = getLang() === 'en' ? 'th' : 'en';
+  langMemory = next;
+  try { localStorage.setItem('siteLang', next); } catch (e) {}
+  applyLang(next);
+}
+function onLangChange() { renderAll(); refreshQuizLang(); }
+function renderAll() { renderOps(); renderFac(); renderSq(); renderForm(); requestAnimationFrame(drawAllArrows); }
+
+// สีมาตรฐาน 3 ขั้นที่ใช้ทุกที่ที่มีการกระจาย/ดึงทีละขั้น (ฟ้า→ส้ม→ม่วง)
+const STEP_COLOR = ['#2563EB', '#EA580C', '#9333EA'];
+// สร้างนิพจน์ (ก)(ข) เป็น <span> รายพจน์ — พจน์ที่กำลังกระจายเน้นสีส้ม(active) ฝั่งตรงข้ามทั้งหมดเป็นเป้าลูกศร (สีเดียวกันหมดตามขั้นที่ระบุ) ฝั่งเดียวกันที่ไม่ใช่ตัวกระจายให้จาง
+function distExpr(leftTerms, rightTerms, activeSide, activeIdx, color) {
+  const mk = (terms, side) => terms.map((t, i) => {
+    const isActive = side === activeSide && i === activeIdx;
+    const isTarget = side !== activeSide;
+    const cls = isActive ? 'dt active' : (isTarget ? 'dt' : 'dt dim');
+    const role = isActive ? 'from' : (isTarget ? 'to' : '');
+    const colorAttr = isTarget && color ? ` data-gcolor="${color}"` : '';
+    return `<span class="${cls}"${role ? ` data-role="${role}"` : ''}${colorAttr}>${t}</span>`;
+  }).join('');
+  return `<div class="dist-wrap" data-arrows>(${mk(leftTerms, 'l')})(${mk(rightTerms, 'r')})</div>`;
+}
+// วัดตำแหน่งพจน์ "ต้นทาง" กับทุกพจน์ "ปลายทาง" จริงจาก DOM แล้ววาดเส้นโค้งลูกศรทับ (แม่นยำไม่ว่าฟอนต์/จอกว้างแค่ไหน)
+function drawDistArrows() {
+  document.querySelectorAll('.dist-wrap[data-arrows]').forEach(wrap => {
+    const from = wrap.querySelector('[data-role="from"]');
+    const tos = [...wrap.querySelectorAll('[data-role="to"]')];
+    wrap.querySelectorAll('.dist-arrows-svg').forEach(e => e.remove());
+    if (!from || !tos.length) return;
+    const wr = wrap.getBoundingClientRect();
+    const fr = from.getBoundingClientRect();
+    const fx = fr.left + fr.width / 2 - wr.left, fy = fr.top - wr.top;
+    const colors = [...new Set(tos.map(t => t.dataset.gcolor || '#FF8A3D'))];
+    let svg = `<svg class="dist-arrows-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none;">
+      <defs>${colors.map(c => `<marker id="distArrow-${c.slice(1)}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="${c}"/></marker>`).join('')}</defs>`;
+    tos.forEach((to, i) => {
+      const tr = to.getBoundingClientRect();
+      const tx = tr.left + tr.width / 2 - wr.left, ty = tr.top - wr.top;
+      const midY = Math.min(fy, ty) - 20 - i * 4;
+      const c = to.dataset.gcolor || '#FF8A3D';
+      svg += `<path d="M${fx},${fy} Q${(fx + tx) / 2},${midY} ${tx},${ty}" fill="none" stroke="${c}" stroke-width="2" marker-end="url(#distArrow-${c.slice(1)})"/>`;
+    });
+    wrap.insertAdjacentHTML('beforeend', svg + '</svg>');
+  });
+}
+// ═══════════════════════ ดึงตัวร่วม: แตกเป็นชิ้นสี แล้วดึงชิ้นร่วมออกหน้าวงเล็บ ═══════════════════════
+// terms: พจน์ตั้งต้น 2 พจน์ (string), common: ตัวร่วมที่ดึงออก (string), rests: พจน์ที่เหลือหลังดึง 2 ตัว (string[])
+function pullOutHtml(terms, common, rests) {
+  const top = `<div class="po-row">
+    <span>${terms[0]}</span><span>${terms[1]}</span><span> = </span>
+    <span class="pc com" data-role="src0">${common}</span><span>·</span><span class="pc rest" data-role="restA0">${rests[0]}</span>
+    <span> + </span>
+    <span class="pc com" data-role="src1">${common}</span><span>·</span><span class="pc rest" data-role="restA1">${rests[1]}</span>
+  </div>`;
+  const bot = `<div class="po-row">
+    <span> = </span><span class="pc com" data-role="dst">${common}</span>
+    <span>( </span><span class="pc rest" data-role="restB0">${rests[0]}</span><span> + </span><span class="pc rest" data-role="restB1">${rests[1]}</span><span> )</span>
+  </div>`;
+  return `<div class="pullout" data-pullout>${top}${bot}</div>`;
+}
+// ลูกศรส้ม 2 เส้น: ตัวร่วมทั้งสองตัวแถวบนบรรจบเป็นตัวเดียวแถวล่าง — ลูกศรฟ้า: พจน์ที่เหลือแต่ละตัวชี้ตรงลงไปยังตัวเดียวกันในวงเล็บ
+function drawPullOut() {
+  document.querySelectorAll('[data-pullout]').forEach(wrap => {
+    wrap.querySelectorAll('.ft-svg').forEach(e => e.remove());
+    const src0 = wrap.querySelector('[data-role="src0"]'), src1 = wrap.querySelector('[data-role="src1"]'), dst = wrap.querySelector('[data-role="dst"]');
+    const rA0 = wrap.querySelector('[data-role="restA0"]'), rA1 = wrap.querySelector('[data-role="restA1"]');
+    const rB0 = wrap.querySelector('[data-role="restB0"]'), rB1 = wrap.querySelector('[data-role="restB1"]');
+    if (!src0 || !dst) return;
+    const wr = wrap.getBoundingClientRect();
+    if (!wr.width) return;
+    const P = el => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2 - wr.left, top: b.top - wr.top, bot: b.bottom - wr.top }; };
+    let svg = `<svg class="ft-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none;">
+      <defs>
+        <marker id="poArrowO" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#F97316"/></marker>
+        <marker id="poArrowB" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="#2563EB"/></marker>
+      </defs>`;
+    [src0, src1].forEach(s => { const S = P(s), D = P(dst);
+      svg += `<path d="M${S.x},${S.bot} Q${(S.x + D.x) / 2},${(S.bot + D.top) / 2 + 16} ${D.x},${D.top}" fill="none" stroke="#F97316" stroke-width="2.5" marker-end="url(#poArrowO)"/>`;
+    });
+    [[rA0, rB0], [rA1, rB1]].forEach(([a, b]) => { if (!a || !b) return; const A = P(a), B = P(b);
+      svg += `<path d="M${A.x},${A.bot} L${B.x},${B.top - 2}" fill="none" stroke="#2563EB" stroke-width="2.5" marker-end="url(#poArrowB)"/>`;
+    });
+    wrap.insertAdjacentHTML('beforeend', svg + '</svg>');
+  });
+}
+function drawAllArrows() { drawDistArrows(); drawPullOut(); layoutFtrees(); drawTrials(); }
+// วาดใหม่เมื่อหน้าจอเปลี่ยนขนาด (debounce) และเมื่อฟอนต์ Sarabun โหลดเสร็จ (โหลดช้ากว่า layout แรกเสมอ ทำให้ตำแหน่งที่วัดไว้ตอนแรกคลาดเคลื่อน)
+let _ftResizeT;
+window.addEventListener('resize', () => { clearTimeout(_ftResizeT); _ftResizeT = setTimeout(drawAllArrows, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAllArrows);
+
+// เข้าแท็บที่มีตัวแสดงขั้นตอนทีไร เริ่มที่ 0 ขั้นเสมอ (ยังไม่เฉลย)
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (['op', 'fac', 'sq', 'form'].includes(id)) { resetWkAll(); renderAll(); }
+}
+
+// ══════════════ ตัวช่วย ══════════════
+const EN = () => getLang() === 'en';
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const T = (th, en) => ({ th, en });
+const tx = v => typeof v === 'string' ? v : v[getLang()];
+const al = rows => `<div class="align">${rows.map(r => Array.isArray(r)
+  ? `<span class="l">${r[0]}</span><span class="m">${r[1]}</span><span class="r">${r[2]}</span>` : `<span class="full">${r}</span>`).join('')}</div>`;
+const P = s => `<div>${s}</div>`;
+const sgn = v => v.toString().replace('-', '−');
+const g = (n, cls) => `<span class="${cls}">${n}</span>`;
+const markChips = btn => btn.parentNode.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', b === btn));
+
+// ═══════════════════════ ตัวแสดงขั้นตอนทีละขั้น (ทุกแท็บใช้ร่วมกัน) ═══════════════════════
+const WK = {};
+const wkShown = {};
+function addWk(key, w) { WK[key] = w; wkShown[key] = 0; }
+function resetWkAll() { Object.keys(WK).forEach(k => wkShown[k] = 0); }
+function wkHtml(key, prev) {
+  const w = WK[key], en = EN(), n = w.steps.length;
+  let h = `<div class="card" id="wk-${key}">
+    <div class="card-title"><span class="icon">✏️</span><span>${tx(w.title)}</span></div>
+    ${w.intro ? `<p class="intro">${tx(w.intro)}</p>` : ''}
+    <div class="formula">${w.prob}</div>`;
+  w.steps.forEach((s, i) => {
+    if (i >= wkShown[key]) return;
+    // ขั้นแรกเขียนโจทย์ตั้งต้นซ้ำก่อนลงมือ (ขั้นถัดไปเห็นสมการก่อนหน้าจากกล่องที่ยังเปิดค้างไว้ด้านบนอยู่แล้ว)
+    const echo = i === 0 ? P('<b>' + w.prob + '</b>') : '';
+    h += `<div class="wk-cell${i >= prev ? ' fresh' : ''}"><span class="stepno">${i + 1}</span>${echo}${tx(s.h)}${s.vis ? `<div>${s.vis()}</div>` : ''}</div>`;
+  });
+  h += `<div class="btn-row">
+      <button class="btn" onclick="wkNext('${key}')" ${wkShown[key] >= n ? 'disabled' : ''}>${en ? 'Next step ▶' : 'ขั้นถัดไป ▶'} (${wkShown[key]}/${n})</button>
+      <button class="btn ghost" onclick="wkAll('${key}')" ${wkShown[key] >= n ? 'disabled' : ''}>${en ? 'Show all' : 'เผยทั้งหมด'}</button>
+      <button class="btn ghost" onclick="wkReset('${key}')" ${wkShown[key] === 0 ? 'disabled' : ''}>${en ? '↺ Reset' : '↺ เริ่มใหม่'}</button>
+    </div></div>`;
+  return h;
+}
+function wkRender(key, prev) { const el = document.getElementById('wk-' + key); if (el) el.outerHTML = wkHtml(key, prev); requestAnimationFrame(drawAllArrows); }
+function wkNext(k) { const p = wkShown[k]; if (wkShown[k] < WK[k].steps.length) wkShown[k]++; wkRender(k, p); }
+function wkAll(k) { const p = wkShown[k]; wkShown[k] = WK[k].steps.length; wkRender(k, p); }
+function wkReset(k) { wkShown[k] = 0; wkRender(k, 0); }
+
+const SEL = { op: 1, fac: 1 };
+function chipRow(kind, labels) {
+  return `<div class="chips">${labels.map((l, i) => `<button class="chip ${SEL[kind] === i + 1 ? 'active' : ''}" onclick="setSel('${kind}', ${i + 1})">${l}</button>`).join('')}</div>`;
+}
+function setSel(kind, n) { SEL[kind] = n; resetWkAll(); renderAll(); }
+
+// ═══════════════════════ TAB 1: การดำเนินการ (บวก ลบ คูณ) ═══════════════════════
+addWk('add1', { title: T('ตัวอย่าง: การบวก', 'Example: addition'), prob: '(2x + 3) + (4x² + 4x + 1)',
+  steps: [
+    { h: T(P('จัดกลุ่มพจน์ที่มีเลขชี้กำลังเดียวกัน (สีเดียวกัน = กลุ่มเดียวกัน)') + al([[g('x²', 'g0'), '→', g('4x²', 'g0') + ' (ไม่มีคู่)'], [g('2x', 'g1') + ' , ' + g('4x', 'g1'), '→', 'กลุ่มเดียวกัน'], [g('3', 'g2') + ' , ' + g('1', 'g2'), '→', 'กลุ่มเดียวกัน']]),
+         P('Group terms with the same exponent (same color = same group)') + al([[g('x²', 'g0'), '→', g('4x²', 'g0') + ' (no partner)'], [g('2x', 'g1') + ' , ' + g('4x', 'g1'), '→', 'same group'], [g('3', 'g2') + ' , ' + g('1', 'g2'), '→', 'same group']])) },
+    { h: T(P('บวกแต่ละกลุ่ม (สัมประสิทธิ์บวกกัน ตัวแปร/เลขชี้กำลังคงเดิม)') + al([['2x + 4x', '=', '6x'], ['3 + 1', '=', '4']]), P('Add each group (add the coefficients, keep the variable/exponent)') + al([['2x + 4x', '=', '6x'], ['3 + 1', '=', '4']])) },
+    { h: T(P('ตอบ: <b>4x² + 6x + 4</b>'), P('Answer: <b>4x² + 6x + 4</b>')) } ] });
+addWk('sub1', { title: T('ตัวอย่าง: การลบ', 'Example: subtraction'), prob: '(4x² + 5x + 3) − (3x + 5)',
+  steps: [
+    { h: T(P('แจกจ่ายเครื่องหมายลบเข้าไปในวงเล็บที่สอง (แต่ละพจน์ในนั้นสลับเครื่องหมาย)') + al([['4x² + 5x + 3', '', ''], ['− 3x − 5', '', '']]), P('Distribute the minus sign into the second bracket (every term flips sign)') + al([['4x² + 5x + 3', '', ''], ['− 3x − 5', '', '']])) },
+    { h: T(P('จัดกลุ่มพจน์ที่มีเลขชี้กำลังเดียวกัน') + al([[g('5x', 'g1') + ' − ' + g('3x', 'g1'), '', ''], [g('3', 'g2') + ' − ' + g('5', 'g2'), '', '']]), P('Group terms with the same exponent') + al([[g('5x', 'g1') + ' − ' + g('3x', 'g1'), '', ''], [g('3', 'g2') + ' − ' + g('5', 'g2'), '', '']])) },
+    { h: T(P('ตอบ: <b>4x² + 2x − 2</b>'), P('Answer: <b>4x² + 2x − 2</b>')) } ] });
+// ═══ ตัวช่วยของ mul1/mul2: แต่ละขั้นกระจาย "สีของขั้นนั้น" เหมือนกันทั้งลูกศรและพจน์ผลลัพธ์ แล้วต่อบรรทัด "=" ให้ยาวขึ้นเรื่อยๆ ทีละขั้น ═══
+const SUP = { 0: '', 1: '', 2: '²', 3: '³', 4: '⁴' };
+const GROUP_SYM = { 0: '☆', 1: '○', 2: '□', 3: '△' };
+// เขียนพจน์เดี่ยว {c,d} เป็นข้อความ เช่น (5,2)→"5x²", (-1,3)→"− x³" (สัมประสิทธิ์ 1 ไม่แสดง) — first: ไม่ใส่เครื่องหมาย + นำหน้า
+function termStr(c, d, first) {
+  const av = Math.abs(c);
+  const varStr = d === 0 ? '' : 'x' + (SUP[d] || '');
+  const coefStr = (av === 1 && d !== 0) ? '' : String(av);
+  const body = coefStr + varStr;
+  return first ? (c < 0 ? '−' : '') + body : (c < 0 ? ' − ' : ' + ') + body;
+}
+function flattenSteps(steps) {
+  const flat = [];
+  steps.forEach((s, si) => s.terms.forEach(t => flat.push({ c: t.c, d: t.d, step: si })));
+  return flat;
+}
+// คืนอาเรย์บรรทัด "=" หนึ่งบรรทัดต่อขั้น ให้แต่ละขั้นดึง[i]ไปต่อท้าย h ของตัวเอง (ของเก่าคงสีเดิม ของใหม่ที่เพิ่งเติมตัวหนา)
+function growSteps(steps, prob) {
+  const flat = flattenSteps(steps);
+  let before = 0;
+  return steps.map(s => {
+    const upto = before + s.terms.length;
+    const html = flat.slice(0, upto).map((t, i) => {
+      const bold = i >= before;
+      return `<span style="color:${STEP_COLOR[t.step]};${bold ? 'font-weight:800' : ''}">${termStr(t.c, t.d, i === 0)}</span>`;
+    }).join('');
+    const line = `<div class="ft-sum" style="margin-top:10px;">${before === 0 ? prob + ' = ' : '= '}${html}</div>`;
+    before = upto;
+    return line;
+  });
+}
+// ขั้นรวมพจน์เหมือนสุดท้าย: พจน์เลขชี้กำลังเดียวกัน (≥2 พจน์) ติดสัญลักษณ์ใต้พจน์ (ตัวหนังสือคงสีของขั้นที่มา) แล้วโชว์บรรทัดรวมทีละกลุ่ม
+function combineStepHtml(steps) {
+  const flat = flattenSteps(steps);
+  const byDeg = {};
+  flat.forEach(t => (byDeg[t.d] = byDeg[t.d] || []).push(t));
+  const groupDegs = Object.keys(byDeg).map(Number).filter(d => byDeg[d].length >= 2).sort((a, b) => b - a);
+  const line = flat.map((t, i) => {
+    // white-space:pre — ไม่งั้นช่องว่างหน้าเครื่องหมาย +/− ถูกตัดทิ้งเมื่ออยู่ใน inline-flex ทำให้ระยะห่างระหว่างพจน์ไม่เท่ากัน
+    const span = `<span style="color:${STEP_COLOR[t.step]};white-space:pre;">${termStr(t.c, t.d, i === 0)}</span>`;
+    if (!groupDegs.includes(t.d)) return span;
+    return `<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;">${span}<span style="font-size:.95em;line-height:1;color:var(--text);">${GROUP_SYM[t.d]}</span></span>`;
+  }).join('');
+  const groupLines = groupDegs.map(d => {
+    const members = byDeg[d];
+    const expr = members.map((t, i) => `<span style="color:${STEP_COLOR[t.step]};">${termStr(t.c, t.d, i === 0)}</span>`).join('');
+    const sum = members.reduce((s, t) => s + t.c, 0);
+    return `<div>${GROUP_SYM[d]} ${d === 0 ? '' : 'x' + (SUP[d] || '')}: ${expr} = <b>${termStr(sum, d, true)}</b></div>`;
+  });
+  const finalTerms = [];
+  Object.keys(byDeg).map(Number).sort((a, b) => b - a).forEach(d => {
+    const sum = byDeg[d].reduce((s, t) => s + t.c, 0);
+    if (sum !== 0) finalTerms.push({ c: sum, d });
+  });
+  const finalLine = finalTerms.map((t, i) => termStr(t.c, t.d, i === 0)).join('');
+  return `<div class="ft-sum">${line}</div>${groupLines.join('')}<div class="ft-sum" style="margin-top:6px;">= <b>${finalLine}</b></div>`;
+}
+
+const MUL1_L = ['2x', '+ 1'], MUL1_R = ['x²', '+ 3x', '+ 2'];
+const MUL1_STEPS = [{ terms: [{ c: 2, d: 3 }, { c: 6, d: 2 }, { c: 4, d: 1 }] }, { terms: [{ c: 1, d: 2 }, { c: 3, d: 1 }, { c: 2, d: 0 }] }];
+const MUL1_GROW = growSteps(MUL1_STEPS, '(2x + 1)(x² + 3x + 2)'), MUL1_COMBINE = combineStepHtml(MUL1_STEPS);
+addWk('mul1', { title: T('ตัวอย่าง: การคูณ (ทวินาม × ไตรนาม)', 'Example: multiplication (binomial × trinomial)'), prob: '(2x + 1)(x² + 3x + 2)',
+  intro: T('แต่ละพจน์ในวงเล็บแรก ต้องคูณกับ<b>ทุกพจน์</b>ในวงเล็บที่สอง — คูณตัวแปรกัน เลขชี้กำลังบวกกัน แต่ละขั้นใช้สีของตัวเอง', 'Every term in the first bracket multiplies <b>every term</b> in the second — variables multiply, exponents add. Each step gets its own color'),
+  steps: [
+    { vis: () => distExpr(MUL1_L, MUL1_R, 'l', 0, STEP_COLOR[0]),
+      h: T(P('กระจาย 2x เข้าไปคูณทุกพจน์') + al([['2x · x²', '=', '2x³'], ['2x · 3x', '=', '6x²'], ['2x · 2', '=', '4x']]) + MUL1_GROW[0],
+           P('Distribute 2x into every term') + al([['2x · x²', '=', '2x³'], ['2x · 3x', '=', '6x²'], ['2x · 2', '=', '4x']]) + MUL1_GROW[0]) },
+    { vis: () => distExpr(MUL1_L, MUL1_R, 'l', 1, STEP_COLOR[1]),
+      h: T(P('กระจาย 1 เข้าไปคูณทุกพจน์') + al([['1 · x²', '=', 'x²'], ['1 · 3x', '=', '3x'], ['1 · 2', '=', '2']]) + MUL1_GROW[1],
+           P('Distribute 1 into every term') + al([['1 · x²', '=', 'x²'], ['1 · 3x', '=', '3x'], ['1 · 2', '=', '2']]) + MUL1_GROW[1]) },
+    { h: T(P('รวมพจน์เหมือน (สัญลักษณ์ใต้พจน์ = เลขชี้กำลังเดียวกัน)') + MUL1_COMBINE, P('Collect like terms (symbol under a term = same exponent)') + MUL1_COMBINE) },
+    { h: T(P('ตอบ: <b>2x³ + 7x² + 7x + 2</b>'), P('Answer: <b>2x³ + 7x² + 7x + 2</b>')) } ] });
+
+const MUL2_L = ['x²', '+ 2x', '+ 1'], MUL2_R = ['x²', '− x', '− 2'];
+const MUL2_STEPS = [{ terms: [{ c: 1, d: 4 }, { c: -1, d: 3 }, { c: -2, d: 2 }] }, { terms: [{ c: 2, d: 3 }, { c: -2, d: 2 }, { c: -4, d: 1 }] }, { terms: [{ c: 1, d: 2 }, { c: -1, d: 1 }, { c: -2, d: 0 }] }];
+const MUL2_GROW = growSteps(MUL2_STEPS, '(x² + 2x + 1)(x² − x − 2)'), MUL2_COMBINE = combineStepHtml(MUL2_STEPS);
+addWk('mul2', { title: T('ตัวอย่าง: การคูณ (ไตรนาม × ไตรนาม)', 'Example: multiplication (trinomial × trinomial)'), prob: '(x² + 2x + 1)(x² − x − 2)',
+  steps: [
+    { vis: () => distExpr(MUL2_L, MUL2_R, 'l', 0, STEP_COLOR[0]),
+      h: T(P('กระจาย x² เข้าไปคูณทุกพจน์') + al([['x² · x²', '=', 'x⁴'], ['x² · (−x)', '=', '−x³'], ['x² · (−2)', '=', '−2x²']]) + MUL2_GROW[0],
+           P('Distribute x² into every term') + al([['x² · x²', '=', 'x⁴'], ['x² · (−x)', '=', '−x³'], ['x² · (−2)', '=', '−2x²']]) + MUL2_GROW[0]) },
+    { vis: () => distExpr(MUL2_L, MUL2_R, 'l', 1, STEP_COLOR[1]),
+      h: T(P('กระจาย 2x เข้าไปคูณทุกพจน์') + al([['2x · x²', '=', '2x³'], ['2x · (−x)', '=', '−2x²'], ['2x · (−2)', '=', '−4x']]) + MUL2_GROW[1],
+           P('Distribute 2x into every term') + al([['2x · x²', '=', '2x³'], ['2x · (−x)', '=', '−2x²'], ['2x · (−2)', '=', '−4x']]) + MUL2_GROW[1]) },
+    { vis: () => distExpr(MUL2_L, MUL2_R, 'l', 2, STEP_COLOR[2]),
+      h: T(P('กระจาย 1 เข้าไปคูณทุกพจน์') + al([['1 · x²', '=', 'x²'], ['1 · (−x)', '=', '−x'], ['1 · (−2)', '=', '−2']]) + MUL2_GROW[2],
+           P('Distribute 1 into every term') + al([['1 · x²', '=', 'x²'], ['1 · (−x)', '=', '−x'], ['1 · (−2)', '=', '−2']]) + MUL2_GROW[2]) },
+    { h: T(P('รวมพจน์เหมือน (สัญลักษณ์ใต้พจน์ = เลขชี้กำลังเดียวกัน)') + MUL2_COMBINE, P('Collect like terms (symbol under a term = same exponent)') + MUL2_COMBINE) },
+    { h: T(P('ตอบ: <b>x⁴ + x³ − 3x² − 5x − 2</b>'), P('Answer: <b>x⁴ + x³ − 3x² − 5x − 2</b>')) } ] });
+function renderOps() {
+  const en = EN();
+  document.getElementById('tab-op').innerHTML = `
+    <div class="card">
+      <div class="card-title"><span class="icon">➕➖✖️</span><span>${en ? 'Add, subtract, multiply — the difference' : 'บวก ลบ คูณ ต่างกันตรงไหน'}</span></div>
+      <div class="intro">
+        <div>${en ? '<b>Add / subtract:</b> only terms with the <u>same exponent</u> combine — add the coefficients, keep the variable' : '<b>บวก / ลบ:</b> รวมกันได้เฉพาะพจน์ที่มี<u>เลขชี้กำลังเดียวกัน</u> — บวกสัมประสิทธิ์ ตัวแปรคงเดิม'}</div>
+        <div>${en ? '<b>Multiply:</b> every term in one bracket multiplies every term in the other — multiply the coefficients, <u>add</u> the exponents' : '<b>คูณ:</b> ทุกพจน์ในวงเล็บหนึ่งคูณกับทุกพจน์ในอีกวงเล็บ — คูณสัมประสิทธิ์ <u>บวก</u>เลขชี้กำลังกัน'}</div>
+      </div>
+      <div class="box-warn"><b>${en ? '⚠️ Common mix-up:' : '⚠️ จุดพลาดบ่อย:'}</b> ${en ? 'x + 2x = 3x (add), but x · 2x = 2x² (multiply) — never the other way around' : 'x + 2x = 3x (บวก) แต่ x · 2x = 2x² (คูณ) — อย่าสลับกัน'}</div>
+      ${chipRow('op', [en ? 'Addition' : 'การบวก', en ? 'Subtraction' : 'การลบ', en ? 'Multiply (2 × 3 terms)' : 'คูณ (2 พจน์ × 3 พจน์)', en ? 'Multiply (3 × 3 terms)' : 'คูณ (3 พจน์ × 3 พจน์)'])}
+    </div>` + wkHtml(['add1', 'sub1', 'mul1', 'mul2'][SEL.op - 1], 0);
+}
+
+// ═══════════════════════ TAB 2: แยกตัวประกอบ ═══════════════════════
+const GCF_PIECES_TH = `<div class="pc-row"><span class="pc-label">3x³</span><span>=</span><span class="pc com">3</span>·<span class="pc com">x</span>·<span class="pc com">x</span>·<span class="pc rest">x</span></div>
+  <div class="pc-row"><span class="pc-label">6x²</span><span>=</span><span class="pc com">3</span>·<span class="pc com">x</span>·<span class="pc com">x</span>·<span class="pc rest">2</span></div>
+  <div style="color:var(--muted); font-size:.9rem; margin-top:2px;">6 = 3 × 2</div>`;
+addWk('gcf1', { title: T('ดึงตัวร่วม', 'Factor out the common factor'), prob: '3x³ + 6x²',
+  intro: T('แตกแต่ละพจน์ออกเป็นชิ้นๆ แล้วดูว่าชิ้นไหนที่ทุกพจน์มีเหมือนกัน (สีส้ม) — นั่นคือตัวร่วม', 'Break each term into pieces and see which pieces every term shares (orange) — that shared piece is the common factor'),
+  steps: [
+    { h: T(P('แตกแต่ละพจน์เป็นชิ้น (ส้ม = ชิ้นที่อาจซ้ำกันได้, ฟ้า = ส่วนที่เหลือของพจน์นั้น)') + GCF_PIECES_TH,
+           P('Break each term into pieces (orange = pieces that may repeat, blue = what is left of that term)') + GCF_PIECES_TH) },
+    { h: T(P('ชิ้นส้มที่ <b>ทุกพจน์มีเหมือนกัน</b> คือตัวร่วม') +
+        `<div class="pc-row"><span class="pc com">3</span>·<span class="pc com">x</span>·<span class="pc com">x</span><span>=</span><span class="pc com" style="min-width:56px;">3x²</span><span style="color:var(--muted); font-weight:400; font-size:.95rem;">← ตัวร่วม</span></div>
+         <div style="color:var(--muted); font-size:.9rem;">ห.ร.ม.(3, 6) = 3, เลขชี้กำลังต่ำสุดของ x ที่มีร่วมกัน = x²</div>`,
+           P('The orange pieces <b>every term shares</b> are the common factor') +
+        `<div class="pc-row"><span class="pc com">3</span>·<span class="pc com">x</span>·<span class="pc com">x</span><span>=</span><span class="pc com" style="min-width:56px;">3x²</span><span style="color:var(--muted); font-weight:400; font-size:.95rem;">← common factor</span></div>
+         <div style="color:var(--muted); font-size:.9rem;">gcd(3, 6) = 3, lowest shared power of x = x²</div>`) },
+    { vis: () => pullOutHtml(['3x³', '+ 6x²'], '3x²', ['x', '2']),
+      h: T(P('ดึง 3x² ออกมาไว้หน้าวงเล็บ — ลูกศรส้มคือตัวร่วมสองก้อนบรรจบเป็นก้อนเดียว ลูกศรฟ้าคือส่วนที่เหลือของแต่ละพจน์ไปอยู่ในวงเล็บ'),
+           P('Pull 3x² out in front of the bracket — orange arrows: the two common-factor pieces merge into one; blue arrows: what remains of each term lands inside the bracket')) },
+    { vis: () => distExpr(['3x²'], ['x', '+ 2'], 'l', 0, '#F97316'),
+      h: T(P('ตรวจคำตอบ: คูณ 3x² กลับเข้าไปในวงเล็บ ต้องได้พจน์ตั้งต้นเป๊ะ') + al([['3x² · x', '=', '3x³'], ['3x² · 2', '=', '6x²']]) + '<div class="box-ok">3x³ + 6x² ✓ เท่ากับโจทย์ตั้งต้น</div>',
+           P('Check: multiply 3x² back into the bracket — must return the original exactly') + al([['3x² · x', '=', '3x³'], ['3x² · 2', '=', '6x²']]) + '<div class="box-ok">3x³ + 6x² ✓ matches the original</div>') },
+    { h: T(P('ตอบ: <b><span style="color:#F97316">3x²</span>(<span style="color:#2563EB">x</span> + <span style="color:#2563EB">2</span>)</b>'), P('Answer: <b><span style="color:#F97316">3x²</span>(<span style="color:#2563EB">x</span> + <span style="color:#2563EB">2</span>)</b>')) } ] });
+// เขียนตัวประกอบของ n ทุกคู่ (ไม่เรียงซ้ำ ไม่นับสลับข้าง) แล้วลองใส่เครื่องหมายตามกฎ เพื่อดูว่าคู่ไหนบวกกันได้ตรงพจน์กลาง
+function divPairsHalf(n) { n = Math.abs(n); const out = []; for (let i = 1; i * i <= n; i++) if (n % i === 0) out.push([i, n / i]); return out; }
+// ตัวประกอบของ a ต้องนับทั้งสองข้าง (สลับ p,q) เพราะ p ผูกกับวงเล็บหน้า q ผูกกับวงเล็บหลัง สลับแล้วได้ผลไขว้ต่างกัน
+function divPairsFull(n) { n = Math.abs(n); const out = []; for (let i = 1; i <= n; i++) if (n % i === 0) out.push([i, n / i]); return out; }
+// คู่ตัวประกอบของ c พร้อมเครื่องหมาย เรียงตัวใหญ่ก่อนแบบที่ครูเขียนมือ ("2 1" แล้ว "−2 −1")
+// bothOrders: ตอน a≠1 ลำดับสำคัญ (ตัวซ้ายคูณกับตัวหน้าซ้าย) จึงต้องมีทั้ง "2 1" และ "1 2" ไม่งั้นเลือกตัวหน้าบางแบบแล้วจะไม่มีคู่หลังที่ถูก
+function backPairs(c, bothOrders) {
+  const out = [];
+  divPairsHalf(c).forEach(([i, j]) => (c >= 0 ? [[j, i], [-j, -i]] : [[j, -i], [-j, i]]).forEach(k => {
+    out.push(k);
+    if (bothOrders && k[0] !== k[1]) out.push([k[1], k[0]]);
+  }));
+  return out;
+}
+// เหมือน backPairs แต่กรองเฉพาะเครื่องหมายที่เลือกไว้แล้ว (sign: 'pp' บวกทั้งคู่ / 'nn' ลบทั้งคู่ / 'pn' ต่างกันทั้งสองแบบ)
+function backPairsForSign(c, sign, bothOrders) {
+  const out = [];
+  divPairsHalf(c).forEach(([i, j]) => {
+    const variants = sign === 'pp' ? [[j, i]] : sign === 'nn' ? [[-j, -i]] : [[j, -i], [-j, i]];
+    variants.forEach(k => { out.push(k); if (bothOrders && k[0] !== k[1]) out.push([k[1], k[0]]); });
+  });
+  return out;
+}
+// จับคู่: หน้าซ้าย×หลังซ้าย (เขียว) + หน้าขวา×หลังขวา (ม่วง) ต้องได้ b → คำตอบ (f₀x + k₁)(f₁x + k₀) เลขหลังสลับข้าง
+const crossSum = (f, k) => f[0] * k[0] + f[1] * k[1];
+function findCross(a, b, c) {
+  for (const f of divPairsFull(a)) for (const k of backPairs(c)) if (crossSum(f, k) === b) return { f, k };
+  return null;
+}
+const CG = '#3F6212', CP = '#7C3AED';
+const par = v => v < 0 ? `(${sgn(v)})` : `${v}`;
+const lin = (co, k, cc, ck) => `(<span style="color:${cc}">${co === 1 ? '' : co}</span>x ${k < 0 ? '−' : '+'} <span style="color:${ck}">${Math.abs(k)}</span>)`;
+const answerHtml = (f, k, monic) => monic ? lin(1, k[0], CG, CG) + lin(1, k[1], CG, CG) : lin(f[0], k[1], CG, CP) + lin(f[1], k[0], CP, CG);
+const crossSumLine = (f, k) => `<div class="ft-sum"><span style="color:${CG}">${f[0]}×${par(k[0])}</span> + <span style="color:${CP}">${f[1]}×${par(k[1])}</span> = ${sgn(f[0] * k[0])} + ${par(f[1] * k[1])} = <b>${sgn(crossSum(f, k))} ✓</b></div>`;
+// แผนภาพต้นไม้ตัวประกอบ: เขียนพหุนามก่อน แล้วแตกตัวหลัง (และตัวหน้าถ้า a≠1) ลงมาเป็นคู่ใต้พจน์นั้นตรงๆ
+// แถว (row) = { pair, cls, note, onclick, link } — link คือคู่ที่ถูกจับคู่ไขว้กัน
+function ftreeHtml({ a, b, c, front, back, cross, footer }) {
+  const row = r => {
+    const cl = i => r.link && cross ? (i ? 'c-purple' : 'c-green') : (r.cls || '');
+    const tag = r.onclick ? 'button' : 'div';
+    return `<${tag} class="ft-row ${r.cls || ''}"${r.link ? ' data-link' : ''}${r.onclick ? ` onclick="${r.onclick}"` : ''}>` +
+      r.pair.map((v, i) => `<span class="numcircle ${cl(i)}" data-v="${v}">${sgn(v)}</span>`).join('') + `</${tag}>`;
+  };
+  const col = (key, rows) => `<div class="ft-col" data-col="${key}">${rows.map(row).join('')}</div>`;
+  const notes = [...(front || []), ...back].filter(r => r.note);
+  return `<div class="ftree" data-ftree${cross ? ' data-cross' : ''}>
+    <div class="ft-poly"><span>(</span><span class="ft-term" data-term="a">${a === 1 ? '' : a}x²</span>${b === 0 ? '' : `<span>${b > 0 ? '+' : '−'}</span><span class="ft-term">${Math.abs(b) === 1 ? '' : Math.abs(b)}x</span>`}<span>${c > 0 ? '+' : '−'}</span><span class="ft-term" data-term="c">${Math.abs(c)}</span><span>)</span></div>
+    <div class="ft-cols">${front ? col('a', front) : ''}${col('c', back)}</div>
+    ${notes.length ? `<div class="ft-notes">${notes.map(r => `<span class="ft-note ${r.cls}">${r.note}</span>`).join('')}</div>` : ''}${footer || ''}</div>`;
+}
+// วัดตำแหน่งพจน์จริงจาก DOM: วางคอลัมน์คู่ตัวเลขใต้พจน์ ลากเส้น ^ จากพจน์ลงมา และลากเส้นจับคู่ไขว้พร้อมผลคูณ
+// กฎสำคัญ: ต้อง "เขียน" ตำแหน่ง/ขนาดทั้งหมดให้นิ่งก่อน แล้วค่อย "อ่าน" ตำแหน่งมาวาดเส้นทีเดียว —
+// เดิมอ่าน tr (bounding rect ของทั้งต้นไม้) ก่อนเขียน cols.style.height ทำให้พอตั้งความสูงคอลัมน์แล้วการ์ดสูงขึ้น
+// Chrome ใช้ scroll anchoring เลื่อนจอชดเชยให้ (ถ้าเนื้อหานี้อยู่เหนือ/ในวิวพอร์ต) ค่า tr ที่ถือไว้ตั้งแต่ก่อนหน้าจึงกลายเป็นค่าเก่า
+// ทำให้เส้นทั้งหมดลอยขึ้นไปเท่ากับความสูงที่เพิ่ม — แก้โดยอ่าน tr/ตำแหน่งวงกลม "หลังจาก" ตั้งความสูงเสร็จแล้วเท่านั้น
+function layoutFtrees() {
+  document.querySelectorAll('[data-ftree]').forEach(t => {
+    t.querySelectorAll('.ft-svg').forEach(e => e.remove());
+    const cols = t.querySelector('.ft-cols');
+    const termOf = col => t.querySelector(`[data-term="${col.dataset.col}"]`);
+    const colEls = [...cols.querySelectorAll('.ft-col')];
+    // 1) เขียนตำแหน่ง/ขนาดให้เสร็จก่อนทั้งหมด
+    let h = 0;
+    colEls.forEach(col => {
+      const term = termOf(col).getBoundingClientRect(), cr = cols.getBoundingClientRect();
+      col.style.left = Math.max(0, term.left + term.width / 2 - cr.left - col.offsetWidth / 2) + 'px';
+      h = Math.max(h, col.offsetHeight);
+    });
+    const crossing = t.hasAttribute('data-cross');
+    cols.style.height = (h + 26 + (crossing ? 58 : 6)) + 'px';
+    // 2) อ่านตำแหน่งทั้งหมด "หลังจาก" ขนาด/ตำแหน่งนิ่งแล้วเท่านั้น
+    const tr = t.getBoundingClientRect();
+    if (!tr.width) return;
+    const P = el => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2 - tr.left, top: b.top - tr.top, bot: b.bottom - tr.top }; };
+    let svg = '';
+    colEls.forEach(col => {
+      // คอลัมน์อาจว่าง (ยังไม่ถึงขั้นเลือกคู่ตัวหลัง เช่น ยังไม่ได้เลือกเครื่องหมาย) — ข้ามไปเงียบๆ ไม่งั้น querySelector คืน null แล้วโยน error ทำให้ต้นไม้ทั้งอันไม่ถูกวาดเลย
+      const row = col.querySelector('.ft-row');
+      if (!row) return;
+      const T0 = P(termOf(col));
+      row.querySelectorAll('.numcircle').forEach(n => { const q = P(n);
+        svg += `<line x1="${T0.x}" y1="${T0.bot}" x2="${q.x}" y2="${q.top}" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>`; });
+    });
+    if (crossing) {
+      const f = t.querySelectorAll('[data-col="a"] [data-link] .numcircle'), k = t.querySelectorAll('[data-col="c"] [data-link] .numcircle');
+      if (f.length === 2 && k.length === 2) {
+        const low = Math.max(...[...f, ...k].map(n => P(n).bot));
+        [[0, CG, 50], [1, CP, 30]].forEach(([i, clr, d]) => {
+          const A = P(f[i]), B = P(k[i]), cx = (A.x + B.x) / 2, cy = low + d, my = (A.bot + 2 * cy + B.bot) / 4;
+          svg += `<path d="M${A.x},${A.bot} Q${cx},${cy} ${B.x},${B.bot + 2}" fill="none" stroke="${clr}" stroke-width="2.5" marker-end="url(#ftArrow${i})"/>
+            <text x="${cx}" y="${my + 17}" text-anchor="middle" font-size="14" font-weight="800" fill="${clr}">${sgn(f[i].dataset.v * k[i].dataset.v)}</text>`;
+        });
+      }
+    }
+    t.insertAdjacentHTML('beforeend', `<svg class="ft-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none;"><defs>
+      <marker id="ftArrow0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="${CG}"/></marker>
+      <marker id="ftArrow1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="${CP}"/></marker></defs>${svg}</svg>`);
+  });
+}
+// แถบทดลอง (คู่หลังที่กดแล้วผิด): คู่หน้าแถวบน (เขียว/ม่วง) + คู่หลังที่ลองแถวล่าง (ขอบแดง) ลากเส้นจับคู่แบบเดียวกับตอนถูก
+function drawTrials() {
+  document.querySelectorAll('[data-trial]').forEach(wrap => {
+    wrap.querySelectorAll('.ft-svg').forEach(e => e.remove());
+    const f0 = wrap.querySelector('[data-role="f0"]'), f1 = wrap.querySelector('[data-role="f1"]');
+    const k0 = wrap.querySelector('[data-role="k0"]'), k1 = wrap.querySelector('[data-role="k1"]');
+    if (!f0 || !k0) return;
+    const wr = wrap.getBoundingClientRect();
+    if (!wr.width) return;
+    const P = el => { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2 - wr.left, top: b.top - wr.top, bot: b.bottom - wr.top }; };
+    // คู่หน้ากับคู่หลังอยู่แถวเดียวกัน เส้นโค้งอ้อมลงข้างล่างแล้วขึ้นไปหาคู่หลัง พร้อมผลคูณกำกับ (หน้าตาเดียวกับตอนตอบถูกใน layoutFtrees)
+    const pairs = [[f0, k0, CG, 50, 'twArrow0'], [f1, k1, CP, 30, 'twArrow1']];
+    const low = Math.max(...pairs.flatMap(([a, b]) => [P(a).bot, P(b).bot]));
+    let svg = `<svg class="ft-svg" style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none;"><defs>
+      <marker id="twArrow0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="${CG}"/></marker>
+      <marker id="twArrow1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8Z" fill="${CP}"/></marker></defs>`;
+    pairs.forEach(([a, b, clr, d, mk]) => { const A = P(a), B = P(b), cx = (A.x + B.x) / 2, cy = low + d, my = (A.bot + 2 * cy + B.bot) / 4;
+      svg += `<path d="M${A.x},${A.bot} Q${cx},${cy} ${B.x},${B.bot + 2}" fill="none" stroke="${clr}" stroke-width="2.5" marker-end="url(#${mk})"/>
+        <text x="${cx}" y="${my + 17}" text-anchor="middle" font-size="14" font-weight="800" fill="${clr}">${sgn(a.dataset.v * b.dataset.v)}</text>`;
+    });
+    svg += '</svg>';
+    wrap.insertAdjacentHTML('beforeend', svg);
+  });
+}
+const SIGN_RULE_TH = '<b>กฎเครื่องหมาย:</b> พจน์ท้าย (c) เป็น<b>บวก</b> → ตัวประกอบสองตัว<b>เครื่องหมายเดียวกัน</b> (ตามพจน์กลาง b บวกหรือลบ) — พจน์ท้ายเป็น<b>ลบ</b> → ตัวประกอบสองตัว<b>เครื่องหมายตรงข้ามกัน</b> (ตัวที่ค่าสัมบูรณ์มากกว่าถือเครื่องหมายของ b)';
+const SIGN_RULE_EN = '<b>Sign rule:</b> if the last term (c) is <b>positive</b> → both factors have the <b>same sign</b> (matching b) — if c is <b>negative</b> → factors have <b>opposite signs</b> (the larger one takes the sign of b)';
+
+// ═══════════════════════ วิดเจ็ต "กดเลือกคู่ตัวประกอบ" — ตัวเดียวใช้ 3 การ์ด: ex1 (หน้า=1 คงที่), ex2 (หน้า≠1 คงที่), try (พิมพ์เอง) ═══════════════════════
+const FW = {
+  ex1: { a: 1, b: 3, c: 2, editable: false },
+  ex2: { a: 2, b: 7, c: 6, editable: false },
+  try: { a: 1, b: -1, c: -2, editable: true },
+};
+function fwReset(id) {
+  const st = FW[id];
+  st.f = st.a === 1 ? [1, 1] : null;
+  st.sign = null; st.signWrong = null; st.k = null; st.trial = null;
+}
+Object.keys(FW).forEach(fwReset);
+function correctSign(a, b, c) { return c > 0 ? (b >= 0 ? 'pp' : 'nn') : (c < 0 ? 'pn' : null); }
+function signWrongMsg(picked, b, c, en) {
+  if (c > 0 && picked === 'pn') return en ? `c = ${c} is positive → the pair must have the same sign` : `c = ${sgn(c)} เป็นบวก → คู่ต้องเครื่องหมายเดียวกัน`;
+  if (c < 0 && picked !== 'pn') return en ? `c = ${c} is negative → the pair must have opposite signs (one positive, one negative)` : `c = ${sgn(c)} เป็นลบ → คู่ต้องเครื่องหมายต่างกัน (ตัวหนึ่งบวก ตัวหนึ่งลบ)`;
+  const wantPos = b >= 0;
+  return en ? `c is positive and the middle term ${sgn(b)}x is ${wantPos ? 'positive' : 'negative'} → use ${wantPos ? 'both positive' : 'both negative'}`
+            : `c เป็นบวก และพจน์กลาง ${sgn(b)}x เป็น${wantPos ? 'บวก' : 'ลบ'} → ใช้${wantPos ? 'บวกทั้งคู่' : 'ลบทั้งคู่'}`;
+}
+function fwSetField(id, f, v) {
+  let n = Math.round(parseFloat(v)) || 0;
+  n = f === 'a' ? Math.max(1, Math.min(9, n || 1)) : Math.max(-30, Math.min(30, n));
+  FW[id][f] = n;
+  fwReset(id);
+  fwRender(id);
+}
+function fwPickFront(id, p, q) { const st = FW[id]; st.f = [p, q]; st.k = null; st.trial = null; fwRender(id); }
+function fwPickSign(id, sign) {
+  const st = FW[id];
+  if (correctSign(st.a, st.b, st.c) === sign) { st.sign = sign; st.signWrong = null; } else { st.signWrong = sign; }
+  st.k = null; st.trial = null;
+  fwRender(id);
+}
+function fwPickBack(id, u, v) {
+  const st = FW[id], f = st.a === 1 ? [1, 1] : st.f;
+  if (crossSum(f, [u, v]) === st.b) { st.k = [u, v]; st.trial = null; } else { st.trial = [u, v]; }
+  fwRender(id);
+}
+function fwSignButtons(id, st, en) {
+  const opts = [['pp', '+ +', en ? 'both positive' : 'บวกทั้งคู่'], ['nn', '− −', en ? 'both negative' : 'ลบทั้งคู่'], ['pn', '+ −', en ? 'different' : 'ต่างกัน']];
+  const chips = opts.map(([key, sym, label]) => {
+    const cls = st.sign === key ? 'active' : (st.signWrong === key ? 'wrong' : '');
+    return `<button class="chip ${cls}" onclick="fwPickSign('${id}','${key}')">${sym} ${label}</button>`;
+  }).join('');
+  const reason = st.signWrong ? `<div class="ft-note wrong" style="margin-top:4px;">${signWrongMsg(st.signWrong, st.b, st.c, en)}</div>` : '';
+  return `<div class="chips">${chips}</div>${reason}`;
+}
+// แถบทดลอง: คู่หน้า (เขียว/ม่วง) + คู่หลังที่ลองแล้วผิด (ขอบแดง) พร้อมผลคูณ — a=1 ไม่มีเส้นไขว โชว์แค่ผลบวก
+function fwTrialHtml(st, en) {
+  const monic = st.a === 1, f = monic ? [1, 1] : st.f, k = st.trial;
+  if (monic) {
+    const sum = k[0] + k[1];
+    return `<div class="ft-trial"><span class="numcircle wrong">${sgn(k[0])}</span><span class="numcircle wrong">${sgn(k[1])}</span>
+      <span class="ft-note wrong" style="margin-left:10px;">${sgn(k[0])} + ${par(k[1])} = ${sgn(sum)} ≠ ${sgn(st.b)} ✗</span></div>`;
+  }
+  const cross = crossSum(f, k);
+  return `<div class="ft-trial" data-trial>
+    <div class="ft-trial-row">
+      <div class="ft-row"><span class="numcircle c-green" data-role="f0" data-v="${f[0]}">${sgn(f[0])}</span><span class="numcircle c-purple" data-role="f1" data-v="${f[1]}">${sgn(f[1])}</span></div>
+      <div class="ft-row"><span class="numcircle wrong" data-role="k0" data-v="${k[0]}">${sgn(k[0])}</span><span class="numcircle wrong" data-role="k1" data-v="${k[1]}">${sgn(k[1])}</span></div>
+    </div>
+    <div class="ft-sum">${f[0]}×${par(k[0])} + ${f[1]}×${par(k[1])} = ${sgn(f[0] * k[0])} + ${par(f[1] * k[1])} = ${sgn(cross)} ≠ ${sgn(st.b)} ✗ ${en ? 'try another pair' : 'ลองคู่อื่น'}</div>
+  </div>`;
+}
+function fwRender(id) {
+  const box = document.getElementById('fw-' + id); if (!box) return;
+  const st = FW[id], en = EN(), monic = st.a === 1;
+  const bt = st.b === 0 ? '' : (st.b > 0 ? ' + ' : ' − ') + (Math.abs(st.b) === 1 ? '' : Math.abs(st.b)) + 'x';
+  const formula = `<div class="formula">${st.a === 1 ? '' : st.a}x²${bt}${st.c >= 0 ? ' + ' : ' − '}${Math.abs(st.c)}</div>`;
+  if (!findCross(st.a, st.b, st.c)) {
+    box.innerHTML = formula + `<div class="box-warn">${en ? 'This cannot be factored with integers' + (st.editable ? ' — try different a, b, c' : '') : 'โจทย์นี้แยกด้วยจำนวนเต็มไม่ได้ครับ' + (st.editable ? ' — ลองเปลี่ยนค่า a, b, c ใหม่' : '')}</div>`;
+    return;
+  }
+  if (st.k) {
+    const front = monic ? null : [{ pair: st.f, link: true }];
+    const back = [{ pair: st.k, cls: 'hit', link: true, note: monic ? `${sgn(st.k[0])} + ${par(st.k[1])} = ${sgn(st.b)} ✓` : '' }];
+    box.innerHTML = formula + ftreeHtml({ a: st.a, b: st.b, c: st.c, front, back, cross: !monic, footer: !monic ? crossSumLine(st.f, st.k) : '' }) +
+      `<div class="readout box-ok"><b>✓ ${en ? 'Correct! Answer' : 'ถูกต้อง! ตอบ'}: ${answerHtml(st.f, st.k, monic)}</b></div>`;
+    requestAnimationFrame(drawAllArrows);
+    return;
+  }
+  const showFront = !monic, frontChosen = monic || !!st.f;
+  const same = (x, y) => !!x && !!y && x[0] === y[0] && x[1] === y[1];
+  const front = showFront ? divPairsFull(st.a).map(f => ({ pair: f, cls: same(f, st.f) ? 'sel' : '', onclick: `fwPickFront('${id}',${f[0]},${f[1]})` })) : null;
+  let stepMsg, back = [], signHtml = '', trialHtml = '', noFrontMsg = '';
+  if (!frontChosen) {
+    stepMsg = en ? `Step 1 — tap a factor pair under the front term (a = ${st.a})` : `ขั้น 1 — กดเลือกคู่ตัวประกอบใต้ตัวหน้า (a = ${st.a})`;
+  } else if (!st.sign) {
+    stepMsg = showFront ? (en ? 'Step 2 — pick the sign of the back-term pair' : 'ขั้น 2 — เลือกเครื่องหมายของคู่ตัวหลัง') : (en ? 'Pick the sign of the back-term pair first' : 'เลือกเครื่องหมายของคู่ตัวหลังก่อน');
+    signHtml = fwSignButtons(id, st, en);
+  } else {
+    signHtml = fwSignButtons(id, st, en);
+    back = backPairsForSign(st.c, st.sign, !monic).map(k => {
+      const isWrong = st.trial && st.trial[0] === k[0] && st.trial[1] === k[1];
+      return { pair: k, cls: isWrong ? 'wrong' : '', onclick: `fwPickBack('${id}',${k[0]},${k[1]})` };
+    });
+    stepMsg = monic
+      ? (en ? `Tap the pair under the last term that adds to ${sgn(st.b)}` : `กดเลือกคู่ใต้ตัวหลังที่บวกกันได้ตรงกลาง (${sgn(st.b)})`)
+      : (en ? `Step 3 — tap the pair under the last term so the pair-products add to ${sgn(st.b)}` : `ขั้น 3 — กดเลือกคู่ใต้ตัวหลัง ที่คูณจับคู่กับตัวหน้าแล้วบวกกันได้ตรงกลาง (${sgn(st.b)})`);
+    if (st.trial) trialHtml = fwTrialHtml(st, en);
+    if (!monic && !backPairsForSign(st.c, st.sign, true).some(k => crossSum(st.f, k) === st.b)) {
+      noFrontMsg = `<div class="ft-note wrong" style="margin-top:8px;">${en ? 'No back pair works with this front pair — try a different front pair' : 'คู่ตัวหน้านี้ไม่มีคู่หลังที่ใช้ได้ — ลองเปลี่ยนคู่ตัวหน้า'}</div>`;
+    }
+  }
+  box.innerHTML = formula + `<p class="intro">${stepMsg}</p>` + signHtml +
+    ftreeHtml({ a: st.a, b: st.b, c: st.c, front, back, cross: false }) + noFrontMsg + trialHtml;
+  requestAnimationFrame(drawAllArrows);
+}
+function fwCardHtml(id, title, intro) {
+  const st = FW[id], en = EN();
+  const inputs = st.editable ? `
+      <div class="slider-row"><b>a =</b><input type="number" step="1" value="${st.a}" style="width:64px;" oninput="fwSetField('${id}','a',this.value)"></div>
+      <div class="slider-row"><b>b =</b><input type="number" step="1" value="${st.b}" style="width:64px;" oninput="fwSetField('${id}','b',this.value)"></div>
+      <div class="slider-row"><b>c =</b><input type="number" step="1" value="${st.c}" style="width:64px;" oninput="fwSetField('${id}','c',this.value)"></div>` : '';
+  return `<div class="card">
+    <div class="card-title"><span class="icon">${st.editable ? '🎮' : '✏️'}</span><span>${tx(title)}</span></div>
+    ${intro ? `<p class="intro">${tx(intro)}</p>` : ''}
+    ${inputs}
+    <div id="fw-${id}"></div>
+    <div class="btn-row"><button class="btn ghost" onclick="fwReset('${id}');fwRender('${id}');">${en ? '↺ Start over' : '↺ เริ่มใหม่'}</button></div>
+  </div>`;
+}
+function renderFac() {
+  const en = EN();
+  const labels = en ? ['Common factor', 'Cross method'] : ['ดึงตัวร่วม', 'แยกตัวประกอบไขว้'];
+  let html = `
+    <div class="card">
+      <div class="card-title"><span class="icon">🎯</span><span>${en ? 'Two ways to factor' : 'สองวิธีแยกตัวประกอบ'}</span></div>
+      <div class="intro">
+        <div>${en ? '<b>Common factor:</b> pull out the largest piece shared by every term' : '<b>ดึงตัวร่วม:</b> ดึงส่วนที่ใหญ่ที่สุดซึ่งทุกพจน์มีร่วมกันออกมา'}</div>
+        <div>${en ? '<b>Cross method:</b> for ax² + bx + c, find factors that cross-multiply and add to b' : '<b>แยกตัวประกอบไขว้:</b> สำหรับ ax² + bx + c หาตัวประกอบที่คูณไขว้แล้วบวกกันได้ b'}</div>
+      </div>
+      ${chipRow('fac', labels)}
+    </div>`;
+  if (SEL.fac === 1) {
+    html += wkHtml('gcf1', 0);
+  } else {
+    html += fwCardHtml('ex1', T('แยกตัวประกอบไขว้: หน้า x² เป็น 1', 'Cross method: leading coefficient 1'), T(SIGN_RULE_TH, SIGN_RULE_EN));
+    html += fwCardHtml('ex2', T('แยกตัวประกอบไขว้: หน้า x² ไม่ใช่ 1', 'Cross method: leading coefficient not 1'),
+      T('เมื่อ a ≠ 1 ต้องเลือกทั้งคู่ตัวหน้าและคู่ตัวหลัง แล้วจับคู่คูณ (หน้าคูณหลัง) บวกกันให้ได้ตรงกลาง<br>' + SIGN_RULE_TH,
+        'When a ≠ 1, pick both a front pair and a back pair, then pair-multiply (front × back) and add to get the middle term<br>' + SIGN_RULE_EN));
+    html += fwCardHtml('try', T('ลองเลือกเอง', 'Try picking it yourself'), T('พิมพ์ a, b, c เอง แล้วลองเลือกคู่ตัวประกอบด้วยตัวเอง', 'Type your own a, b, c, then pick the factor pairs yourself'));
+  }
+  document.getElementById('tab-fac').innerHTML = html;
+  if (SEL.fac === 2) { fwRender('ex1'); fwRender('ex2'); fwRender('try'); }
+}
+
+// ═══════════════════════ TAB 3: กำลังสองสมบูรณ์ (algebra tiles) ═══════════════════════
+const SQ = { h: 7, c: 49, step: 0, timer: null };
+const SQ_LAST = 9;
+const SQ_G = { S: 220, ox: 56, oy: 46, VW: 420, VH: 410 }; // สเกลภาพไม่ตรงกับ x จริง (h เลื่อนได้ 1–9 แถบกว้าง h·12) ขอบซ้าย/บนเผื่อป้ายความยาว ขอบขวา/ล่างเผื่อชิ้นที่เลื่อนออก
+// แบ่งไม่เท่า (ภาพเทียบขั้น 1): a + b = 2h แต่ a ≠ b เช่น h=7 → 10 กับ 4 (h=1 ใช้ 1.5 กับ 0.5 เพราะ b ต้องเป็นบวก)
+const sqUneven = h => { const a = h === 1 ? 1.5 : h + Math.max(1, Math.ceil(3 * h / 7)); return [a, 2 * h - a]; };
+// ค่าเป้าหมายของแต่ละชิ้นในแต่ละขั้น (key = data-sq) — ใช้ทั้งตอนวาดใหม่ (instant) และตอนกดขั้นถัดไป (มี transition) เป็นฟังก์ชันของ step ล้วน ๆ เพื่อให้ย้อนขั้นได้
+function sqTargets(s, w) {
+  const d = w + 24;
+  const base = { fill: '#DBEAFE', stroke: '#DBEAFE' }, blue = { fill: '#DBEAFE', stroke: '#93C5FD' };
+  const yel = { fill: '#FDE68A', stroke: '#92400E' }, org = { fill: '#FB923C', stroke: '#991B1B' };
+  const on = c => ({ opacity: c ? 1 : 0 });
+  const dim = c => ({ opacity: c ? 1 : 0, fill: s >= 7 ? '#1E40AF' : '#4A5568', fontWeight: s >= 7 ? 800 : 400 });
+  return {
+    ob: on(s <= 1), dv: on(s === 1), mini: on(s === 1),
+    rbO: { opacity: s >= 2 && s !== 6 ? 1 : 0, strokeWidth: s >= 7 ? 4 : 2 }, rbL: on(s === 6),
+    rr: s >= 2 ? yel : base,
+    rk: { ...(s >= 2 ? org : base), strokeWidth: s === 3 ? 4 : 2 },
+    rd: s >= 3 ? yel : s >= 2 ? blue : base,
+    // แถบขวาเลื่อนออกทั้งแถบ (รวมมุมจริง) ขั้น 4 / แถบล่างเลื่อนออกขั้น 5 / ขั้น 6 ชิ้นฟ้า h×h ที่มุมขวาล่างของจัตุรัสฟ้าเลื่อนเฉียงลงไปเติมช่องเส้นประ (เกิดรู) / ขั้น 7 แผ่น +h² หล่นลงอุดรู
+    gR: { transform: `translate(${s >= 4 ? d : 0}px,0px)` },
+    gD: { transform: `translate(0px,${s >= 5 ? d : 0}px)` },
+    ch: { transform: `translate(${s >= 6 ? w : 0}px,${s >= 6 ? w + d : 0}px)` },
+    chr: s >= 6 ? yel : base, chT: on(s >= 6),
+    hole: on(s === 6), tH: on(s === 6),
+    pl: { transform: `translate(0px,${s >= 7 ? 0 : -(SQ_G.oy + SQ_G.S - w + 10)}px)`, opacity: s >= 7 ? 1 : 0 },
+    rrO: on(s >= 2), rdO: on(s >= 3), gh: on(s === 5), tG: on(s === 5),
+    brR: on(s === 2), brD: on(s === 3),
+    tX2: on(s <= 1), tB: on(s >= 2 && s <= 5), tBb: on(s >= 7),
+    tR: on(s >= 2), tK: on(s >= 2), tK2: on(s === 3), tD: on(s >= 3),
+    lx: on(s === 0), ly: on(s === 0), tkT: on(s >= 1), tkL: on(s >= 1),
+    lxh: dim(s >= 1), lyxh: dim(s >= 1), lh: on(s >= 1 && s <= 3), lyh: on(s >= 1 && s <= 4),
+  };
+}
+function tileSvg(h) {
+  const { S, ox, oy, VW, VH } = SQ_G, w = h * 12, kept = S - w, hh = h * h, en = EN();
+  const t = (id, x, y, fs, fill, txt, anchor = 'middle') => `<text data-sq="${id}" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${fs}" font-weight="800" fill="${fill}" style="pointer-events:none">${txt}</text>`;
+  const lab = (id, x, y, txt, anchor = 'middle') => `<text data-sq="${id}" x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" fill="#4A5568" style="pointer-events:none">${txt}</text>`;
+  const tick = (id, x1, y1, x2, y2) => `<line data-sq="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4A5568" stroke-width="1.3"/>`;
+  const fs = w < 24 ? 10 : 13, cxR = ox + kept + w / 2;
+  const hx = ox + kept - w, hy = oy + kept - w; // มุมซ้ายบนของ "รู" = มุมขวาล่างของจัตุรัสฟ้า
+  // ป้ายชิ้นในแถบ: ส่วนเหลืองของแถบ = h(x−h) และมุมส้ม = h² (ไม่เขียน hx บนส่วนเหลือง เพราะ hx คือพื้นที่ของทั้งแถบ)
+  const tH = w >= 44
+    ? `<text data-sq="tH" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626" style="pointer-events:none"><tspan x="${hx + w / 2}" y="${hy + w / 2 - 2}">${en ? 'hole' : 'รู'}</tspan><tspan x="${hx + w / 2}" y="${hy + w / 2 + 15}">−${hh}</tspan></text>`
+    : t('tH', hx + w / 2, hy + w / 2 + 4, 10, '#DC2626', `−${hh}`);
+  // วงเล็บปีกกาขวา "}" (เต็มความสูง S) และล่าง "︸" (เต็มความกว้าง S) บอกความยาวเต็มด้านกับพื้นที่ของทั้งแถบ
+  const bx = ox + S + 6, bym = oy + S / 2;
+  const braceR = `<g data-sq="brR"><path d="M${bx},${oy} Q${bx + 8},${oy} ${bx + 8},${oy + 10} L${bx + 8},${bym - 10} Q${bx + 8},${bym} ${bx + 16},${bym} Q${bx + 8},${bym} ${bx + 8},${bym + 10} L${bx + 8},${oy + S - 10} Q${bx + 8},${oy + S} ${bx},${oy + S}" fill="none" stroke="#92400E" stroke-width="2"/><text text-anchor="start" font-size="14" font-weight="800" fill="#92400E" style="pointer-events:none"><tspan x="${bx + 22}" y="${bym - 6}">${en ? 'height x' : 'สูง x'}</tspan><tspan x="${bx + 22}" y="${bym + 17}">${en ? 'area' : 'พื้นที่'} ${h}x</tspan></text></g>`;
+  const by = oy + S + 6, bxm = ox + S / 2;
+  const braceD = `<g data-sq="brD"><path d="M${ox},${by} Q${ox},${by + 8} ${ox + 10},${by + 8} L${bxm - 10},${by + 8} Q${bxm},${by + 8} ${bxm},${by + 16} Q${bxm},${by + 8} ${bxm + 10},${by + 8} L${ox + S - 10},${by + 8} Q${ox + S},${by + 8} ${ox + S},${by}" fill="none" stroke="#92400E" stroke-width="2"/>${t('brDt', bxm, by + 38, 14, '#92400E', `${en ? 'width x · area' : 'กว้าง x · พื้นที่'} ${h}x`)}</g>`;
+  // ภาพเทียบขั้น 1 (อยู่ใต้ภาพหลัก): แบ่งเท่า → เหลือจัตุรัส / แบ่งไม่เท่า → เหลือผืนผ้า ใช้สเกล M/(4h) ต่อหน่วย
+  const [ua, ub] = sqUneven(h), M = 80, u = M / (4 * h), mY = oy + S + 24, m1 = ox + 80, m2 = m1 + 170;
+  const miniSq = (cx, cr, cb, l1, l2, col) => {
+    const x0 = cx - M / 2;
+    return `<rect x="${x0 + M - cr}" y="${mY}" width="${cr}" height="${M}" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+      <rect x="${x0}" y="${mY + M - cb}" width="${M}" height="${cb}" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+      <rect x="${x0 + M - cr}" y="${mY + M - cb}" width="${cr}" height="${cb}" fill="#FB923C" stroke="#991B1B" stroke-width="1.5"/>
+      <rect x="${x0}" y="${mY}" width="${M - cr}" height="${M - cb}" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+      <text x="${cx}" y="${mY + M + 17}" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${l1}</text>
+      <text x="${cx}" y="${mY + M + 32}" text-anchor="middle" font-size="12" fill="${col}">${l2}</text>`;
+  };
+  const mini = `<g data-sq="mini">${miniSq(m1, h * u, h * u, `${en ? 'Equal' : 'แบ่งเท่า'} (${h}x + ${h}x) ✓`, `${en ? 'left' : 'เหลือ'} (x−${h})² ${en ? 'square' : 'จัตุรัส'}`, '#166534')}${miniSq(m2, ua * u, ub * u, `${en ? 'Unequal' : 'แบ่งไม่เท่า'} (${ua}x + ${ub}x) ✗`, `${en ? 'left' : 'เหลือ'} (x−${ua})(x−${ub}) ${en ? 'rectangle' : 'ผืนผ้า'}`, '#B91C1C')}</g>`;
+  return `<svg class="diag sq-anim" viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg">
+    <!-- แกนความยาว: บน (กว้าง) และซ้าย (สูง) ขั้น 0 = x ทั้งด้าน ขั้น 1 เป็นต้นไปแบ่งเป็น x−h กับ h -->
+    <line x1="${ox}" y1="${oy - 10}" x2="${ox + S}" y2="${oy - 10}" stroke="#4A5568" stroke-width="1.3"/>
+    ${tick('tkTa', ox, oy - 14, ox, oy - 6)}${tick('tkTb', ox + S, oy - 14, ox + S, oy - 6)}${tick('tkT', ox + kept, oy - 14, ox + kept, oy - 6)}
+    ${lab('lx', ox + S / 2, oy - 16, 'x')}${lab('lxh', ox + kept / 2, oy - 16, `x−${h}`)}${lab('lh', ox + kept + w / 2, oy - 16, `${h}`)}
+    <line x1="${ox - 10}" y1="${oy}" x2="${ox - 10}" y2="${oy + S}" stroke="#4A5568" stroke-width="1.3"/>
+    ${tick('tkLa', ox - 14, oy, ox - 6, oy)}${tick('tkLb', ox - 14, oy + S, ox - 6, oy + S)}${tick('tkL', ox - 14, oy + kept, ox - 6, oy + kept)}
+    ${lab('ly', ox - 18, oy + S / 2 + 5, 'x', 'end')}${lab('lyxh', ox - 18, oy + kept / 2 + 5, `x−${h}`, 'end')}${lab('lyh', ox - 18, oy + kept + w / 2 + 5, `${h}`, 'end')}
+    <rect data-sq="rb" x="${ox}" y="${oy}" width="${kept}" height="${kept}" style="fill:#DBEAFE"/>
+    <rect data-sq="hole" x="${hx}" y="${hy}" width="${w}" height="${w}" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+    <g data-sq="ch"><rect data-sq="chr" x="${hx}" y="${hy}" width="${w}" height="${w}" stroke-width="2"/>${t('chT', hx + w / 2, hy + w / 2 + 5, fs, '#7F1D1D', `${hh}`)}</g>
+    ${tH}
+    <g data-sq="pl"><rect x="${hx}" y="${hy}" width="${w}" height="${w}" fill="#BBF7D0" stroke="#166534" stroke-width="2"/>${t('plT', hx + w / 2, hy + w / 2 + 5, fs + 1, '#166534', `+${hh}`)}</g>
+    <rect data-sq="rbO" x="${ox}" y="${oy}" width="${kept}" height="${kept}" fill="none" stroke="#1E40AF" stroke-width="2"/>
+    <path data-sq="rbL" d="M${ox},${oy} H${ox + kept} V${hy} H${hx} V${oy + kept} H${ox} Z" fill="none" stroke="#1E40AF" stroke-width="2"/>
+    ${t('tB', ox + kept / 2, oy + kept / 2 + 5, 16, '#1E40AF', `(x−${h})²`)}
+    ${t('tX2', ox + S / 2, oy + S / 2 + 10, 34, '#1E40AF', 'x²')}
+    ${t('tBb', ox + kept / 2, oy + kept + 34, 20, '#1E40AF', `(x−${h})²`)}
+    <g data-sq="gD"><rect data-sq="rd" x="${ox}" y="${oy + kept}" width="${kept}" height="${w}" stroke-width="2"/>
+      <rect data-sq="gh" x="${ox + kept}" y="${oy + kept}" width="${w}" height="${w}" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <rect data-sq="rdO" x="${ox}" y="${oy + kept}" width="${S}" height="${w}" fill="none" stroke="#92400E" stroke-width="3"/>
+      ${t('tD', ox + kept / 2, oy + kept + w / 2 + 5, fs, '#92400E', `${h}(x−${h})`)}
+      ${t('tG', ox + kept + w / 2, oy + kept + w / 2 + 7, 22, '#EA580C', '?')}${braceD}</g>
+    <g data-sq="gR"><rect data-sq="rr" x="${ox + kept}" y="${oy}" width="${w}" height="${kept}" stroke-width="2"/>
+      <rect data-sq="rk" x="${ox + kept}" y="${oy + kept}" width="${w}" height="${w}" stroke-width="2"/>
+      <rect data-sq="rrO" x="${ox + kept}" y="${oy}" width="${w}" height="${S}" fill="none" stroke="#92400E" stroke-width="3"/>
+      ${t('tR', cxR, oy + kept / 2 + 5, fs, '#92400E', `${h}(x−${h})`)}${t('tK', cxR, oy + kept + w / 2 + 5, fs, '#7F1D1D', `${hh}`)}${w >= 60 ? t('tK2', cxR, oy + kept + w / 2 + 20, 10, '#7F1D1D', en ? 'in both strips' : 'นับ 2 แถบ') : ''}${braceR}</g>
+    <g data-sq="dv"><line x1="${ox + kept}" y1="${oy}" x2="${ox + kept}" y2="${oy + S}" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="${ox}" y1="${oy + kept}" x2="${ox + S}" y2="${oy + kept}" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="5,4"/></g>
+    <rect data-sq="ob" x="${ox}" y="${oy}" width="${S}" height="${S}" fill="none" stroke="#1E40AF" stroke-width="2.5" style="pointer-events:none"/>
+    ${mini}
+  </svg>`;
+}
+// เลื่อนชิ้น/ระบายสีตามขั้นปัจจุบัน + อัปเดตสมการ คำอธิบาย ตัวนับ (instant=true คือวาดทันทีไม่ต้องเลื่อนให้ดู ใช้ตอนวาดหน้าใหม่)
+function sqApply(instant) {
+  const svg = document.querySelector('svg.sq-anim'); if (!svg) return;
+  const w = SQ.h * 12, t = sqTargets(SQ.step, w);
+  if (instant) svg.classList.add('sq-instant');
+  Object.entries(t).forEach(([k, o]) => { const el = svg.querySelector(`[data-sq="${k}"]`); if (el) Object.entries(o).forEach(([p, v]) => { el.style[p] = v; }); });
+  if (instant) { void svg.getBoundingClientRect(); svg.classList.remove('sq-instant'); }
+  const en = EN(), e = id => document.getElementById(id);
+  if (e('sqCap')) e('sqCap').innerHTML = sqCaption(SQ.step, en);
+  if (e('sqEq')) e('sqEq').innerHTML = sqEq(SQ.step, en);
+  if (e('sqCount')) e('sqCount').textContent = `${SQ.step}/${SQ_LAST}`;
+  if (e('sqPrev')) e('sqPrev').disabled = SQ.step === 0;
+  if (e('sqNext')) e('sqNext').disabled = SQ.step === SQ_LAST;
+}
+// ขั้น 9: แก้ (x−h)² + rem = 0 ตามกรณี (คืนบรรทัดของสมการ)
+function sqSolveLines(en) {
+  const { h, c } = SQ, rem = c - h * h, k = -rem, fac = v => v === 0 ? 'x' : v > 0 ? `(x − ${v})` : `(x + ${-v})`;
+  if (rem === 0) return [`(x − ${h})² = 0`, `x = ${h}  ${en ? '(double root)' : '(รากซ้อน)'}`];
+  if (k > 0 && Number.isInteger(Math.sqrt(k))) {
+    const r = Math.sqrt(k);
+    return [`(x − ${h})² − ${r}² = 0`, `${fac(h - r)}${fac(h + r)} = 0`, `x = ${sgn(h - r)}  ${en ? 'or' : 'หรือ'}  x = ${h + r}`];
+  }
+  if (k > 0) return [`(x − ${h})² = ${k}`, `x = ${h} ± √${k}`];
+  return [`(x − ${h})² = ${sgn(k)}`, en ? 'a square cannot be negative → no real solution' : 'กำลังสองติดลบไม่ได้ → ไม่มีคำตอบจริง'];
+}
+function sqEq(step, en) {
+  const { h, c } = SQ, hh = h * h, cS = c >= 0 ? `+ ${c}` : `− ${-c}`, rem = c - hh, k = -rem, remS = rem >= 0 ? `+ ${rem}` : `− ${-rem}`;
+  const small = s => `<span style="font-size:.75em;font-weight:600">${s}</span>`;
+  const eq = [
+    'x²',
+    `−${2 * h}x  =  −${h}x  −  ${h}x`,
+    `${h}x  =  ${h}(x − ${h}) + ${hh}`,
+    `${h}x  =  ${h}(x − ${h}) + ${hh}<br>${small(en ? `(the corner ${hh} belongs to both strips)` : `(มุม ${hh} เป็นของทั้งสองแถบ)`)}`,
+    `x² − ${h}x`,
+    `x² − ${h}x − ${h}x`,
+    `x² − ${2 * h}x  =  (x − ${h})² − ${hh}`,
+    `x² − ${2 * h}x + ${hh}  =  (x − ${h})²`,
+    // ขั้น 8: ทริกลบ (h²−c) ทั้งสองข้าง ให้ฝั่งซ้ายกลายเป็นโจทย์
+    k === 0 ? `x² − ${2 * h}x + ${hh}  =  (x − ${h})²<br>${small(en ? '(already the same as the problem)' : '(ตรงกับโจทย์พอดีแล้ว)')}`
+      : `x² − ${2 * h}x + ${hh}  =  (x − ${h})²<br><span style="color:#DC2626">${k > 0 ? '−' : '+'} ${Math.abs(k)}${small(en ? '  both sides' : '  ทั้งสองข้าง')}</span><br>x² − ${2 * h}x ${cS}  =  (x − ${h})² ${remS}`,
+    sqSolveLines(en).join('<br>'),
+  ];
+  return eq[step];
+}
+function sqCaption(step, en) {
+  const { h, c } = SQ, hh = h * h, cS = c >= 0 ? `+ ${c}` : `− ${-c}`, rem = c - hh, k = -rem, remS = rem >= 0 ? `+ ${rem}` : `− ${-rem}`, [ua, ub] = sqUneven(h);
+  const th = [
+    `เริ่มจากสี่เหลี่ยมจัตุรัสด้านยาว <b>x</b> พื้นที่ <b>x²</b> เป้าหมายคือหักพจน์ <b>−${2 * h}x</b> ออก แล้วดูว่าเหลืออะไร`,
+    `พจน์ −${2 * h}x ต้อง<b>แบ่งเท่า</b>เป็นสองแถบ แถบละ <b>${h}x</b> (กว้าง ${h} ยาวเต็มด้าน x) หักด้านขวา ${h}x และด้านล่าง ${h}x ถ้าแบ่งไม่เท่า (เช่น ${ua}x กับ ${ub}x ตามภาพด้านล่าง) ส่วนที่เหลือจะเป็นสี่เหลี่ยม<b>ผืนผ้า</b> ไม่ใช่จัตุรัส จึงเขียนเป็นกำลังสองไม่ได้`,
+    `<b>ชำแหละแถบขวา</b> (สูงเต็ม x → พื้นที่ ${h}x): ส่วนสีเหลืองบน = ${h}(x−${h}) และมุมสีส้ม = ${h}×${h} = ${hh} รวมกันได้ <b>${h}x</b>`,
+    `<b>ชำแหละแถบล่าง</b> ทำแบบเดียวกัน: ส่วนสีเหลือง = ${h}(x−${h}) และมุม ${hh} — <b>มุมสีส้มนี้เป็นของทั้งสองแถบ</b> (มีชิ้นเดียว แต่ถูกนับเข้าสองแถบ)`,
+    `ดึง<b>แถบขวา</b>ออก (มุมจริง ${hh} ไปกับแถบนี้แล้ว) → เหลือ <b>x² − ${h}x</b>`,
+    `ดึง<b>แถบล่าง</b>ออก: ตามสูตรต้องหักอีก ${h}x แต่แถบนี้เหลือเนื้อจริงแค่ ${h}(x−${h}) — ช่องเส้นประ ${h}×${h} คือมุมที่แถบขวาเอาไปแล้ว ไม่มีเนื้อให้หักอีก`,
+    `มุม ${hh} ถูกหัก<b>สองครั้ง</b> แต่มีเนื้อให้หักจริงครั้งเดียว ครั้งที่สองจึงต้อง<b>ควักเนื้อ ${h}×${h} จากมุมขวาล่างของจัตุรัสฟ้า</b>ไปเติมแถบล่างให้ครบ ${h}x เกิดเป็น<b>รู</b> รูปที่มีรูนี้มีพื้นที่ (x−${h})² − ${hh} = <b>x² − ${2 * h}x</b> พอดี`,
+    `จะประกอบให้กลับเป็นจัตุรัสฟ้าสมบูรณ์ ต้อง<b>บวก ${hh} คืนหนึ่งครั้ง</b>เพื่ออุดรู ได้ <b>x² − ${2 * h}x + ${hh} = (x−${h})²</b> ด้านของจัตุรัสคือ x − ${h}`,
+    k === 0 ? `ในโจทย์นี้ c = ${c} = ${hh} พอดี ฝั่งซ้าย x² − ${2 * h}x + ${hh} <b>ตรงกับโจทย์เป๊ะอยู่แล้ว</b> ไม่ต้องลบหรือบวกเพิ่ม`
+      : `ทริก: <b>${k > 0 ? 'ลบ' : 'บวก'} ${Math.abs(k)} ทั้งสองข้าง</b> ฝั่งซ้ายกลายเป็น x² − ${2 * h}x ${cS} ซึ่ง<b>ตรงกับสมการโจทย์เป๊ะ</b> ส่วนฝั่งขวาเป็น (x−${h})² ${remS}`,
+    rem === 0 ? `โจทย์ให้เท่ากับ 0 จึงได้ (x−${h})² = 0 → <b>x = ${h}</b> (รากซ้อน)`
+      : k > 0 && Number.isInteger(Math.sqrt(k)) ? `โจทย์ให้เท่ากับ 0 จึงได้ (x−${h})² − ${Math.sqrt(k)}² = 0 แล้วใช้<b>ผลต่างกำลังสอง</b> a² − b² = (a−b)(a+b) แยกต่อจนได้คำตอบ`
+        : k > 0 ? `โจทย์ให้เท่ากับ 0 จึงได้ (x−${h})² = ${k} ถอดรากที่สองทั้งสองข้าง → <b>x = ${h} ± √${k}</b>`
+          : `โจทย์ให้เท่ากับ 0 จึงได้ (x−${h})² = ${sgn(k)} ซึ่ง<b>เป็นไปไม่ได้</b> เพราะกำลังสองไม่ติดลบ → ไม่มีคำตอบจริง`,
+  ];
+  const enA = [
+    `Start with a square of side <b>x</b>, area <b>x²</b>. The goal is to remove the <b>−${2 * h}x</b> term and see what is left.`,
+    `The −${2 * h}x term must be split <b>equally</b> into two strips of <b>${h}x</b> each (width ${h}, as long as the full side x): ${h}x off the right and ${h}x off the bottom. If the split is unequal (e.g. ${ua}x and ${ub}x, see below) what is left is a <b>rectangle</b>, not a square, so it cannot be written as a square.`,
+    `<b>Dissect the right strip</b> (full height x → area ${h}x): the yellow part above = ${h}(x−${h}) and the orange corner = ${h}×${h} = ${hh}. Together they make <b>${h}x</b>.`,
+    `<b>Dissect the bottom strip</b> the same way: the yellow part = ${h}(x−${h}) and the corner ${hh} — <b>this orange corner belongs to both strips</b> (it is one piece, but counted in two strips).`,
+    `Pull out the <b>right strip</b> (the real corner ${hh} leaves with it) → <b>x² − ${h}x</b> is left.`,
+    `Pull out the <b>bottom strip</b>: by the formula we must remove another ${h}x, but this strip only has ${h}(x−${h}) of real material — the dashed ${h}×${h} box is the corner the right strip already took, so there is nothing left to remove there.`,
+    `The corner ${hh} was removed <b>twice</b> but there was material for only one. So the second time we must <b>scoop a ${h}×${h} piece from the bottom-right corner of the blue square</b> to complete the bottom strip to ${h}x, leaving a <b>hole</b>. The shape with the hole has area (x−${h})² − ${hh} = <b>x² − ${2 * h}x</b> exactly.`,
+    `To rebuild the complete blue square we must <b>add ${hh} back once</b> to plug the hole: <b>x² − ${2 * h}x + ${hh} = (x−${h})²</b>. The square has side x − ${h}.`,
+    k === 0 ? `Here c = ${c} = ${hh}, so the left side x² − ${2 * h}x + ${hh} <b>already matches the problem exactly</b> — nothing to add or subtract.`
+      : `Trick: <b>${k > 0 ? 'subtract' : 'add'} ${Math.abs(k)} on both sides</b>. The left side becomes x² − ${2 * h}x ${cS}, which <b>matches the problem exactly</b>; the right side is (x−${h})² ${remS}.`,
+    rem === 0 ? `The problem says = 0, so (x−${h})² = 0 → <b>x = ${h}</b> (double root).`
+      : k > 0 && Number.isInteger(Math.sqrt(k)) ? `The problem says = 0, so (x−${h})² − ${Math.sqrt(k)}² = 0. Use the <b>difference of squares</b> a² − b² = (a−b)(a+b) and finish.`
+        : k > 0 ? `The problem says = 0, so (x−${h})² = ${k}. Take square roots → <b>x = ${h} ± √${k}</b>.`
+          : `The problem says = 0, so (x−${h})² = ${sgn(k)}, which is <b>impossible</b> since a square is never negative → no real solution.`,
+  ];
+  return (en ? enA : th)[step];
+}
+function sqStop() { if (SQ.timer) { clearInterval(SQ.timer); SQ.timer = null; } const b = document.getElementById('sqPlay'); if (b) b.textContent = EN() ? '▶▶ Auto-play' : '▶▶ เล่นอัตโนมัติ'; }
+function sqGo(d) { sqStop(); SQ.step = Math.max(0, Math.min(SQ_LAST, SQ.step + d)); sqApply(false); }
+function sqGoto(n) { sqStop(); SQ.step = n; sqApply(false); }
+function sqPlay() {
+  if (SQ.timer) { sqStop(); return; }
+  if (SQ.step >= SQ_LAST) { SQ.step = 0; sqApply(false); }
+  document.getElementById('sqPlay').textContent = EN() ? '⏸ Pause' : '⏸ หยุด';
+  SQ.timer = setInterval(() => { if (SQ.step >= SQ_LAST) { sqStop(); return; } SQ.step++; sqApply(false); if (SQ.step >= SQ_LAST) sqStop(); }, 3200);
+}
+function renderSq() {
+  sqStop();
+  const en = EN(), { h, c } = SQ, b = -2 * h, rem = c - h * h;
+  document.getElementById('tab-sq').innerHTML = `
+    <div class="card">
+      <div class="card-title"><span class="icon">🟦</span><span>${en ? 'Completing the square with tiles' : 'กำลังสองสมบูรณ์ด้วยแผ่นพีชคณิต'}</span></div>
+      <p class="intro">${en ? 'The −2hx term is split into two strips of hx each, each as long as the full side x, along two sides of the x² square (they overlap at the h×h corner). Press "Next step" (or "Auto-play") and watch the strips slide out one at a time. You can change h and c below.' : 'พจน์ −2hx ถูกแบ่งเป็นสองแถบ แถบละ hx ยาวเต็มด้าน x ตามสองด้านของสี่เหลี่ยม x² (ทั้งสองแถบทับกันที่มุม h×h) กด "ขั้นถัดไป" (หรือ "เล่นอัตโนมัติ") แล้วดูแถบเลื่อนออกทีละขั้น ปรับค่า h และ c ได้ด้านล่าง'}</p>
+      <div class="slider-row"><b>h =</b><input type="range" id="sqH" min="1" max="9" step="1" value="${h}" oninput="SQ.h=parseFloat(this.value);renderSq()"><span class="slider-val">${h}</span> <span class="note">(b = −2h = ${sgn(b)})</span></div>
+      <div class="slider-row"><b>c =</b><input type="range" id="sqC" min="-40" max="90" step="1" value="${c}" oninput="SQ.c=parseFloat(this.value);renderSq()"><span class="slider-val">${sgn(c)}</span></div>
+      <div class="formula">x² ${sgn(b)}x ${c >= 0 ? '+' : '−'} ${Math.abs(c)} = 0</div>
+      ${tileSvg(h)}
+      <div class="sq-eq" id="sqEq"></div>
+      <div class="box-info" id="sqCap"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="sqPrev" onclick="sqGo(-1)">${en ? '◀ Back' : '◀ ย้อนกลับ'}</button>
+        <button class="btn" id="sqNext" onclick="sqGo(1)">${en ? 'Next step' : 'ขั้นถัดไป'} ▶ (<span id="sqCount"></span>)</button>
+        <button class="btn ghost" id="sqPlay" onclick="sqPlay()">${en ? '▶▶ Auto-play' : '▶▶ เล่นอัตโนมัติ'}</button>
+        <button class="btn ghost" onclick="sqGoto(0)">${en ? '↺ Restart' : '↺ เริ่มใหม่'}</button>
+      </div>
+      <div class="box-info">
+        ${al([['x²' + sgn(b) + 'x', '=', `(x−${h})² − ${h * h}`]])}
+        ${al([['x²' + sgn(b) + 'x' + (c >= 0 ? ' + ' : ' − ') + Math.abs(c), '=', `(x−${h})² ${sgn(rem)}`]])}
+      </div>
+      ${rem === 0 ? `<div class="readout box-ok"><b>${en ? 'Answer' : 'ตอบ'}: x = ${h}</b> ${en ? '(double root)' : '(รากซ้อน)'}</div>` :
+        (rem < 0 && Number.isInteger(Math.sqrt(-rem)) ? (() => { const r = Math.sqrt(-rem); return `<div class="readout box-ok">(x−${h})² − ${r}² = (x−${h}−${r})(x−${h}+${r}) = (x−${h - r})(x−${h + r})<br><b>${en ? 'Answer' : 'ตอบ'}: x = ${h - r} ${en ? 'or' : 'หรือ'} x = ${h + r}</b></div>`; })()
+          : `<div class="readout">${en ? 'Answer' : 'ตอบ'}: x = ${h} ± √${sgn(-rem)} ${rem > 0 ? (en ? ' — no real solution since (x−h)² cannot be negative' : ' — ไม่มีคำตอบจริง เพราะ (x−h)² ติดลบไม่ได้') : ''}</div>`)}
+      <div class="box-warn"><b>${en ? 'Reference example:' : 'ตัวอย่างอ้างอิง:'}</b> x² − 14x + 48 = 0 → h = 7, (x−7)² − 1 = 0 → x = 6 ${en ? 'or' : 'หรือ'} x = 8</div>
+    </div>`;
+  sqApply(true);
+}
+
+// ═══════════════════════ TAB 4: สูตร 4 สูตร ═══════════════════════
+const FORM_A = { a: 3 };
+function renderForm() {
+  const en = EN(), a = FORM_A.a;
+  document.getElementById('tab-form').innerHTML = `
+    <div class="card">
+      <div class="card-title"><span class="icon">📐</span><span>①</span><span>${en ? 'Difference of squares' : 'ผลต่างกำลังสอง'}</span></div>
+      <div class="formula">x² − a² = (x − a)(x + a)</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📐</span><span>②</span><span>${en ? 'Perfect square' : 'กำลังสองสมบูรณ์'}</span></div>
+      <div class="formula">(x ± a)² = x² ± 2ax + a²</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📐</span><span>③</span><span>${en ? 'Sum / difference of cubes' : 'ผลบวก/ผลต่างกำลังสาม'}</span></div>
+      <div class="formula">x³ ± a³ = (x ± a)(x² ∓ ax + a²)</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">📐</span><span>④</span><span>${en ? 'Cube of a binomial (Pascal pattern)' : 'กำลังสามของทวินาม (แพทเทิร์นปาสกาล)'}</span></div>
+      <div class="formula">(x ± a)³ = x³ ± 3x²a + 3xa² ± a³</div>
+      <div class="pascal">
+        ${[['1', 'x³', '3', '0'], ['3', 'x²a', '2', '1'], ['3', 'xa²', '1', '2'], ['1', 'a³', '0', '3']].map(([co, expr, px, pa]) =>
+          `<div class="pterm"><div class="co">${co}</div><div class="expr">${expr}</div><div class="arrows">x${en ? ' power' : ' กำลัง'} ${px} · a${en ? ' power' : ' กำลัง'} ${pa}</div></div>`).join('')}
+      </div>
+      <div class="box-info">${en ? '👀 Coefficients 1-3-3-1 (Pascal\'s triangle row 3). The power of x <b>counts down</b> 3→0 while the power of a <b>counts up</b> 0→3.' : '👀 สัมประสิทธิ์ 1-3-3-1 (แถวที่ 3 ของสามเหลี่ยมปาสกาล) เลขชี้กำลังของ x <b>ไล่ลง</b> 3→0 ส่วนของ a <b>ไล่ขึ้น</b> 0→3'}</div>
+      <div class="slider-row"><b>a =</b><input type="range" id="faA" min="1" max="6" step="1" value="${a}" oninput="FORM_A.a=parseFloat(this.value);renderForm()"><span class="slider-val">${a}</span></div>
+      <div id="faOut"></div>
+    </div>`;
+  const out = document.getElementById('faOut');
+  const plus = [1, 3 * a, 3 * a * a, a ** 3], minus = [1, -3 * a, 3 * a * a, -(a ** 3)];
+  out.innerHTML = al([[`(x + ${a})³`, '=', `x³ + ${plus[1]}x² + ${plus[2]}x + ${plus[3]}`], [`(x − ${a})³`, '=', `x³ − ${plus[1]}x² + ${plus[2]}x − ${plus[3]}`]]) +
+    `<div class="readout box-ok">${en ? 'check at x = 2' : 'ตรวจที่ x = 2'}: (2+${a})³ = ${(2 + a) ** 3} , 8 + ${plus[1]}(4) + ${plus[2]}(2) + ${plus[3]} = ${8 + plus[1] * 4 + plus[2] * 2 + plus[3]} ${((2 + a) ** 3) === (8 + plus[1] * 4 + plus[2] * 2 + plus[3]) ? '✅' : '❌'}</div>`;
+}
+
+// ═══════════════════════ แบบฝึกหัด ═══════════════════════
+const quizData = [
+  { q_th: '(3x + 2) + (x² + x + 5) เท่ากับข้อใด?', q_en: 'What is (3x + 2) + (x² + x + 5)?', opts: ['x² + 4x + 7', 'x² + 3x + 10', '4x² + 4x + 7', 'x² + 4x + 10'], ans: 0,
+    exp_th: 'รวมพจน์เหมือน: x² อยู่ตัวเดียว, 3x+x=4x, 2+5=7', exp_en: 'Collect like terms: x² alone, 3x+x=4x, 2+5=7' },
+  { q_th: 'x + 2x เท่ากับข้อใด และ x · 2x เท่ากับข้อใด?', q_en: 'What is x + 2x, and what is x · 2x?', opts: ['3x และ 2x²', '2x² และ 3x', '3x² และ 2x', '2x และ 3x²'], opts_en: ['3x and 2x²', '2x² and 3x', '3x² and 2x', '2x and 3x²'], ans: 0,
+    exp_th: 'บวก: รวมสัมประสิทธิ์ ได้ 3x — คูณ: บวกเลขชี้กำลัง ได้ 2x²', exp_en: 'Add: combine coefficients → 3x — Multiply: add exponents → 2x²' },
+  { q_th: '(2x − 1)(x + 3) เท่ากับข้อใด?', q_en: 'What is (2x − 1)(x + 3)?', opts: ['2x² + 5x − 3', '2x² − 5x − 3', '2x² + 5x + 3', '2x² + 2x − 3'], ans: 0,
+    exp_th: '2x·x+2x·3−1·x−1·3 = 2x²+6x−x−3 = 2x²+5x−3', exp_en: '2x·x+2x·3−1·x−1·3 = 2x²+6x−x−3 = 2x²+5x−3' },
+  { q_th: '3x³ + 6x² ดึงตัวร่วมได้เป็นข้อใด?', q_en: 'What is the common-factor form of 3x³ + 6x²?', opts: ['3x²(x + 2)', '3x(x² + 2x)', 'x²(3x + 6)', '3x³(1 + 2x)'], ans: 0,
+    exp_th: 'ห.ร.ม. ของสัมประสิทธิ์ = 3, เลขชี้กำลังต่ำสุดของ x = x²', exp_en: 'GCD of coefficients = 3, lowest shared power of x = x²' },
+  { q_th: 'x² + 3x + 2 แยกตัวประกอบได้เป็นข้อใด?', q_en: 'How does x² + 3x + 2 factor?', opts: ['(x + 1)(x + 2)', '(x − 1)(x − 2)', '(x + 1)(x − 2)', '(x + 3)(x + 1)'], ans: 0,
+    exp_th: 'หาสองจำนวนคูณกัน=2 บวกกัน=3 ได้ 1 และ 2', exp_en: 'Two numbers multiplying to 2 and adding to 3 are 1 and 2' },
+  { q_th: '2x² − 5x + 2 แยกตัวประกอบได้เป็นข้อใด?', q_en: 'How does 2x² − 5x + 2 factor?', opts: ['(2x − 1)(x − 2)', '(2x + 1)(x + 2)', '(2x − 2)(x − 1)', '(x − 1)(2x − 2)'], ans: 0,
+    exp_th: 'คูณไขว้ 2×(−2) + 1×(−1) = −5 ตรงกับ b', exp_en: 'Cross-multiply: 2×(−2) + 1×(−1) = −5, matching b' },
+  { q_th: 'x² − 14x + 48 = (x − 7)² + ข้อใด?', q_en: 'x² − 14x + 48 = (x − 7)² + what?', opts: ['−1', '1', '−49', '48'], ans: 0,
+    exp_th: '(x−7)² = x²−14x+49 ดังนั้น x²−14x+48 = (x−7)²−1', exp_en: '(x−7)² = x²−14x+49, so x²−14x+48 = (x−7)²−1' },
+  { q_th: 'ทำไมตอนดึงแผ่น −7x สองแถบออกจากสี่เหลี่ยม x² ต้องเติม +49 กลับ?', q_en: 'Why must +49 be added back after removing the two −7x strips from the x² square?', opts: ['เพราะมุม 7×7 ถูกลบซ้ำสองครั้ง', 'เพราะ 49 เป็นเลขสวย', 'เพราะต้องมีค่าคงที่เสมอ', 'ไม่จำเป็นต้องเติม'], opts_en: ['Because the 7×7 corner got subtracted twice', 'Because 49 is a nice number', 'A constant is always required', 'It is not necessary'], ans: 0,
+    exp_th: 'แถบทั้งสองทับกันที่มุม 7×7 การลบทั้งสองแถบจึงลบมุมนี้ไปสองครั้ง', exp_en: 'The two strips overlap at the 7×7 corner, so removing both subtracts that corner twice' },
+  { q_th: 'x² − 9 แยกตัวประกอบได้เป็นข้อใด?', q_en: 'How does x² − 9 factor?', opts: ['(x − 3)(x + 3)', '(x − 9)(x + 1)', '(x − 3)²', 'แยกไม่ได้'], opts_en: ['(x − 3)(x + 3)', '(x − 9)(x + 1)', '(x − 3)²', 'Cannot be factored'], ans: 0,
+    exp_th: 'ผลต่างกำลังสอง: x² − a² = (x−a)(x+a) โดย a = 3', exp_en: 'Difference of squares: x² − a² = (x−a)(x+a) with a = 3' },
+  { q_th: '(x + 2)³ มีสัมประสิทธิ์เรียงตามข้อใด?', q_en: 'What are the coefficients of (x + 2)³ in order?', opts: ['1, 3, 3, 1 (คูณด้วยกำลังของ 2)', '1, 2, 3, 4', '3, 3, 1, 1', '1, 1, 1, 1'], opts_en: ['1, 3, 3, 1 (times powers of 2)', '1, 2, 3, 4', '3, 3, 1, 1', '1, 1, 1, 1'], ans: 0,
+    exp_th: 'สัมประสิทธิ์ทวินามคือ 1,3,3,1 แล้วคูณด้วย aⁿ ตามลำดับ (a=2): 1, 6, 12, 8', exp_en: 'Binomial coefficients are 1,3,3,1, multiplied by increasing powers of a (a=2): 1, 6, 12, 8' },
+];
+let qIdx = 0, score = 0, answered = false;
+function qt(key) {
+  const en = EN();
+  return { prog: en ? `Question ${qIdx + 1} / ${quizData.length}` : `ข้อที่ ${qIdx + 1} / ${quizData.length}`,
+    ok: en ? '✅ Correct! ' : '✅ ถูกต้อง! ', bad: en ? '❌ Not quite — ' : '❌ ไม่ถูกต้อง — ', title: en ? 'Your Score' : 'ผลคะแนนของคุณ' }[key];
+}
+function grade(s) {
+  const r = s / quizData.length;
+  if (EN()) return r >= .9 ? '🌟 Excellent!' : r >= .7 ? '👍 Great job!' : r >= .5 ? '💪 Not bad, review a bit' : '📚 Go back and review';
+  return r >= .9 ? '🌟 ยอดเยี่ยมมาก!' : r >= .7 ? '👍 ดีมาก!' : r >= .5 ? '💪 พอใช้ได้ ลองทบทวนดูนะ' : '📚 ลองกลับไปทบทวนอีกรอบ';
+}
+function initQuiz() {
+  qIdx = 0; score = 0; answered = false;
+  document.getElementById('quizScore').textContent = 0;
+  document.getElementById('quizTotal').textContent = quizData.length;
+  document.getElementById('btnRetry').style.display = 'none';
+  renderQuestion();
+}
+function renderQuestion() {
+  const q = quizData[qIdx], en = EN();
+  answered = false;
+  document.getElementById('quizProgress').textContent = qt('prog');
+  document.getElementById('btnNext').style.display = 'none';
+  const opts = (en && q.opts_en) ? q.opts_en : q.opts;
+  document.getElementById('quizBox').innerHTML = `
+    <div class="quiz-q">${qIdx + 1}. ${en ? q.q_en : q.q_th}</div>
+    <div class="quiz-opts">${opts.map((o, i) => `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>`;
+}
+function refreshQuizLang() {
+  const box = document.getElementById('quizBox');
+  if (!box || !box.querySelector('.quiz-q')) return;
+  const q = quizData[qIdx], en = EN();
+  document.getElementById('quizProgress').textContent = qt('prog');
+  box.querySelector('.quiz-q').innerHTML = `${qIdx + 1}. ${en ? q.q_en : q.q_th}`;
+  const opts = (en && q.opts_en) ? q.opts_en : q.opts;
+  box.querySelectorAll('.quiz-opt').forEach((b, i) => b.innerHTML = opts[i]);
+  if (answered) {
+    const fb = document.getElementById('qfb');
+    if (fb) fb.innerHTML = (fb.classList.contains('ok') ? qt('ok') : qt('bad')) + (en ? q.exp_en : q.exp_th);
+  }
+  const card = document.getElementById('scoreCard');
+  if (card) card.outerHTML = scoreCardHtml();
+}
+function scoreCardHtml() {
+  return `<div id="scoreCard" style="margin-top:20px; background:linear-gradient(135deg,#1C3B22,#2E5936); color:white; border-radius:16px; padding:24px; text-align:center;">
+    <div style="font-size:2.5rem;">🎉</div><div style="font-size:1.5rem; font-weight:800; margin:8px 0;">${qt('title')}</div>
+    <div style="font-size:3rem; font-weight:800;">${score} / ${quizData.length}</div>
+    <div style="font-size:1.1rem; opacity:.9; margin-top:8px;">${grade(score)}</div></div>`;
+}
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIdx], exp = EN() ? q.exp_en : q.exp_th, fb = document.getElementById('qfb');
+  document.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+    if (idx === q.ans) b.classList.add('correct'); else if (idx === i) b.classList.add('wrong');
+    b.style.pointerEvents = 'none';
+  });
+  if (i === q.ans) { score++; document.getElementById('quizScore').textContent = score; fb.className = 'quiz-feedback ok'; fb.innerHTML = qt('ok') + exp; }
+  else { fb.className = 'quiz-feedback err'; fb.innerHTML = qt('bad') + exp; }
+  if (qIdx < quizData.length - 1) document.getElementById('btnNext').style.display = 'inline-block';
+  else {
+    document.getElementById('btnRetry').style.display = 'inline-block';
+    setTimeout(() => { document.getElementById('quizBox').insertAdjacentHTML('beforeend', scoreCardHtml()); }, 300);
+  }
+}
+function nextQuestion() { qIdx++; renderQuestion(); }
+
+window.addEventListener('load', () => { initQuiz(); applyLang(getLang()); });
+</script>
+<script id="pen-js">
+//  ═══ ปากกาสี (ขีดเขียนทับสื่อ) — tools/build_lessons.py ใส่ให้ทุกหน้าสื่อเป็นสคริปต์ id=pen-js (ห้ามแก้ในหน้า แก้ไฟล์นี้แล้วรันสคริปต์ใหม่) ═══
+// ปุ่มปากกามุมล่างขวา · คีย์ P เปิด/ปิด (ดูตำแหน่งปุ่ม ใช้ได้ทั้งแป้นไทย) · Esc ปิด · Ctrl+Z ย้อน
+// เส้นผูกกับกล่องที่เริ่มขีด (.card / section / main ที่ใกล้ที่สุด) → เลื่อนจอแล้วเส้นตามเนื้อหา, แท็บถูกซ่อน = เส้นซ่อน
+//   + ผูกกับฉากของ makeScenes ใน lesson_kit (host.dataset.scene) → เปลี่ยนฉาก เส้นซ่อน กลับมาฉากเดิมเส้นยังอยู่
+//   เส้นไม่ได้บันทึกถาวร (รีเฟรชหน้า = หาย) · ไม่พึ่งโค้ดของหน้า (ภาษาอ่านจาก <html lang>)
+// อุปกรณ์: เมาส์/ปากกา stylus ขีดได้ · นิ้วขีดได้จนกว่าจะเห็นปากกา stylus ครั้งแรก จากนั้นนิ้วกลับไปเลื่อนจอ/ลากของในฉาก (กันฝ่ามือ)
+// สีอ่านจาก --g-red/--g-blue/--g-green/--ink ทุกครั้งที่วาด → สลับโหมดมืดแล้วสีเปลี่ยนตาม
+(function () {
+  if (window.__penInk) return; window.__penInk = true;
+  const COLORS = [['red', '--g-red', '#D32F2F', 'แดง', 'Red'], ['blue', '--g-blue', '#1E66D0', 'น้ำเงิน', 'Blue'],
+    ['green', '--g-green', '#2E9E4F', 'เขียว', 'Green'], ['yellow', null, '#FFC400', 'เหลือง', 'Yellow'], ['ink', '--ink', '#000000', 'ดำ/ขาว', 'Black/White']];
+  const S = { on: false, tool: 'pen', color: 'red', strokes: [], hist: [], sawPen: false, cur: null, eraseDel: null, id: null, eatUntil: 0 };
+  const ICON = {
+    pen: '<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z"/><path d="M14.5 6.1l3.4 3.4"/></svg>',
+    hl: '<svg viewBox="0 0 24 24"><path d="M9 14l-3 3v3h6l1-1"/><path d="M9 14l7.5-9.5a2 2 0 0 1 2.9-.3l.4.4a2 2 0 0 1-.3 2.9L10 15z"/><path d="M14 20h6"/></svg>',
+    eraser: '<svg viewBox="0 0 24 24"><path d="M8.5 20H20"/><path d="M4.6 15.4l9.9-9.9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7.2z"/><path d="M9 11l5 5"/></svg>',
+    undo: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    clear: '<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5.5 7l1 13h11l1-13"/><path d="M9 7V4h6v3"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  const LBL = { pen: ['ปากกา (P)', 'Pen (P)'], hl: ['ปากกาเน้นข้อความ', 'Highlighter'], eraser: ['ยางลบ (ลบทีละเส้น)', 'Eraser (whole stroke)'],
+    undo: ['ย้อนกลับ (Ctrl+Z)', 'Undo (Ctrl+Z)'], clear: ['ล้างเส้นในหน้านี้', 'Clear this view'], close: ['ปิดปากกา (Esc)', 'Close pen (Esc)'] };
+  const isEn = () => document.documentElement.lang === 'en';
+  const L = k => LBL[k][isEn() ? 1 : 0];
+
+  let cv, ctx, bar, dpr = 1, W = 0, H = 0, queued = false;
+  const colorOf = c => { const d = COLORS.find(x => x[0] === c) || COLORS[0]; if (d[1]) { const v = getComputedStyle(document.documentElement).getPropertyValue(d[1]).trim(); if (v) return v; } return d[2]; };
+  const visible = s => s.anchor.isConnected && s.anchor.getClientRects().length > 0 && (!s.host || (s.host.isConnected && s.host.dataset.scene === s.scene));
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1; W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); paint();
+  }
+  function schedule() { if (queued || (!S.strokes.length && !S.cur)) return; queued = true; requestAnimationFrame(() => { queued = false; paint(); }); }
+  function strokePath(s, ox, oy, perSeg) {
+    const p = s.pts, n = p.length;
+    if (n === 1) { ctx.beginPath(); ctx.arc(ox + p[0][0], oy + p[0][1], s.w * (perSeg ? .4 + p[0][2] * 1.2 : 1) / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    if (!perSeg) {
+      ctx.beginPath(); ctx.moveTo(ox + p[0][0], oy + p[0][1]);
+      for (let i = 1; i < n - 1; i++) ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + (p[i][0] + p[i + 1][0]) / 2, oy + (p[i][1] + p[i + 1][1]) / 2);
+      ctx.lineTo(ox + p[n - 1][0], oy + p[n - 1][1]); ctx.stroke(); return;
+    }
+    let sx = p[0][0], sy = p[0][1];
+    for (let i = 1; i < n; i++) {
+      const last = i === n - 1, ex = last ? p[i][0] : (p[i][0] + p[i + 1][0]) / 2, ey = last ? p[i][1] : (p[i][1] + p[i + 1][1]) / 2;
+      ctx.lineWidth = s.w * (.4 + p[i][2] * 1.2);
+      ctx.beginPath(); ctx.moveTo(ox + sx, oy + sy);
+      if (last) ctx.lineTo(ox + ex, oy + ey); else ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + ex, oy + ey);
+      ctx.stroke(); sx = ex; sy = ey;
+    }
+  }
+  function paint() {
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const rects = new Map();
+    for (const s of S.strokes) {
+      if (!s.pts.length || !visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const c = colorOf(s.color);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = c; ctx.fillStyle = c;
+      if (s.tool === 'hl') { ctx.globalAlpha = .32; ctx.lineWidth = s.w; strokePath(s, r.left, r.top, false); }
+      else strokePath(s, r.left, r.top, true);
+      ctx.restore();
+    }
+  }
+
+  // ── รับการขีด ──
+  const inBar = e => e.target && e.target.closest && e.target.closest('#penBar');
+  function claims(e) {
+    if (!S.on || inBar(e)) return false;
+    if (e.pointerType === 'pen') { if (!S.sawPen) { S.sawPen = true; syncMode(); } return true; }
+    if (e.pointerType === 'mouse') return e.button === 0;
+    return e.pointerType === 'touch' && !S.sawPen;
+  }
+  const swallow = e => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+  // ยางลบ: ลากผ่านเส้นไหน ลบทั้งเส้น — เช็คระยะจาก "แนวที่ลาก" (จุดก่อน→จุดนี้) ถึงทุกช่วงของเส้น ลากเร็วก็ไม่พลาด
+  const segDist = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+  let eLast = null;
+  function eraseAt(x, y) {
+    const from = eLast || [x, y], steps = Math.max(1, Math.ceil(Math.hypot(x - from[0], y - from[1]) / 6)), rects = new Map();
+    eLast = [x, y];
+    for (let i = S.strokes.length - 1; i >= 0; i--) {
+      const s = S.strokes[i]; if (!visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const pad = 10 + s.w / 2, p = s.pts;
+      let hit = false;
+      for (let k = 0; k <= steps && !hit; k++) {
+        const qx = from[0] + (x - from[0]) * k / steps - r.left, qy = from[1] + (y - from[1]) * k / steps - r.top;
+        for (let j = 0; j < p.length && !hit; j++) { const b = p[Math.min(j + 1, p.length - 1)]; hit = segDist(qx, qy, p[j][0], p[j][1], b[0], b[1]) < pad; }
+      }
+      if (hit) { S.strokes.splice(i, 1); S.eraseDel.push(s); }
+    }
+    paint();
+  }
+  function addPts(e) {
+    const s = S.cur, r = s.anchor.getBoundingClientRect();
+    const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of (co.length ? co : [e])) {
+      const x = ev.clientX - r.left, y = ev.clientY - r.top, last = s.pts[s.pts.length - 1];
+      if (last && Math.hypot(x - last[0], y - last[1]) < 1.2) continue;
+      s.pts.push([x, y, ev.pointerType === 'pen' && ev.pressure > 0 ? ev.pressure : .5]);
+    }
+  }
+  window.addEventListener('pointerdown', e => {
+    if (!claims(e) || S.id !== null) return;
+    swallow(e); S.id = e.pointerId;
+    if (S.tool === 'eraser') { S.eraseDel = []; eLast = null; eraseAt(e.clientX, e.clientY); return; }
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const anchor = (under && under.closest('.card, section, main')) || document.querySelector('main') || document.body;
+    const host = under && under.closest('[data-scene]');
+    S.cur = { anchor, host: host || null, scene: host ? host.dataset.scene : null, tool: S.tool, color: S.color, w: S.tool === 'hl' ? 20 : 3.6, pts: [] };
+    S.strokes.push(S.cur); addPts(e); paint();
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e);
+    if (S.cur) { addPts(e); schedule(); } else if (S.eraseDel) eraseAt(e.clientX, e.clientY);
+  }, true);
+  const end = e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e); S.id = null; S.eatUntil = Date.now() + 250;
+    if (S.cur) { S.hist.push({ add: S.cur }); S.cur = null; }
+    if (S.eraseDel) { if (S.eraseDel.length) S.hist.push({ del: S.eraseDel }); S.eraseDel = null; }
+    paint();
+  };
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+  // ขีดเสร็จแล้วอย่าให้ "คลิก" หลุดไปกดปุ่ม/ชิปที่อยู่ใต้เส้น
+  window.addEventListener('click', e => { if (S.on && Date.now() < S.eatUntil && !inBar(e)) swallow(e); }, true);
+  // iPad: ปากกา Apple Pencil ลากแล้วจอเลื่อน → กันเฉพาะสัมผัสที่มาจากปากกา (นิ้วยังเลื่อนจอได้)
+  const isStylus = e => Array.prototype.some.call(e.touches, t => t.touchType === 'stylus');
+  window.addEventListener('touchstart', e => {
+    if (!S.on || inBar(e) || !isStylus(e)) return;
+    e.preventDefault(); if (!S.sawPen) { S.sawPen = true; syncMode(); }
+  }, { capture: true, passive: false });
+  window.addEventListener('touchmove', e => { if (S.on && isStylus(e)) e.preventDefault(); }, { capture: true, passive: false });
+
+  // ── ประวัติ ──
+  function undo() {
+    const h = S.hist.pop(); if (!h) return;
+    if (h.add) { const i = S.strokes.indexOf(h.add); if (i >= 0) S.strokes.splice(i, 1); }
+    if (h.del) S.strokes.push(...h.del);
+    paint();
+  }
+  function clearView() {
+    const del = S.strokes.filter(visible); if (!del.length) return;
+    S.strokes = S.strokes.filter(s => !del.includes(s)); S.hist.push({ del }); paint();
+  }
+
+  // ── แถบเครื่องมือ ──
+  function syncMode() {
+    const root = document.documentElement;
+    root.classList.toggle('pen-on', S.on);
+    root.classList.toggle('pen-finger', S.on && !S.sawPen);
+    root.classList.toggle('pen-erase', S.on && S.tool === 'eraser');
+    if (!bar) return;
+    bar.classList.toggle('open', S.on);
+    bar.querySelectorAll('.pen-sw').forEach(b => b.classList.toggle('sel', S.tool !== 'eraser' && b.dataset.c === S.color));
+    bar.querySelector('[data-t="hl"]').classList.toggle('sel', S.tool === 'hl');
+    bar.querySelector('[data-t="eraser"]').classList.toggle('sel', S.tool === 'eraser');
+    const m = bar.querySelector('.pen-main'); m.setAttribute('aria-pressed', S.on ? 'true' : 'false');
+    m.innerHTML = S.on ? ICON.close : ICON.pen;
+  }
+  function setOn(v) { S.on = v; if (!v) { S.id = null; S.cur = null; S.eraseDel = null; } syncMode(); relabel(); }
+  function relabel() {
+    if (!bar) return;
+    bar.querySelectorAll('[data-l]').forEach(b => { const k = b.dataset.l; const t = k === 'main' ? (S.on ? L('close') : L('pen')) : L(k); b.title = t; b.setAttribute('aria-label', t); });
+    bar.querySelectorAll('.pen-sw').forEach(b => { const d = COLORS.find(x => x[0] === b.dataset.c); const t = isEn() ? d[4] : d[3]; b.title = t; b.setAttribute('aria-label', t); });
+  }
+  function build() {
+    cv = document.createElement('canvas'); cv.id = 'penCanvas'; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d'); document.body.appendChild(cv);
+    bar = document.createElement('div'); bar.id = 'penBar'; bar.className = 'pen-bar';
+    bar.innerHTML = '<div class="pen-tools">'
+      + COLORS.map(c => `<button type="button" class="pen-sw pen-c-${c[0]}" data-c="${c[0]}"><span></span></button>`).join('')
+      + '<span class="pen-sep"></span>'
+      + `<button type="button" class="pen-btn" data-t="hl" data-l="hl">${ICON.hl}</button>`
+      + `<button type="button" class="pen-btn" data-t="eraser" data-l="eraser">${ICON.eraser}</button>`
+      + `<button type="button" class="pen-btn" data-a="undo" data-l="undo">${ICON.undo}</button>`
+      + `<button type="button" class="pen-btn" data-a="clear" data-l="clear">${ICON.clear}</button>`
+      + '</div>'
+      + `<button type="button" class="pen-main" data-l="main" aria-pressed="false">${ICON.pen}</button>`;
+    document.body.appendChild(bar);
+    // iPad + Apple Pencil: จิ้มด้วยปากกามักขยับนิดนึง → Safari ไม่ยิง "click" ให้ ปุ่มเลยกดไม่ติด (นิ้วกดได้ปกติ)
+    // → ปากกา stylus ให้ทำงานตอนยกปากกา (pointerup) บนปุ่มเดียวกับที่จิ้มลง แล้วกัน click ที่อาจตามมาไม่ให้กดซ้ำ
+    let penBtn = null, penTapAt = 0;
+    bar.addEventListener('pointerdown', e => { penBtn = e.pointerType === 'pen' ? e.target.closest('button') : null; });
+    bar.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'pen' || !penBtn) return;
+      const b = penBtn; penBtn = null;
+      const r = b.getBoundingClientRect(), slop = 14;   // ยกปากกาเลยขอบปุ่มได้นิดหน่อย
+      if (e.clientX < r.left - slop || e.clientX > r.right + slop || e.clientY < r.top - slop || e.clientY > r.bottom + slop) return;
+      e.preventDefault(); penTapAt = Date.now(); act(b);
+    });
+    bar.addEventListener('pointercancel', () => { penBtn = null; });
+    bar.addEventListener('click', e => {
+      if (Date.now() - penTapAt < 700) return;
+      const b = e.target.closest('button'); if (b) act(b);
+    });
+    function act(b) {
+      if (b.classList.contains('pen-main')) { setOn(!S.on); return; }
+      if (b.dataset.c) { S.color = b.dataset.c; if (S.tool === 'eraser') S.tool = 'pen'; }
+      else if (b.dataset.t) S.tool = S.tool === b.dataset.t ? 'pen' : b.dataset.t;
+      else if (b.dataset.a === 'undo') undo();
+      else if (b.dataset.a === 'clear') clearView();
+      syncMode();
+    }
+    resize(); syncMode(); relabel();
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('themechange', () => paint());
+    new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'data-scene', 'data-theme', 'style'] });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(schedule).observe(document.body);
+    new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (typing) return;
+    if (e.code === 'KeyP' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setOn(!S.on); }
+    else if (e.key === 'Escape' && S.on) setOn(false);
+    else if (S.on && (e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { e.preventDefault(); undo(); }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+//  ═══ END ปากกาสี ═══
+</script>
+<script id="theme-js">
+// ── ปุ่มสลับโหมดสว่าง/มืด (สร้างโดย tools/build_lessons.py) — จำค่าไว้ใน localStorage 'siteTheme' ──
+// สื่อที่วาดด้วย canvas หรือเก็บสีไว้ในตัวแปร ให้ฟัง window 'themechange' แล้ววาดใหม่
+function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function syncThemeButton() {
+  const b = document.getElementById('themeToggle');
+  if (!b) return;
+  const dark = currentTheme() === 'dark';
+  b.innerHTML = dark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+  const en = document.documentElement.lang === 'en';
+  b.title = dark ? (en ? 'Switch to light mode' : 'เปลี่ยนเป็นโหมดสว่าง') : (en ? 'Switch to dark mode' : 'เปลี่ยนเป็นโหมดมืด');
+  b.setAttribute('aria-label', b.title);
+}
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('siteTheme', next); } catch (e) {}
+  syncThemeButton();
+  window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+}
+// ── ตัวปรับสีโหมดมืดตอนรัน: สีที่ JS เขียนตรงๆ ลงกราฟ SVG (fill/stroke) หรือ style="" ──
+// โหมดมืด: สีเข้ม → สว่าง (คงเฉดเดิม), พื้นอ่อน → เข้ม, สีสดกลางๆ คงไว้ — กลับโหมดสว่างจะคืนค่าเดิม
+(function () {
+  function parse(c) {
+    c = String(c).trim().toLowerCase();
+    if (c === 'white') c = '#ffffff'; else if (c === 'black') c = '#000000';
+    let m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+    if (m) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255, 1]; }
+    m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+    m = c.match(/^color\(srgb ([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    return null;
+  }
+  function toHsl(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+  function hue(p, q, t) { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return p + (q - p) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6; return p; }
+  function toRgb(h, s, l) { if (!s) return [l, l, l]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [hue(p, q, h + 1 / 3), hue(p, q, h), hue(p, q, h - 1 / 3)]; }
+  function fmt(rgb, a) { const v = rgb.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255)); return a < 1 ? 'rgba(' + v.join(',') + ',' + a + ')' : '#' + v.map(x => x.toString(16).padStart(2, '0')).join(''); }
+  // role: 'fg' ตัวหนังสือ, 'bg' พื้น, 'shape' พื้นของรูปใน SVG, 'stroke' เส้นใน SVG
+  function remap(c, role) {
+    const p = parse(c); if (!p) return null;
+    const hsl = toHsl(p[0], p[1], p[2]), h = hsl[0], s = hsl[1], l = hsl[2];
+    if (role === 'fg' && l >= .6) return null;
+    if ((role === 'fg' && l < .6) || ((role === 'shape' || role === 'stroke') && l < .5)) { return fmt(toRgb(h, Math.min(s, .85), .9 - l * .35), p[3]); }
+    if (role === 'stroke') { if (l <= .82) return null; return l > .97 && s < .1 ? 'var(--card)' : fmt(toRgb(h, Math.min(s, .3), .2 + (1 - l) * .5), p[3]); }
+    if (l <= .72) return null;
+    if (p[3] < 1) return fmt(toRgb(h, Math.min(s, .6), .55), p[3]);
+    return fmt(toRgb(h, Math.min(s, .45), .09 + (1 - l) * .55), 1);
+  }
+  const SKIP = 'header, header *, .lesson-cover, .lesson-cover *';
+  function adapt() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    for (const el of document.querySelectorAll('svg [fill], svg [stroke]')) {
+      if (el.matches(SKIP)) continue;
+      for (const prop of ['fill', 'stroke']) {
+        const flag = 'data-dk-' + prop;
+        if (!dark) { if (el.hasAttribute(flag)) { el.style.removeProperty(prop); el.removeAttribute(flag); } continue; }
+        const v = el.getAttribute(prop);
+        if (!v || v.includes('var(')) continue;
+        const tag = el.tagName.toLowerCase();
+        const role = prop === 'stroke' ? 'stroke' : (tag === 'text' || tag === 'tspan') ? 'fg' : 'shape';
+        const m = remap(v, role);
+        if (m && el.style.getPropertyValue(prop) !== m) { el.style.setProperty(prop, m); el.setAttribute(flag, ''); }
+      }
+    }
+    for (const el of document.querySelectorAll('body [style]')) {
+      if (el.matches(SKIP) || el.closest('svg')) continue;
+      if (!dark) { if (el.hasAttribute('data-dk-style')) { el.style.cssText = el.getAttribute('data-dk-style'); el.removeAttribute('data-dk-style'); } continue; }
+      if (el.hasAttribute('data-dk-style')) continue;
+      const st = el.style, orig = st.cssText;
+      let changed = false;
+      const bgKept = st.backgroundColor && !remap(st.backgroundColor, 'bg');
+      for (const pr of [['background-color', 'bg'], ['color', 'fg'], ['border-color', 'stroke']]) {
+        const v = st.getPropertyValue(pr[0]);
+        if (!v || v.includes('var(') || (pr[1] === 'fg' && bgKept)) continue;
+        let m = remap(v, pr[1]);
+        // แถบสีเล็กๆ (ตัวอย่างสีในคำอธิบายกราฟ) ที่เป็นสีเข้ม → ทำแบบเส้น: ยกให้สว่าง
+        if (!m && pr[1] === 'bg' && el.offsetWidth * el.offsetHeight < 1500) m = remap(v, 'stroke');
+        if (m) { st.setProperty(pr[0], m); changed = true; }
+      }
+      if (changed) el.setAttribute('data-dk-style', orig);
+    }
+    clearTimeout(fcTimer);
+    fcTimer = setTimeout(() => { mo.disconnect(); fixContrast(); watch(); }, 300);
+  }
+  let fcTimer = 0;
+  function rgbOf(c) { const p = parse(c); return p ? p : null; }
+  function lum(p) { const f = v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(p[0]) + .7152 * f(p[1]) + .0722 * f(p[2]); }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function bgBehind(el) {
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage !== 'none') return null;
+      const c = rgbOf(cs.backgroundColor);
+      if (!c) return null;
+      if (c[3] >= .9) return c;
+    }
+    return rgbOf(getComputedStyle(document.body).backgroundColor);
+  }
+  function readable(fg, bg) {
+    const hsl = toHsl(fg[0], fg[1], fg[2]), darker = lum(bg) > .4;
+    for (let l = hsl[2], i = 0; i < 25; i++) {
+      l = darker ? l - .035 : l + .035;
+      if (l < .05 || l > .97) break;
+      const c = toRgb(hsl[0], Math.min(hsl[1], .9), l);
+      if (contrast([c[0], c[1], c[2], 1], bg) >= 3.6) return fmt(c, 1);
+    }
+    return darker ? '#121212' : '#ffffff';
+  }
+  function fixContrast() {
+    for (const el of document.querySelectorAll('[data-dk-c]')) { el.style.color = el.getAttribute('data-dk-c'); el.removeAttribute('data-dk-c'); }
+    for (const el of document.querySelectorAll('body *')) {
+      if (el.closest('svg, header, script, style')) continue;
+      let own = false;
+      for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { own = true; break; }
+      if (!own) continue;
+      const fg = rgbOf(getComputedStyle(el).color), bg = bgBehind(el);
+      if (!fg || !bg || fg[3] < .5) continue;
+      if (contrast(fg, bg) >= 3) continue;
+      el.setAttribute('data-dk-c', el.style.color || '');
+      el.style.color = readable(fg, bg);
+    }
+    // ตัวเลขแกน/ป้ายสีเทากลางๆ ในกราฟ (#94A3B8 บนพื้นขาว) — ปรับเฉพาะสีเทา ไม่แตะตัวหนังสือขาวบนป้ายสี
+    for (const el of document.querySelectorAll('[data-dk-sf]')) { el.style.fill = el.getAttribute('data-dk-sf'); el.removeAttribute('data-dk-sf'); }
+    for (const el of document.querySelectorAll('svg text')) {
+      if (el.closest('header, .lesson-cover')) continue;
+      const fg = rgbOf(getComputedStyle(el).fill);
+      if (!fg) continue;
+      const hsl = toHsl(fg[0], fg[1], fg[2]);
+      if (hsl[1] > .3 || hsl[2] < .3 || hsl[2] > .8) continue;
+      const bg = bgBehind(el.ownerSVGElement || el);
+      if (!bg || contrast(fg, bg) >= 3.2) continue;
+      el.setAttribute('data-dk-sf', el.style.fill || '');
+      el.style.fill = readable(fg, bg);
+    }
+  }
+  let queued = false;
+  const mo = new MutationObserver(schedule);
+  function watch() { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['fill', 'stroke', 'style'] }); }
+  function schedule() { if (queued) return; queued = true; setTimeout(() => { queued = false; mo.disconnect(); adapt(); watch(); }, 30); }
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  watch(); schedule();
+})();
+syncThemeButton();
+new MutationObserver(syncThemeButton).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+// แถบแท็บบนจอแคบเลื่อนซ้าย-ขวาได้: กดแท็บแล้วเลื่อนปุ่มนั้นมาให้เห็นทั้งปุ่ม
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('nav .tab-btn');
+  if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

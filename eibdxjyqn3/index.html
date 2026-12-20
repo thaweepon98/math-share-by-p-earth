@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- site-icon:start -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='9' fill='%23FFFFFF'/%3E%3Crect x='0.75' y='0.75' width='38.5' height='38.5' rx='8.4' fill='none' stroke='%23B5D4F4' stroke-width='1.5'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30.5 V9.5 H17 C25.5 9.5 25.5 21.5 17 21.5 H10' stroke='%230064E0' stroke-width='4.6'/%3E%3Cpath d='M32.4 6.6 L30.4 12.6' stroke='%23EF9F27' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<!-- site-icon:end -->
+<script id="theme-boot">(function(){var t='light';try{t=localStorage.getItem('siteTheme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการสอน : ระบบพิกัดฉาก 3 มิติ ม.5</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1C3B22; --secondary: #FF8A3D; --accent: #68EF3F; --accent-2: #3FA82E; --warning: #FFB347;
+    --bg: #F3F7EC; --card: #FFFFFF; --text: #2D3748; --muted: #718096; --border: #E2E8F0;
+    --shadow: 0 4px 24px rgba(28,59,34,0.10); --radius: 16px;
+    --pos: #047857; --pos-bg: #ECFDF5; --neg: #BE185D; --neg-bg: #FFF4EC;
+    --cu: #2563EB; --cv: #DC2626; --cw: #7C3AED; --cr: #111827; --ci: #059669; --cj: #EA580C; --ck: #0891B2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Anuphan', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header { background: linear-gradient(135deg, #1C3B22 0%, #2E5936 100%); color: white; padding: 28px 40px 20px; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+  header h1 { font-size: 2rem; font-weight: 800; letter-spacing: .5px; }
+  header p { font-size: 1rem; opacity: .85; margin-top: 4px; }
+  .back-link { position: absolute; top: 14px; left: 20px; color: white; text-decoration: none; font-size: .85rem; font-weight: 600; opacity: .9; z-index: 2; }
+  .back-link:hover { opacity: 1; text-decoration: underline; }
+  .lang-toggle { position: absolute; top: 14px; right: 20px; background: rgba(255,255,255,.15); color: white; border: 1.5px solid rgba(255,255,255,.5); border-radius: 20px; padding: 5px 14px; font-family: 'Anuphan', sans-serif; font-size: .8rem; font-weight: 700; cursor: pointer; z-index: 2; }
+  .lang-toggle:hover { background: rgba(255,255,255,.28); }
+
+  nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 20px 24px 0; background: white; border-bottom: 3px solid var(--border); }
+  .tab-btn { padding: 10px 18px; border: none; background: transparent; border-radius: 10px 10px 0 0; font-family: 'Anuphan', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all .25s; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+  .tab-btn:hover { color: var(--primary); background: #E3F3D8; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: #E3F3D8; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  .tab-panel { display: none; animation: fadeIn .35s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 24px; }
+  .card-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .card-title .icon { font-size: 1.5rem; }
+  .intro { font-size: 1.02rem; line-height: 1.8; margin-bottom: 14px; }
+  .box-info { background: #EEF7E6; border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .box-warn { background: #FFF7ED; border-left: 4px solid var(--warning); border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .box-ok   { background: #ECFDF5; border-left: 4px solid var(--accent);  border-radius: 10px; padding: 14px 18px; margin: 14px 0; line-height: 1.8; }
+  .formula { background: linear-gradient(135deg,#1C3B22,#2E5936); color: white; border-radius: 12px; padding: 14px 24px; text-align: center; font-size: 1.3rem; font-weight: 700; margin: 14px 0; letter-spacing: .5px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 6px; line-height: 1.9; }
+  .link-tag { display: inline-block; background: #E3F3D8; color: var(--primary); border-radius: 999px; padding: 2px 12px; font-size: .78rem; font-weight: 700; margin: 2px 4px 2px 0; }
+  .note { color: var(--muted); font-size: .9rem; }
+
+  .btn { padding: 10px 24px; background: var(--primary); color: white; border: none; border-radius: 30px; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, opacity .2s; }
+  .btn:hover:not(:disabled) { background: #2E5936; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .btn.ghost:hover:not(:disabled) { background: #E3F3D8; }
+  .btn.small { padding: 6px 16px; font-size: .9rem; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { padding: 8px 16px; border: 2px solid var(--border); border-radius: 30px; background: #fff; font-family: 'Anuphan', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.wrong { border-color: var(--neg); background: var(--neg-bg); color: var(--neg); }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; font-weight: 700; line-height: 1; vertical-align: middle; margin: 0 4px; }
+  .frac .num { font-size: 1em; border-bottom: 2.5px solid currentColor; padding-bottom: 2px; min-width: 18px; text-align: center; white-space: nowrap; }
+  .frac .den { font-size: 1em; padding-top: 3px; min-width: 18px; text-align: center; white-space: nowrap; }
+  .frac .num:has(.v) { padding-top: .55em; }
+
+  /* ตัวแปรเวกเตอร์: ลูกศรบนหัว (วาดด้วย CSS เพราะอักขระลูกศรรวมแสดงไม่ได้ในหลายฟอนต์) */
+  .v { position: relative; display: inline-block; font-style: normal; white-space: nowrap; line-height: 1; padding-top: .34em; }
+  .v::before { content: ''; position: absolute; left: 4%; right: 4%; top: .14em; height: 0; border-top: .08em solid currentColor; }
+  .v::after { content: ''; position: absolute; right: 4%; top: .14em; width: .32em; height: .32em; border-top: .08em solid currentColor; border-right: .08em solid currentColor; transform: translate(-4%, -50%) rotate(45deg) scale(.75); transform-origin: center; }
+  .v.tall { padding-top: .5em; }
+  .v.tall::before, .v.tall::after { top: .1em; }
+  .cu { color: var(--cu); } .cv { color: var(--cv); } .cw { color: var(--cw); } .cr { color: var(--cr); }
+  .ci { color: var(--ci); } .cj { color: var(--cj); } .ck { color: var(--ck); }
+  .formula .cu { color: #93C5FD; } .formula .cv { color: #FCA5A5; } .formula .cw { color: #C4B5FD; } .formula .cr { color: #fff; }
+  .formula .ci { color: #86EFAC; } .formula .cj { color: #FDBA74; } .formula .ck { color: #67E8F9; }
+  .colvec { display: inline-flex; flex-direction: column; align-items: center; border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 6px; padding: 2px 8px; margin: 0 4px; vertical-align: middle; line-height: 1.25; font-weight: 700; }
+
+  .align { display: grid; grid-template-columns: auto auto auto; justify-content: start; column-gap: .55em; row-gap: 3px; align-items: center; margin: 4px 0; }
+  .align .l { justify-self: end; text-align: right; }
+  .align .m { justify-self: center; font-weight: 700; }
+  .align .r { justify-self: start; }
+  .align .full { grid-column: 1 / -1; }
+
+  .wk-cell { position: relative; background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px 16px 12px 52px; margin-bottom: 12px; line-height: 1.9; }
+  .wk-cell.fresh { animation: rowIn .5s ease; }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .wk-cell .stepno { position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: .85rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .hl-i { background: #D1FAE5; border-radius: 5px; padding: 0 5px; }
+  .hl-j { background: #FFEDD5; border-radius: 5px; padding: 0 5px; }
+  .hl-k { background: #CFFAFE; border-radius: 5px; padding: 0 5px; }
+  .hl-y { background: #FEF9C3; border-radius: 5px; padding: 0 5px; }
+  .strike { text-decoration: line-through; opacity: .35; }
+
+  /* เวทีวาดรูป */
+  svg.stage { display: block; width: 100%; height: auto; background: #fff; border: 2px solid var(--border); border-radius: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  svg.stage text { font-family: 'Anuphan', sans-serif; font-weight: 700; }
+  svg.stage .drag { cursor: grab; }
+  svg.stage .pick { cursor: pointer; }
+  .stage-wrap { max-width: 720px; margin: 8px auto; }
+  .readout { background: #F8FAFC; border: 2px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 10px 0; line-height: 1.9; font-size: 1.02rem; }
+  .readout.big { font-size: 1.15rem; font-weight: 700; text-align: center; }
+  .readout.ok { border-color: var(--accent-2); background: var(--pos-bg); }
+  .readout.no { border-color: var(--secondary); background: var(--neg-bg); }
+  .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .92rem; font-weight: 700; margin: 8px 0; }
+  .legend .sw { display: inline-block; width: 22px; height: 5px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+  .stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 6px; justify-content: center; }
+  .stepper .cnt { font-weight: 800; color: var(--primary); min-width: 52px; text-align: center; }
+  .cap { text-align: center; font-size: 1.08rem; font-weight: 600; line-height: 1.8; min-height: 3.6em; margin: 4px 0; }
+  .eqline { text-align: center; font-size: 1.35rem; font-weight: 800; line-height: 2.2; min-height: 2.4em; }
+
+  .slider-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+  .slider-row b { min-width: 34px; }
+  input[type=range] { accent-color: var(--primary); width: min(320px, 100%); }
+  .slider-val { font-weight: 800; color: var(--primary); font-size: 1.1rem; min-width: 44px; }
+  .numin { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; margin: 4px 10px 4px 0; }
+  .numin input { width: 68px; padding: 6px 8px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 700; text-align: center; }
+  .numin input:focus { outline: none; border-color: var(--primary); }
+  .row-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0; }
+  .row-inputs .lbl { font-weight: 800; margin-right: 4px; }
+  .err-msg { color: var(--neg); font-weight: 600; font-size: .95rem; min-height: 22px; margin-top: 4px; }
+
+  table.tbl { border-collapse: collapse; margin: 10px auto; font-size: 1.02rem; }
+  table.tbl th, table.tbl td { border: 2px solid var(--border); padding: 8px 14px; text-align: center; }
+  table.tbl th { background: #E3F3D8; color: var(--primary); }
+  table.tbl td.hl { background: #FEF9C3; }
+
+  .quiz-q { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; line-height: 1.8; }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .quiz-opt { padding: 10px 20px; border: 2px solid var(--border); border-radius: 30px; cursor: pointer; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 600; transition: all .2s; background: white; }
+  .quiz-opt:hover { border-color: var(--primary); color: var(--primary); }
+  .quiz-opt.correct { border-color: var(--accent); background: #ECFDF5; color: #047857; }
+  .quiz-opt.wrong { border-color: var(--secondary); background: #FFF4EC; color: #BE185D; }
+  .quiz-feedback { font-weight: 700; font-size: 1rem; min-height: 24px; line-height: 1.8; }
+  .quiz-feedback.ok { color: #047857; }
+  .quiz-feedback.err { color: #BE185D; }
+  .quiz-fig { max-width: 340px; margin: 6px 0 12px; }
+  .btn-next { margin-top: 10px; padding: 10px 28px; background: var(--primary); color: white; border: none; border-radius: 30px; font-family: 'Anuphan', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .btn-next:hover { background: #142B1A; }
+  .score-badge { display: inline-block; background: linear-gradient(135deg,#68EF3F,#1C3B22); color: white; border-radius: 30px; padding: 6px 20px; font-weight: 700; font-size: 1rem; }
+
+  @media (max-width: 700px) {
+    header { padding: 44px 16px 16px; }
+    header h1 { font-size: 1.4rem; }
+    .card { padding: 20px 14px; }
+    .tab-btn { font-size: .85rem; padding: 8px 10px; }
+    .wk-cell { padding-left: 46px; }
+    .two-col { grid-template-columns: 1fr; }
+    .formula { font-size: 1.1rem; padding: 12px 10px; }
+    .eqline { font-size: 1.15rem; }
+    main { padding: 20px 10px 50px; }
+  }
+
+  svg.hand3 { width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto; }
+  .num3 { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: 8px 0; }
+  .tbl td.hl { background: #FEF9C3; font-weight: 800; }
+  .px { color: #EA580C; } .py { color: #16A34A; } .pz { color: #2563EB; }
+/* ── theme:start — สร้างโดย tools/build_lessons.py ห้ามแก้มือ (แก้ที่สคริปต์แล้วรันใหม่) ── */
+/* ธีมชุดเดียวกับหน้าสารบัญ (tools/build_index.py · DESIGN.md หมวด Meta-inspired) — สีของเรื่องอยู่ที่ปกและในตัวบทเรียน กรอบหน้าเป็นสีกลาง */
+:root{ --page:#33657F; }
+:root[data-theme="light"]{
+  --bg:#ffffff; --surface:#ffffff; --card:#ffffff; --panel:#f1f4f7; --raise:#e4e9ee;
+  --text:#1c1e21; --muted:#5d6c7b; --dim:#8595a4; --line:#ced0d4; --line-soft:#dee3e9; --border:#ced0d4;
+  --ink:#000000; --on-ink:#ffffff; --ink-hover:#2b3138; --link:#0064e0; --strong:#1c1e21; --shadow:none;
+  --primary:color-mix(in srgb, var(--page) 86%, #000); --primary-2:color-mix(in srgb, var(--page) 62%, #000);
+  --secondary:#C2540A; --secondary-light:#F2A15F; --accent:#68EF3F; --accent-2:#2E9E3F;
+  --g-x:#E53935; --g-y:#2E9E4F; --g-z:#3949AB; --g-curve:#F07400; --g-curve-fill:rgba(240,116,0,.12);
+  --g-pink:#D81B60; --g-plane:rgba(60,190,200,.28); --g-cone:rgba(153,51,0,.20); --g-cone-line:rgba(153,51,0,.35);
+  --g-blue:#1E66D0; --g-red:#D32F2F; --g-green:#2E9E4F; --g-purple:#7B3FC4; --g-orange:#E8710A; --g-teal:#0F8A80;
+  --g-ring:#FFFFFF;
+}
+:root[data-theme="dark"]{
+  --bg:#0a1317; --surface:#0a1317; --card:#0a1317; --panel:#1c1e21; --raise:#2b3138;
+  --text:#ffffff; --muted:#9aa8b5; --dim:#6b7884; --line:#444950; --line-soft:#32383e; --border:#444950;
+  --ink:#ffffff; --on-ink:#000000; --ink-hover:#d5dbe1; --link:#4da3ff; --strong:#2b3138; --shadow:none;
+  --primary:#92bdd3; --primary-2:#afcedf;
+  --secondary:#FFB37A; --secondary-light:#FFD0A8; --accent:#8AF25E; --accent-2:#5BD27E;
+  --g-x:#FF6B6B; --g-y:#5BD27E; --g-z:#8C9BFF; --g-curve:#FFA040; --g-curve-fill:rgba(255,160,64,.16);
+  --g-pink:#FF5C9A; --g-plane:rgba(90,220,230,.26); --g-cone:rgba(255,170,110,.18); --g-cone-line:rgba(255,170,110,.45);
+  --g-blue:#6AA8FF; --g-red:#FF6B6B; --g-green:#5BD27E; --g-purple:#B48CFF; --g-orange:#FFA040; --g-teal:#4FD1C5;
+  --g-ring:#0a1317;
+}
+html{ background:var(--bg); color-scheme:light; }
+html[data-theme="dark"]{ color-scheme:dark; }
+body{ font-family:'Anuphan',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+
+/* หัวหน้า: แผ่นสีอ่อนมุมโค้ง ตัวหนังสือเข้ม + ปกข้างชื่อ (สีของเรื่องอยู่ที่ปก) */
+header{
+  background:var(--panel); color:var(--text); text-align:left; overflow:hidden;
+  display:grid; grid-template-columns:auto 1fr; column-gap:24px; align-items:end;
+  margin:8px 8px 0; padding:74px 32px 28px; border-radius:32px; box-shadow:none;
+}
+header::before, header::after{ display:none !important; }
+header > *:not(.lesson-cover):not(.back-link):not(.lang-toggle):not(.theme-toggle){ grid-column:2; }
+.lesson-cover{ grid-column:1; grid-row:1 / span 6; align-self:end; width:clamp(96px, 11vw, 136px); aspect-ratio:1; border-radius:16px; overflow:hidden; box-shadow:none; }
+.lesson-cover svg{ display:block; width:100%; height:100%; }
+header h1{ font-size:clamp(1.9rem, 4.4vw, 3.2rem); font-weight:500; letter-spacing:0; line-height:1.25; margin:0; color:var(--text); }
+header p{ font-size:1.02rem; opacity:1; margin:8px 0 0; color:var(--muted); line-height:1.55; }
+.back-link{
+  position:absolute; top:16px; left:16px; z-index:2; display:inline-flex; align-items:center; gap:6px;
+  height:38px; padding:0 16px; border-radius:100px; background:var(--surface); color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--line); font-size:.92rem; font-weight:700; opacity:1; text-decoration:none;
+}
+.back-link:hover{ background:var(--raise); opacity:1; text-decoration:none; }
+.lang-toggle, .theme-toggle{
+  position:absolute; top:16px; height:38px; border-radius:100px; font-family:inherit; font-weight:700; font-size:.88rem;
+  cursor:pointer; z-index:2; transition:transform .12s, background .12s;
+}
+.lang-toggle{ right:16px; min-width:64px; padding:0 16px; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); }
+.lang-toggle:hover{ background:var(--ink); border-color:var(--ink); transform:scale(1.04); }
+.theme-toggle{ right:88px; width:38px; padding:0; display:grid; place-items:center; background:var(--surface); color:var(--text); border:1px solid var(--line); }
+.theme-toggle svg{ width:18px; height:18px; }
+.theme-toggle:hover{ background:var(--raise); border-color:var(--line); }
+body > .lang-toggle, body > .theme-toggle{ position:fixed; top:14px; z-index:50; }
+body > .lang-toggle{ right:14px; } body > .theme-toggle{ right:86px; }
+header:not(:has(.back-link)):not(:has(.lang-toggle)){ padding-top:28px; }
+
+/* แถบแท็บ: ชิปขอบบาง ตัวที่เลือก = สีหมึก (ดำ / โหมดมืดขาว) */
+nav{ background:var(--bg); border-bottom:0; padding:16px 16px 8px; gap:8px; box-shadow:none; }
+.tab-btn{
+  font-family:inherit; border:0; margin:0; border-radius:100px; padding:8px 18px;
+  background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--line); font-weight:600; font-size:.95rem;
+}
+.tab-btn:hover{ background:var(--raise); color:var(--text); }
+.tab-btn.active{ background:var(--ink); color:var(--on-ink); box-shadow:none; border-bottom-color:transparent; }
+
+/* การ์ดและกล่อง: พื้นเรียบ ขอบ 1px ไม่มีเงา */
+.card{ background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:none; }
+.card-title{ color:var(--text); font-size:1.2rem; }
+.card-title .icon{ display:none; }
+.desc-text{ color:var(--text); font-size:1rem; }
+.formula, .step.result, .stats{ background:var(--strong) !important; color:#fff; border-radius:16px; letter-spacing:0; }
+.stat .k, .step-tag{ text-transform:none; letter-spacing:0; }
+
+/* ปุ่ม: หลัก = แคปซูลหมึก, รอง = แคปซูลขอบบาง */
+.btn-action{ font-family:inherit; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); border-radius:100px; }
+.btn-action:hover:not(:disabled){ background:var(--ink-hover); border-color:var(--ink-hover); }
+.btn-action.secondary{ background:transparent; color:var(--text); border:1px solid var(--line); }
+.btn-action.secondary:hover:not(:disabled){ background:var(--raise); }
+.mode-btn{ font-family:inherit; border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:100px; }
+.mode-btn:hover{ border-color:var(--text); color:var(--text); }
+.mode-btn.active{ background:var(--ink); border-color:var(--ink); color:var(--on-ink); }
+input[type=range]{ accent-color:var(--primary); }
+
+@media (max-width:600px){
+  header{ margin:0; border-radius:0 0 24px 24px; padding:64px 16px 20px; column-gap:14px; }
+  .lesson-cover{ width:72px; border-radius:12px; }
+  header h1{ font-size:clamp(1.5rem, 7vw, 2rem); }
+  header p{ font-size:.95rem; }
+  .back-link{ top:14px; left:12px; height:36px; padding:0 14px; max-width:calc(100% - 150px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; line-height:36px; }
+  .lang-toggle, .theme-toggle{ top:14px; height:36px; }
+  .lang-toggle{ right:12px; min-width:58px; padding:0 12px; }
+  .theme-toggle{ right:78px; width:36px; }
+  nav{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding:12px 12px 6px; }
+  nav .tab-btn{ flex:0 0 auto; white-space:nowrap; }   /* ชื่อแท็บบรรทัดเดียว ปัดแถบซ้าย-ขวาแทน (ไม่บีบจนตัดคำ) */
+  nav::-webkit-scrollbar{ display:none; }
+}
+/* สีกรอบธีมเก่าที่หน้านี้ฝังไว้เอง → โทเคนธีมใหม่ ทั้ง 2 โหมด (สร้างอัตโนมัติ) */
+:root[data-theme] .box-info{background:var(--panel)}
+:root[data-theme] .link-tag{background:var(--raise)}
+:root[data-theme] .btn{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn:hover:not(:disabled){background:var(--ink-hover);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+:root[data-theme] .btn.ghost:hover:not(:disabled){background:var(--raise)}
+:root[data-theme] .chip.active{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] table.tbl th{background:var(--raise)}
+:root[data-theme] .btn-next{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn-next:hover{background:var(--ink-hover);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .score-badge{background:var(--strong)}
+/* โหมดมืด: สีที่หน้านี้ฝังไว้เอง (สร้างอัตโนมัติ) */
+:root[data-theme="dark"]{--pos:#a8f8e1;--pos-bg:#102a1d;--neg:#f18fb8;--neg-bg:#291a0f;--cu:#799ff3;--cv:#eb8585;--cw:#a172f2;--cr:#ced7ea;--ci:#9ef7db;--cj:#f5a880;--ck:#94e3f6}
+:root[data-theme="dark"] .box-warn{background:#281d0f}
+:root[data-theme="dark"] .box-ok{background:#102a1d}
+:root[data-theme="dark"] .chip{background:#171717}
+:root[data-theme="dark"] .wk-cell{background:#171717}
+:root[data-theme="dark"] .wk-cell .stepno{background:var(--strong)}
+:root[data-theme="dark"] .hl-i{background:#143625}
+:root[data-theme="dark"] .hl-j{background:#322513}
+:root[data-theme="dark"] .hl-k{background:#143235}
+:root[data-theme="dark"] .hl-y{background:#3a3716}
+:root[data-theme="dark"] svg.stage{background:#171717}
+:root[data-theme="dark"] .readout{background:#0f1a24}
+:root[data-theme="dark"] table.tbl td.hl{background:#3a3716}
+:root[data-theme="dark"] .quiz-opt{background:#171717}
+:root[data-theme="dark"] .quiz-opt.correct{background:#102a1d;color:#a8f8e1}
+:root[data-theme="dark"] .quiz-opt.wrong{background:#291a0f;color:#f18fb8}
+:root[data-theme="dark"] .quiz-feedback.ok{color:#a8f8e1}
+:root[data-theme="dark"] .quiz-feedback.err{color:#f18fb8}
+:root[data-theme="dark"] .tbl td.hl{background:#3a3716}
+:root[data-theme="dark"] .px{color:#f5a880}
+:root[data-theme="dark"] .py{color:#99f1ba}
+:root[data-theme="dark"] .pz{color:#799ff3}
+  /* ═══ ปากกาสี (คู่กับ tools/pen_ink.js · build_lessons.py ใส่ให้ทุกหน้า) — สีปุ่มใช้โทเคน --g-* เปลี่ยนตามโหมดสว่าง/มืดเอง ═══ */
+  #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
+  .pen-bar { position: fixed; right: 18px; bottom: 18px; z-index: 9001; display: flex; align-items: center; gap: 6px; padding: 6px;
+    background: var(--card, #fff); border: 1px solid var(--line, #ced0d4); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.16);
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .pen-bar:not(.open) { padding: 4px; }
+  .pen-tools { display: none; align-items: center; gap: 4px; padding-left: 4px; }
+  .pen-bar.open .pen-tools { display: flex; }
+  .pen-bar button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--text, #1c1e21);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; }
+  .pen-bar button:hover { background: var(--raise, #e4e9ee); }
+  .pen-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pen-bar .pen-main { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-bar .pen-main:hover { background: var(--ink-hover, #2b3138); }
+  .pen-bar .pen-btn.sel { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-sw span { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform .15s; }
+  .pen-sw.sel span { transform: scale(1.12); box-shadow: 0 0 0 2px var(--card, #fff), 0 0 0 4px var(--text, #1c1e21); }
+  .pen-c-red span { background: var(--g-red, #D32F2F); }
+  .pen-c-blue span { background: var(--g-blue, #1E66D0); }
+  .pen-c-green span { background: var(--g-green, #2E9E4F); }
+  .pen-c-yellow span { background: #FFC400; }
+  .pen-c-ink span { background: var(--ink, #000); }
+  .pen-sep { width: 1px; height: 26px; background: var(--line, #ced0d4); margin: 0 4px; }
+  html.pen-on body, html.pen-on body * { cursor: crosshair; }
+  html.pen-on.pen-erase body, html.pen-on.pen-erase body * { cursor: cell; }
+  html.pen-on .pen-bar, html.pen-on .pen-bar * { cursor: pointer; }
+  html.pen-finger { touch-action: none; }
+  html.pen-on body { -webkit-user-select: none; user-select: none; }
+  @media (max-width: 560px) {
+    .pen-bar { right: 8px; bottom: 8px; gap: 2px; }
+    .pen-bar button { width: 32px; height: 32px; }
+    .pen-sw span { width: 19px; height: 19px; }
+    .pen-sep { margin: 0 1px; }
+  }
+  @media print { #penCanvas, .pen-bar { display: none !important; } }
+  /* ═══ END ปากกาสี ═══ */
+/* ── theme:end ── */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="120" height="120" fill="#33657F"/><circle cx="104" cy="108" r="46" fill="#000" fill-opacity=".14"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 92 L64 102" stroke-dasharray="4 5" stroke-width="2"/><path d="M90 80 L64 102" stroke-dasharray="4 5" stroke-width="2"/><path d="M64 102 L64 64" stroke-dasharray="4 5" stroke-width="2"/><path d="M52 32 L26 54" stroke-dasharray="4 5" stroke-width="2"/><path d="M52 32 L90 42" stroke-dasharray="4 5" stroke-width="2"/><path d="M26 54 L64 64" stroke-dasharray="4 5" stroke-width="2"/><path d="M90 42 L64 64" stroke-dasharray="4 5" stroke-width="2"/><path d="M26 92 L26 54" stroke-dasharray="4 5" stroke-width="2"/><path d="M90 80 L90 42" stroke-dasharray="4 5" stroke-width="2"/><path d="M52.0 70.0 L14.0 102.0"/><path d="M17.7 93.8 L14.0 102.0 L22.7 99.8"/><path d="M52.0 70.0 L112.0 86.0"/><path d="M103.2 87.7 L112.0 86.0 L105.2 80.1"/><path d="M52.0 70.0 L52.0 10.0"/><path d="M55.9 18.1 L52.0 10.0 L48.1 18.1"/><circle cx="64.0" cy="64.0" r="5.5" fill="#fff" stroke="none"/></g></svg></div>
+  <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <button id="langToggle" class="lang-toggle" onclick="toggleLang()">EN</button>
+  <h1 data-th="ระบบพิกัดฉาก 3 มิติ" data-en="3D Coordinate System">ระบบพิกัดฉาก 3 มิติ</h1>
+  <p data-th="แกน X Y Z • ระนาบอ้างอิง • พล็อตจุดด้วยกล่อง • ภาพฉายของจุด • ระยะห่างสองจุด • ม.5" data-en="X Y Z axes • reference planes • plotting with a box • projections of a point • distance between two points">แกน X Y Z • ระนาบอ้างอิง • พล็อตจุดด้วยกล่อง • ภาพฉายของจุด • ระยะห่างสองจุด • ม.5</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('ax',this)" data-th="① แกน 3 มิติ" data-en="① The 3 Axes">① แกน 3 มิติ</button>
+  <button class="tab-btn" onclick="showTab('pl',this)" data-th="② ระนาบอ้างอิง" data-en="② Reference Planes">② ระนาบอ้างอิง</button>
+  <button class="tab-btn" onclick="showTab('bx',this)" data-th="③ พล็อตจุดด้วยกล่อง" data-en="③ Plot with a Box">③ พล็อตจุดด้วยกล่อง</button>
+  <button class="tab-btn" onclick="showTab('pj',this)" data-th="④ ภาพฉายของจุด" data-en="④ Projection of a Point">④ ภาพฉายของจุด</button>
+  <button class="tab-btn" onclick="showTab('ds',this)" data-th="⑤ ระยะห่าง 2 จุด" data-en="⑤ Distance">⑤ ระยะห่าง 2 จุด</button>
+  <button class="tab-btn" onclick="showTab('quiz',this)" data-th="แบบฝึกหัด" data-en="Quiz">แบบฝึกหัด</button>
+</nav>
+
+<main>
+  <section id="tab-ax" class="tab-panel active"></section>
+  <section id="tab-pl" class="tab-panel"></section>
+  <section id="tab-bx" class="tab-panel"></section>
+  <section id="tab-pj" class="tab-panel"></section>
+  <section id="tab-ds" class="tab-panel"></section>
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span class="icon">🎯</span><span data-th="แบบฝึกหัด — ทดสอบความเข้าใจ" data-en="Quiz — Test Your Understanding">แบบฝึกหัด — ทดสอบความเข้าใจ</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+        <span id="quizProgress" style="color:var(--muted); font-size:1rem;"></span>
+        <span class="score-badge"><span data-th="คะแนน:" data-en="Score:">คะแนน:</span> <span id="quizScore">0</span> / <span id="quizTotal">10</span></span>
+      </div>
+      <div id="quizBox"></div>
+      <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn-next" id="btnNext" onclick="nextQuestion()" style="display:none;" data-th="ข้อต่อไป ▶" data-en="Next ▶">ข้อต่อไป ▶</button>
+        <button class="btn-next" id="btnRetry" onclick="initQuiz()" style="display:none; background:var(--accent);" data-th="เล่นใหม่ 🔄" data-en="Play Again 🔄">เล่นใหม่ 🔄</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PAGE_TITLE = { th: "สื่อการสอน : ระบบพิกัดฉาก 3 มิติ ม.5", en: "Teaching Aid: 3D Coordinate System (Grade 11)" };
+// ══════════════ ภาษาไทย/อังกฤษ (ค่าใน data-th/data-en ถือเป็น HTML — ดู docs/adr/0002) ══════════════
+let langMemory = 'th';
+function getLang() { try { return localStorage.getItem('siteLang') || 'th'; } catch (e) { return langMemory; } }
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.title = PAGE_TITLE[lang];
+  document.querySelectorAll('[data-th]').forEach(el => { el.innerHTML = (lang === 'en' && el.dataset.en) ? el.dataset.en : el.dataset.th; });
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'en' ? 'ไทย' : 'EN';
+  if (typeof onLangChange === 'function') onLangChange(lang);
+}
+function toggleLang() {
+  const next = getLang() === 'en' ? 'th' : 'en';
+  langMemory = next;
+  try { localStorage.setItem('siteLang', next); } catch (e) {}
+  applyLang(next);
+}
+function onLangChange() { stpStopAll(); renderAll(); refreshQuizLang(); }
+
+// ══════════════ ตัวช่วยพื้นฐาน ══════════════
+const $ = id => document.getElementById(id);
+const EN = () => getLang() === 'en';
+const L = (th, en) => (EN() ? en : th);
+const T = (th, en) => ({ th, en });
+const tx = v => typeof v === 'function' ? v() : (typeof v === 'string' ? v : v[getLang()]);
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const P = s => `<div>${s}</div>`;
+const al = rows => `<div class="align">${rows.map(r => Array.isArray(r)
+  ? `<span class="l">${r[0]}</span><span class="m">${r[1]}</span><span class="r">${r[2]}</span>` : `<span class="full">${r}</span>`).join('')}</div>`;
+const sg = n => { n = Math.round(n * 1000) / 1000; return String(n).replace('-', '−'); };          // เลขติดลบใช้ − จริง
+const sgp = n => (n < 0 ? '−' + sg(-n) : sg(n));
+// ตัวแปรเวกเตอร์ มีลูกศรบนหัว
+const V = (s, cls) => `<span class="v${cls ? ' ' + cls : ''}">${s}</span>`;
+const vu = V('u', 'cu'), vv = V('v', 'cv'), vw = V('w', 'cw');
+const vi = V('i', 'ci tall'), vj = V('j', 'cj tall'), vk = V('k', 'ck');
+const box = (cls, html) => `<div class="${cls}">${html}</div>`;
+const linkTag = (th, en) => `<span class="link-tag">🔗 ${L(th, en)}</span>`;
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; };
+// √n ที่ถอดกรณฑ์แล้ว เช่น 8 → "2√2", 25 → "5", 13 → "√13"
+function sqrtParts(n) { let k = 1, r = n; for (let d = 2; d * d <= r; d++) { while (r % (d * d) === 0) { r /= d * d; k *= d; } } return { k, r }; }
+function sqrtStr(n) { const { k, r } = sqrtParts(n); if (r === 1) return String(k); return (k > 1 ? k : '') + '√' + r; }
+// นิพจน์ a·i + b·j (+ c·k) แบบมีสี ตัดพจน์ที่เป็น 0 และสัมประสิทธิ์ ±1
+function comb(a, b, c) {
+  const items = [[a, vi], [b, vj]]; if (c !== undefined) items.push([c, vk]);
+  let out = '';
+  items.forEach(([n, u]) => {
+    if (n === 0) return;
+    const mag = Math.abs(n) === 1 ? '' : sg(Math.abs(n));
+    out += (out ? (n < 0 ? ' − ' : ' + ') : (n < 0 ? '−' : '')) + mag + u;
+  });
+  return out || V('0', 'cr');
+}
+const vecCol = (vals) => `<span class="colvec">${vals.map(x => `<span>${x}</span>`).join('')}</span>`;
+
+// ══════════════ แท็บ ══════════════
+function showTab(id, btn) {
+  stpStopAll();
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id !== 'quiz') { resetWkAll(); resetSteppers(); if (typeof resetWidgets === 'function') resetWidgets(id); renderAll(); }
+}
+
+// ══════════════ ตัวแสดงขั้นตอนทีละขั้น (ตัวอย่างการคำนวณ — เริ่มที่ 0 ขั้นทุกครั้งที่เปิดแท็บ) ══════════════
+const WK = {}, wkShown = {};
+function addWk(key, w) { WK[key] = w; wkShown[key] = 0; }
+function resetWkAll() { Object.keys(WK).forEach(k => wkShown[k] = 0); }
+function wkHtml(key, prev) {
+  const w = WK[key], en = EN(), n = w.steps.length;
+  let h = `<div class="card" id="wk-${key}">
+    <div class="card-title"><span class="icon">✏️</span><span>${tx(w.title)}</span></div>
+    ${w.intro ? `<p class="intro">${tx(w.intro)}</p>` : ''}
+    <div class="formula">${tx(w.prob)}</div>`;
+  w.steps.forEach((s, i) => {
+    if (i >= wkShown[key]) return;
+    h += `<div class="wk-cell${i >= (prev || 0) ? ' fresh' : ''}"><span class="stepno">${i + 1}</span>${tx(s.h)}</div>`;
+  });
+  h += `<div class="btn-row">
+      <button class="btn" onclick="wkNext('${key}')" ${wkShown[key] >= n ? 'disabled' : ''}>${en ? 'Next step ▶' : 'ขั้นถัดไป ▶'} (${wkShown[key]}/${n})</button>
+      <button class="btn ghost" onclick="wkAll('${key}')" ${wkShown[key] >= n ? 'disabled' : ''}>${en ? 'Show all' : 'เผยทั้งหมด'}</button>
+      <button class="btn ghost" onclick="wkReset('${key}')" ${wkShown[key] === 0 ? 'disabled' : ''}>${en ? '↺ Reset' : '↺ เริ่มใหม่'}</button>
+    </div></div>`;
+  return h;
+}
+function wkRender(key, prev) { const el = document.getElementById('wk-' + key); if (el) el.outerHTML = wkHtml(key, prev); }
+function wkNext(k) { const p = wkShown[k]; if (wkShown[k] < WK[k].steps.length) wkShown[k]++; wkRender(k, p); }
+function wkAll(k) { const p = wkShown[k]; wkShown[k] = WK[k].steps.length; wkRender(k, p); }
+function wkReset(k) { wkShown[k] = 0; wkRender(k, 0); }
+
+// ══════════════ แอนิเมชันหลายขั้น ◀ ▶ / เล่นอัตโนมัติ ══════════════
+const STP = {};
+function stpReg(id, min, max, draw) { const old = STP[id]; STP[id] = { step: old ? old.step : min, min, max, start: min, draw, timer: null }; }
+function stpHtml(id) {
+  return `<div class="stepper" id="stp-${id}">
+    <button class="btn ghost small" data-act="prev" onclick="stpGo('${id}',-1)">◀ ${L('ย้อน', 'Back')}</button>
+    <span class="cnt"></span>
+    <button class="btn small" data-act="next" onclick="stpGo('${id}',1)">${L('ถัดไป', 'Next')} ▶</button>
+    <button class="btn ghost small" data-act="play" onclick="stpPlay('${id}')">${L('▶▶ เล่นอัตโนมัติ', '▶▶ Auto-play')}</button>
+  </div>`;
+}
+function stpUi(id) {
+  const s = STP[id], el = document.getElementById('stp-' + id); if (!s || !el) return;
+  el.querySelector('.cnt').textContent = `${s.step - s.min + 1}/${s.max - s.min + 1}`;
+  el.querySelector('[data-act=prev]').disabled = s.step <= s.min;
+  el.querySelector('[data-act=next]').disabled = s.step >= s.max;
+  el.querySelector('[data-act=play]').textContent = s.timer ? L('⏸ หยุด', '⏸ Pause') : L('▶▶ เล่นอัตโนมัติ', '▶▶ Auto-play');
+}
+function stpDraw(id) { const s = STP[id]; if (!s) return; s.draw(s.step); stpUi(id); }
+function stpStop(id) { const s = STP[id]; if (s && s.timer) { clearInterval(s.timer); s.timer = null; } stpUi(id); }
+function stpStopAll() { Object.keys(STP).forEach(stpStop); }
+function stpGo(id, d) { const s = STP[id]; stpStop(id); s.step = Math.max(s.min, Math.min(s.max, s.step + d)); stpDraw(id); }
+function stpSet(id, n) { const s = STP[id]; stpStop(id); s.step = n; stpDraw(id); }
+function stpPlay(id) {
+  const s = STP[id];
+  if (s.timer) { stpStop(id); return; }
+  if (s.step >= s.max) { s.step = s.min; stpDraw(id); }
+  s.timer = setInterval(() => { if (s.step >= s.max) { stpStop(id); return; } s.step++; stpDraw(id); if (s.step >= s.max) stpStop(id); }, 3000);
+  stpUi(id);
+}
+function resetSteppers() { Object.keys(STP).forEach(id => { stpStop(id); STP[id].step = STP[id].start; }); }
+
+// ══════════════ วาดรูป SVG แบบ 2 มิติ ══════════════
+const r1 = n => Math.round(n * 100) / 100;
+function svgLine(x1, y1, x2, y2, o) {
+  o = o || {};
+  return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${o.c || '#94A3B8'}" stroke-width="${o.w || 2}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op !== undefined ? ` opacity="${o.op}"` : ''} stroke-linecap="round"/>`;
+}
+function svgArrow(x1, y1, x2, y2, o) {
+  o = o || {};
+  const w = o.w || 4, hd = o.head || (10 + w * 1.4), c = o.c || '#111827';
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  if (len < 1) return '';
+  const ux = dx / len, uy = dy / len, hl = Math.min(hd, len * 0.7);
+  const bx = x2 - ux * hl, by = y2 - uy * hl, nx = -uy * hl * 0.42, ny = ux * hl * 0.42;
+  return `<g${o.op !== undefined ? ` opacity="${o.op}"` : ''}${o.attrs ? ' ' + o.attrs : ''}>
+    <line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx + ux * 1.5)}" y2="${r1(by + uy * 1.5)}" stroke="${c}" stroke-width="${w}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''} stroke-linecap="round"/>
+    <polygon points="${r1(x2)},${r1(y2)} ${r1(bx + nx)},${r1(by + ny)} ${r1(bx - nx)},${r1(by - ny)}" fill="${c}"/></g>`;
+}
+// ป้ายชื่อเวกเตอร์: parts เป็นอาเรย์ของข้อความ ตัวที่ขึ้นต้นด้วย ^ จะมีลูกศรบนหัว เช่น ['a·','^i']
+function svgLab(x, y, parts, c, size, opts) {
+  size = size || 18; opts = opts || {};
+  if (typeof parts === 'string') parts = [parts];
+  const cw = size * 0.6;
+  const widths = parts.map(p => (p[0] === '^' ? p.length - 1 : p.length) * cw);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let x0 = x - total / 2, out = '';
+  parts.forEach((p, i) => {
+    const arrow = p[0] === '^', s = arrow ? p.slice(1) : p, w = widths[i], mid = x0 + w / 2;
+    out += `<text x="${r1(x0)}" y="${r1(y)}" font-size="${size}" fill="${c || '#111'}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="start"${opts.bold === false ? ' font-weight="500"' : ''}>${s}</text>`;
+    if (arrow) {
+      const ay = y - size * (/^[ij]$/.test(s) ? 1.02 : 0.82), hw = Math.max(size * 0.32, w / 2 - 1);
+      out += `<path d="M${r1(mid - hw)},${r1(ay)} L${r1(mid + hw)},${r1(ay)} M${r1(mid + hw - 4)},${r1(ay - 3.2)} L${r1(mid + hw)},${r1(ay)} L${r1(mid + hw - 4)},${r1(ay + 3.2)}" stroke="${c || '#111'}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    x0 += w;
+  });
+  return out;
+}
+// ป้ายชื่อข้างกลางลูกศร (เยื้องไปด้านบนของเส้น)
+function svgSideLab(x1, y1, x2, y2, parts, c, off, size) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
+  let nx = -dy / l, ny = dx / l; if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }
+  return svgLab(mx + nx * (off || 20), my + ny * (off || 20) + (size || 18) * 0.35, parts, c, size);
+}
+// เลือกตำแหน่งป้ายชื่อข้างเส้น base=[x1,y1,x2,y2] ที่ห่างจากเส้นอื่น (avoid) มากที่สุด — กันป้ายทับเส้น
+function segDist(px, py, l) { const dx = l[2] - l[0], dy = l[3] - l[1], t = clamp(((px - l[0]) * dx + (py - l[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(px - (l[0] + t * dx), py - (l[1] + t * dy)); }
+function bestLabelSpot(base, avoid, bounds) {
+  const [x1, y1, x2, y2] = base, len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len, ny = (x2 - x1) / len, bd = bounds || [30, 610, 30, 320];
+  let best = null;
+  [0.25, 0.35, 0.45, 0.55, 0.65, 0.75].forEach(t => [-1, 1].forEach(side => [24, 34, 46].forEach(off => {
+    const px = x1 + (x2 - x1) * t + nx * side * off, py = y1 + (y2 - y1) * t + ny * side * off;
+    let d = Infinity; avoid.forEach(a => { d = Math.min(d, segDist(px, py, a)); });
+    if (px < bd[0] || px > bd[1] || py < bd[2] || py > bd[3]) d = -1;
+    const sc = Math.min(d, 60) - off * 0.2;
+    if (!best || sc > best.s) best = { x: px, y: py, s: sc };
+  })));
+  return best;
+}
+function svgText(x, y, s, c, size, anchor) {
+  return `<text x="${r1(x)}" y="${r1(y)}" font-size="${size || 16}" fill="${c || '#334155'}" text-anchor="${anchor || 'middle'}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${s}</text>`;
+}
+function svgDot(x, y, c, r, extra) { return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r || 5}" fill="${c || '#111'}" stroke="#fff" stroke-width="2"${extra ? ' ' + extra : ''}/>`; }
+// ตัวจับลาก: วงใหญ่โปร่งใสรับเมาส์/นิ้ว + จุดจริงอยู่ข้างใน
+function svgHandle(name, x, y, c, r) {
+  return `<g class="drag" data-drag="${name}"><circle cx="${r1(x)}" cy="${r1(y)}" r="${(r || 6) + 12}" fill="${c}" opacity=".13"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${r || 6}" fill="${c}" stroke="#fff" stroke-width="2.5"/></g>`;
+}
+function svgPt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; }
+// ลากตัวจับ [data-drag] ในเวที svg — cb(ชื่อ, x, y, 'down'|'move'|'up')
+function bindDrag(svg, cb) {
+  let cur = null;
+  svg.addEventListener('pointerdown', e => {
+    const t = e.target.closest('[data-drag]'); if (!t) return;
+    cur = t.dataset.drag; svg.setPointerCapture(e.pointerId); e.preventDefault();
+    const [x, y] = svgPt(svg, e); cb(cur, x, y, 'down');
+  });
+  svg.addEventListener('pointermove', e => { if (!cur) return; const [x, y] = svgPt(svg, e); cb(cur, x, y, 'move'); });
+  const end = () => { if (cur) { const n = cur; cur = null; cb(n, 0, 0, 'up'); } };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// กระดานพิกัด 2 มิติ: origin (ox,oy) หน่วยละ cell พิกเซล
+function svgAxes2d(W, H, ox, oy, cell, o) {
+  o = o || {};
+  const nx = Math.floor(ox / cell), px = Math.floor((W - ox) / cell), ny = Math.floor(oy / cell), py = Math.floor((H - oy) / cell);
+  let s = '';
+  for (let i = -nx; i <= px; i++) s += svgLine(ox + i * cell, 0, ox + i * cell, H, { c: '#E5EAF0', w: 1 });
+  for (let j = -py; j <= ny; j++) s += svgLine(0, oy - j * cell, W, oy - j * cell, { c: '#E5EAF0', w: 1 });
+  s += svgArrow(8, oy, W - 8, oy, { c: '#475569', w: 2, head: 11 }) + svgArrow(ox, H - 8, ox, 8, { c: '#475569', w: 2, head: 11 });
+  s += svgText(W - 14, oy + 22, o.xn || 'x', '#475569', 16) + svgText(ox + 16, 20, o.yn || 'y', '#475569', 16);
+  if (o.ticks) {
+    for (let i = -nx + 1; i <= px - 1; i++) if (i !== 0 && i % (o.tickStep || 1) === 0) s += svgText(ox + i * cell, oy + 18, sgp(i), '#94A3B8', 12);
+    for (let j = -py + 1; j <= ny - 1; j++) if (j !== 0 && j % (o.tickStep || 1) === 0) s += svgText(ox - 12, oy - j * cell + 4, sgp(j), '#94A3B8', 12, 'end');
+  }
+  s += svgText(ox - 12, oy + 18, 'O', '#475569', 14, 'end');
+  return s;
+}
+
+// ══════════════ แบบฝึกหัด (ปรนัย สลับตัวเลือกทุกครั้งที่เล่น) ══════════════
+let quizData = [], qIdx = 0, score = 0, answered = false, qPerm = [];
+function qt(key) {
+  const en = EN();
+  return { prog: en ? `Question ${qIdx + 1} / ${quizData.length}` : `ข้อที่ ${qIdx + 1} / ${quizData.length}`,
+    ok: en ? '✅ Correct! ' : '✅ ถูกต้อง! ', bad: en ? '❌ Not quite — ' : '❌ ไม่ถูกต้อง — ', title: en ? 'Your Score' : 'ผลคะแนนของคุณ' }[key];
+}
+function grade(s) {
+  const r = s / quizData.length;
+  if (EN()) return r >= .9 ? '🌟 Excellent!' : r >= .7 ? '👍 Great job!' : r >= .5 ? '💪 Not bad, review a bit' : '📚 Go back and review';
+  return r >= .9 ? '🌟 ยอดเยี่ยมมาก!' : r >= .7 ? '👍 ดีมาก!' : r >= .5 ? '💪 พอใช้ได้ ลองทบทวนดูนะ' : '📚 ลองกลับไปทบทวนอีกรอบ';
+}
+function shuffled(n) { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function initQuiz() {
+  if (!quizData.length) return;
+  qIdx = 0; score = 0; answered = false;
+  document.getElementById('quizScore').textContent = 0;
+  document.getElementById('quizTotal').textContent = quizData.length;
+  document.getElementById('btnRetry').style.display = 'none';
+  renderQuestion();
+}
+const qOpts = q => { const en = EN(); const o = (en && q.opts_en) ? q.opts_en : q.opts; return qPerm.map(i => tx(o[i])); };
+function renderQuestion() {
+  const q = quizData[qIdx], en = EN();
+  answered = false; qPerm = shuffled(q.opts.length);
+  document.getElementById('quizProgress').textContent = qt('prog');
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('quizBox').innerHTML = `
+    <div class="quiz-q">${qIdx + 1}. ${tx(en ? q.q_en : q.q_th)}</div>
+    ${q.fig ? `<div class="quiz-fig">${q.fig}</div>` : ''}
+    <div class="quiz-opts">${qOpts(q).map((o, i) => `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>`;
+}
+function refreshQuizLang() {
+  const box = document.getElementById('quizBox');
+  if (!box || !box.querySelector('.quiz-q')) return;
+  const q = quizData[qIdx], en = EN();
+  document.getElementById('quizProgress').textContent = qt('prog');
+  box.querySelector('.quiz-q').innerHTML = `${qIdx + 1}. ${tx(en ? q.q_en : q.q_th)}`;
+  const o = qOpts(q);
+  box.querySelectorAll('.quiz-opt').forEach((b, i) => b.innerHTML = o[i]);
+  if (answered) {
+    const fb = document.getElementById('qfb');
+    if (fb) fb.innerHTML = (fb.classList.contains('ok') ? qt('ok') : qt('bad')) + tx(en ? q.exp_en : q.exp_th);
+  }
+  const card = document.getElementById('scoreCard');
+  if (card) card.outerHTML = scoreCardHtml();
+}
+function scoreCardHtml() {
+  return `<div id="scoreCard" style="margin-top:20px; background:linear-gradient(135deg,#1C3B22,#2E5936); color:white; border-radius:16px; padding:24px; text-align:center;">
+    <div style="font-size:2.5rem;">🎉</div><div style="font-size:1.5rem; font-weight:800; margin:8px 0;">${qt('title')}</div>
+    <div style="font-size:3rem; font-weight:800;">${score} / ${quizData.length}</div>
+    <div style="font-size:1.1rem; opacity:.9; margin-top:8px;">${grade(score)}</div></div>`;
+}
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIdx], exp = tx(EN() ? q.exp_en : q.exp_th), fb = document.getElementById('qfb');
+  const right = qPerm[i] === q.ans;
+  document.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+    if (qPerm[idx] === q.ans) b.classList.add('correct'); else if (idx === i) b.classList.add('wrong');
+    b.style.pointerEvents = 'none';
+  });
+  if (right) { score++; document.getElementById('quizScore').textContent = score; fb.className = 'quiz-feedback ok'; fb.innerHTML = qt('ok') + exp; }
+  else { fb.className = 'quiz-feedback err'; fb.innerHTML = qt('bad') + exp; }
+  if (qIdx < quizData.length - 1) document.getElementById('btnNext').style.display = 'inline-block';
+  else {
+    document.getElementById('btnRetry').style.display = 'inline-block';
+    setTimeout(() => { document.getElementById('quizBox').insertAdjacentHTML('beforeend', scoreCardHtml()); }, 300);
+  }
+}
+function nextQuestion() { qIdx++; renderQuestion(); }
+
+// ══════════════ ภาพ 3 มิติบน SVG (ฉาย 3D→2D เอง ลากหมุนได้) ══════════════
+// มุมมองมาตรฐานแบบหนังสือ: X พุ่งออกมาซ้ายล่าง, Y ไปขวา, Z ขึ้น (ระบบมือขวา)
+// กล้องอยู่ทิศ azimuth=yaw (วัดจากแกน X) สูง pitch: right=(-sin yaw, cos yaw, 0), up=(-sin p cos y, -sin p sin y, cos p)
+const VIEW0 = { yaw: 28 * Math.PI / 180, pitch: 20 * Math.PI / 180 };
+const SCV = {};          // จำมุมมองข้ามการวาดใหม่ (เช่นตอนสลับภาษา)
+const SC = {};
+class Scene3D {
+  constructor(name, svg, opts) {
+    opts = opts || {};
+    this.name = name; this.svg = svg; this.R = opts.R || 6; this.W = 640; this.H = opts.H || 440;
+    this.cx = this.W / 2; this.cy = this.H / 2 + (opts.dy === undefined ? 26 : opts.dy);
+    this.scale = (Math.min(this.W, this.H) / 2) * (opts.fit || 0.8) / this.R;
+    const v = SCV[name] || VIEW0; this.yaw = v.yaw; this.pitch = v.pitch;
+    this.draw = null;
+    svg.setAttribute('viewBox', `0 0 ${this.W} ${this.H}`);
+    svg.classList.add('stage'); svg.style.cursor = 'grab';
+    let drag = null;
+    svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0, pick: e.target.closest('[data-pick]') }; svg.setPointerCapture(e.pointerId); svg.style.cursor = 'grabbing'; });
+    svg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const k = 0.008, rect = svg.getBoundingClientRect(), f = this.W / rect.width;
+      drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+      if (drag.moved < 6 && drag.pick) return;
+      this.yaw -= (e.clientX - drag.x) * f * k; this.pitch = clamp(this.pitch + (e.clientY - drag.y) * f * k, -1.45, 1.45);
+      drag.x = e.clientX; drag.y = e.clientY; SCV[name] = { yaw: this.yaw, pitch: this.pitch }; this.render();
+    });
+    svg.addEventListener('pointerup', () => { const d = drag; drag = null; svg.style.cursor = 'grab'; if (d && d.pick && d.moved < 6 && this.onPick) this.onPick(d.pick.dataset.pick); });
+    svg.addEventListener('pointercancel', () => { drag = null; svg.style.cursor = 'grab'; });
+    SC[name] = this;
+  }
+  reset() { this.yaw = VIEW0.yaw; this.pitch = VIEW0.pitch; SCV[this.name] = { yaw: this.yaw, pitch: this.pitch }; this.render(); }
+  render() { this.svg.innerHTML = (this.draw ? this.draw(this) : '') + svgText(10, this.H - 10, L('ลากเพื่อหมุนภาพ', 'Drag to rotate'), '#94A3B8', 12, 'start'); }
+  // แปลงพิกัดโลก [x,y,z] → [sx, sy, ความลึก]
+  P(p) {
+    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+    const [x, y, z] = p;
+    return [this.cx + (-sy * x + cy * y) * this.scale, this.cy - (-sp * cy * x - sp * sy * y + cp * z) * this.scale, cp * cy * x + cp * sy * y + sp * z];
+  }
+  line(a, b, o) { const A = this.P(a), B = this.P(b); return svgLine(A[0], A[1], B[0], B[1], o); }
+  arrow(a, b, o) { const A = this.P(a), B = this.P(b); return svgArrow(A[0], A[1], B[0], B[1], o); }
+  dot(p, c, r) { const A = this.P(p); return svgDot(A[0], A[1], c, r); }
+  text(p, s, c, size, o) { o = o || {}; const A = this.P(p); return svgText(A[0] + (o.dx || 0), A[1] + (o.dy || 0), s, c, size || 15, o.anchor); }
+  lab(p, parts, c, size, o) { o = o || {}; const A = this.P(p); return svgLab(A[0] + (o.dx || 0), A[1] + (o.dy || 0), parts, c, size || 17); }
+  poly(pts, fill, op, stroke) { return `<polygon points="${pts.map(p => { const A = this.P(p); return r1(A[0]) + ',' + r1(A[1]); }).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="${stroke || fill}" stroke-width="1.5" stroke-opacity=".7" stroke-linejoin="round"/>`; }
+  // แกน X,Y,Z (บวกเป็นลูกศรทึบ ลบเป็นเส้นประถ้า neg) + เลขบนแกน
+  axes(o) {
+    o = o || {}; const R = o.len || this.R, C = '#374151';
+    let s = '';
+    if (o.neg) { s += this.line([0, 0, 0], [-R, 0, 0], { c: C, w: 1.5, dash: '5 5', op: .5 }) + this.line([0, 0, 0], [0, -R, 0], { c: C, w: 1.5, dash: '5 5', op: .5 }) + this.line([0, 0, 0], [0, 0, -R], { c: C, w: 1.5, dash: '5 5', op: .5 }); }
+    s += this.arrow([0, 0, 0], [R, 0, 0], { c: C, w: 2.6, head: 13 }) + this.arrow([0, 0, 0], [0, R, 0], { c: C, w: 2.6, head: 13 }) + this.arrow([0, 0, 0], [0, 0, R], { c: C, w: 2.6, head: 13 });
+    s += this.text([R + .45, 0, 0], 'X', C, 17) + this.text([0, R + .45, 0], 'Y', C, 17) + this.text([0, 0, R + .45], 'Z', C, 17);
+    s += this.text([0, 0, 0], 'O', C, 15, { dx: -12, dy: 16 });
+    if (o.ticks) {
+      const n = Math.floor(R - 1), lo = o.neg ? -n : 1;
+      for (let i = lo; i <= n; i++) {
+        if (!i) continue;
+        s += this.text([i, 0, 0], sgp(i), '#9CA3AF', 11, { dx: -9, dy: 12 }) + this.text([0, i, 0], sgp(i), '#9CA3AF', 11, { dy: 15 }) + this.text([0, 0, i], sgp(i), '#9CA3AF', 11, { dx: -10, dy: 4 });
+      }
+    }
+    return s;
+  }
+  // กริดจางๆ บนระนาบ: plane 'xy' | 'yz' | 'xz' ช่วง −n..n
+  grid(plane, n, c) {
+    let s = ''; c = c || '#CBD5E1';
+    const mk = (a, b) => plane === 'xy' ? [a, b, 0] : plane === 'yz' ? [0, a, b] : [a, 0, b];
+    for (let i = -n; i <= n; i++) s += this.line(mk(i, -n), mk(i, n), { c, w: 1, op: .8 }) + this.line(mk(-n, i), mk(n, i), { c, w: 1, op: .8 });
+    return s;
+  }
+  plane(name, n, fill) {
+    const q = { xy: [[-n, -n, 0], [n, -n, 0], [n, n, 0], [-n, n, 0]], yz: [[0, -n, -n], [0, n, -n], [0, n, n], [0, -n, n]], xz: [[-n, 0, -n], [n, 0, -n], [n, 0, n], [-n, 0, n]] }[name];
+    return this.poly(q, fill, .16);
+  }
+  // กล่องขนานแกนที่มีมุมตรงข้าม p, q
+  box(p, q, o) {
+    o = o || {}; const [x1, y1, z1] = p, [x2, y2, z2] = q;
+    const V8 = [[x1, y1, z1], [x2, y1, z1], [x2, y2, z1], [x1, y2, z1], [x1, y1, z2], [x2, y1, z2], [x2, y2, z2], [x1, y2, z2]];
+    const E = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    return E.map(([a, b]) => this.line(V8[a], V8[b], { c: o.c || '#64748B', w: o.w || 2, dash: o.dash })).join('');
+  }
+}
+function mkScene(name, svgId, opts) { const svg = document.getElementById(svgId); if (!svg) return null; return new Scene3D(name, svg, opts); }
+// ตัวช่วยเรขาคณิต 3 มิติ
+const dot3 = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+const cross3 = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const len3sq = v => v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+const len3 = v => Math.sqrt(len3sq(v));
+const scl3 = (v, c) => [v[0] * c, v[1] * c, v[2] * c];
+
+
+const CX = '#EA580C', CY = '#16A34A', CZ = '#2563EB';
+const title = (icon, th, en) => `<div class="card-title"><span class="icon">${icon}</span><span>${L(th, en)}</span></div>`;
+const sceneBox = (id, h) => `<div class="stage-wrap"><svg class="stage" id="${id}"></svg></div>`;
+const viewBtn = name => `<button class="btn ghost small" onclick="SC.${name}.reset()">🧭 ${L('มุมมองมาตรฐาน', 'Standard view')}</button>`;
+const P3 = p => `(${p.map(sg).join(', ')})`;
+// ช่องกรอกตัวเลข: st = ชื่อสถานะใน S3, cb = ชื่อฟังก์ชันที่เรียกหลังเปลี่ยน
+const S3 = { bx: { x: 2, y: 3, z: 2 }, pj: { x: 3, y: 2, z: 2, mode: 'XY' }, ds: { a: [1, -1, -1], b: [3, 2, 5] } };
+function nin(label, st, key, cb, idx) {
+  const cur = idx === undefined ? S3[st][key] : S3[st][key][idx];
+  return `<span class="numin"><b>${label}</b><input type="number" step="1" min="-5" max="5" value="${cur}" oninput="setNum('${st}','${key}',${idx === undefined ? 'null' : idx},this,'${cb}')" onblur="this.value=clamp(Math.round(+this.value||0),-5,5)"></span>`;
+}
+function setNum(st, key, idx, el, cb) {
+  const v = clamp(Math.round(+el.value || 0), -5, 5);
+  if (idx === null) S3[st][key] = v; else S3[st][key][idx] = v;
+  window[cb]();
+}
+function renderAll() {
+  ['ax', 'pl', 'bx', 'pj', 'ds'].forEach(id => { $('tab-' + id).innerHTML = window['tab_' + id](); });
+  mountAx(); mountPl(); mountBx(); mountPj(); mountDs();
+}
+function resetWidgets(id) { if (id === 'bx') { BXR.clear(); } }
+
+// ═══════════════════════ ① แกน 3 มิติ ═══════════════════════
+const AXS = { neg: false };
+// มือขวา (ฝ่ามือหันเข้าหาผู้ดู) — ลายเส้น/สีผิวชุดเดียวกับมือในสื่อตรีโกณและ vectors-2d (นิ้วเรียวปลาย ฝ่ามือทับโคนนิ้ว เส้นข้อนิ้ว 2 เส้น เส้นลายมือ)
+// ท่ามือตรงกับภาพแกนมาตรฐานของหน้านี้: นิ้วกลาง = Z ขึ้นบน · นิ้วชี้ = Y ไปทางขวา · นิ้วโป้ง = X พุ่งออกมาทางซ้ายล่าง (หาผู้ดู) · นิ้วนาง/ก้อยงอเก็บ
+// ตรวจ: X × Y = Z (ทิศหาผู้ดู × ขวา = ขึ้น) ✓
+const RH_SKIN = 'color-mix(in srgb, var(--g-curve) 24%, var(--card))', RH_SKIN2 = 'color-mix(in srgb, var(--g-curve) 40%, var(--card))', RH_LN = 'color-mix(in srgb, var(--g-curve) 55%, var(--text))';
+const RH_PALM = 'M137 204 C133 187 149 176 171 176 C196 176 214 187 214 209 C214 240 212 269 190 284 C170 292 147 286 139 268 C131 250 141 221 137 204 Z';
+function handSvg() {
+  const f1 = v => (+v).toFixed(1), ln = `fill:none;stroke:${RH_LN};stroke-linecap:round;stroke-linejoin:round`;
+  // นิ้วเรียวปลาย: โคนกว้าง w → ปลายกว้าง 0.86w ปลายมน · dn = ส่วนโคนที่ลงไปซ่อนใต้ฝ่ามือ (0 = โคนมนวาดทับฝ่ามือ)
+  const finger = (f, dn) => {
+    const len = f.L, r = f.w / 2, rt = 0.43 * f.w;
+    const body = `M${-r} ${dn} L${-r} 0 C${-r} ${f1(-len * 0.5)} ${f1(-rt)} ${f1(-len * 0.62)} ${f1(-rt)} ${f1(-(len - rt))} A${f1(rt)} ${f1(rt)} 0 0 1 ${f1(rt)} ${f1(-(len - rt))} C${f1(rt)} ${f1(-len * 0.62)} ${r} ${f1(-len * 0.5)} ${r} 0 L${r} ${dn}`;
+    const closed = dn ? body + ' Z' : body + ` A${r} ${r} 0 0 1 ${-r} 0 Z`;
+    let g = `<g transform="translate(${f.x} ${f.y}) rotate(${f.rot})"><path d="${closed}" style="fill:${RH_SKIN};stroke:none"/><path d="${body}${dn ? '' : ` A${r} ${r} 0 0 1 ${-r} 0`}" style="fill:none;stroke:${RH_LN};stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round"/>`;
+    [0.42, 0.7].forEach(t => { const hw = r + (rt - r) * t - 7; g += `<path d="M${f1(-hw)} ${f1(-len * t)} q${f1(hw)} 5 ${f1(2 * hw)} 0" style="${ln};stroke-width:1.8;opacity:.45"/>`; });
+    return g + '</g>';
+  };
+  const tip = f => { const a = f.rot * Math.PI / 180; return [f.x + f.L * Math.sin(a), f.y - f.L * Math.cos(a)]; };
+  const FZ = { x: 168, y: 190, L: 120, w: 38, rot: 0 }, FY = { x: 205, y: 220, L: 80, w: 36, rot: 90 }, FX = { x: 148, y: 242, L: 76, w: 44, rot: -135 };
+  const arrow = (f, col, len) => { const [tx, ty] = tip(f), a = f.rot * Math.PI / 180; return svgArrow(tx + 2 * Math.sin(a), ty - 2 * Math.cos(a), tx + len * Math.sin(a), ty - len * Math.cos(a), { c: col, w: 5, head: 15 }); };
+  const lab = (x, y, col, t) => `<text x="${x}" y="${y}" font-size="19" font-weight="800" fill="${col}" text-anchor="middle">${t}</text>`;
+  let s = finger(FZ, 26) + finger(FY, 26);                                                         // นิ้วกลาง Z · นิ้วชี้ Y (โคนซ่อนใต้ฝ่ามือ)
+  s += `<path d="${RH_PALM}" style="fill:${RH_SKIN};stroke:${RH_LN};stroke-width:2.6;stroke-linejoin:round"/>`;
+  s += `<path d="M146 214 Q176 196 208 206 M143 226 Q132 252 150 272" style="${ln};stroke-width:1.8;opacity:.45"/>`;   // เส้นลายมือ
+  // นิ้วนางและนิ้วก้อยงอเก็บ: ข้อนิ้วมน 2 อัน สีเข้ม ที่มุมขวาล่างของฝ่ามือ
+  [[198, 250, 26, 20], [194, 270, 26, 20]].forEach(([cx, cy, w, h]) => { s += `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" style="fill:${RH_SKIN2};stroke:${RH_LN};stroke-width:2.4"/>`; });
+  s += finger(FX, 0);                                                                              // นิ้วโป้งพุ่งหาผู้ดู วาดทับฝ่ามือ
+  s += arrow(FZ, CZ, 44) + arrow(FY, CY, 44) + arrow(FX, CX, 44);
+  s += lab(168, 22, CZ, L('นิ้วกลาง = Z', 'middle = Z'));
+  s += lab(294, 196, CY, L('นิ้วชี้ = Y', 'index = Y'));
+  s += lab(70, 352, CX, L('นิ้วโป้ง = X', 'thumb = X'));
+  return `<svg class="hand3" viewBox="0 0 350 362">${s}</svg>`;
+}
+function tab_ax() {
+  return `
+  <div class="card">${title('✋', 'กฎมือขวา: กำหนดทิศของแกน', 'The right-hand rule')}
+    <p class="intro">${L('ในระบบพิกัดฉาก 3 มิติ เส้นตรง X, Y, Z ตั้งฉากกันและกันที่จุด <b>O</b> เรียกว่า <b>จุดกำเนิด</b> ทิศทางของแกนทั้งสามใช้ระบบมือขวา:', 'In 3D coordinates, the lines X, Y and Z are mutually perpendicular at the point <b>O</b>, the <b>origin</b>. Their directions follow the right-hand rule:')}</p>
+    <div class="two-col"><div>${handSvg()}</div>
+      <div class="box-info" style="line-height:2.1"><span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:${CX};margin-right:.5em"></span><b class="px">${L('นิ้วโป้ง', 'Thumb')}</b> = ${L('ทางบวกของแกน', 'positive direction of axis')} <b>X</b><br><span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:${CY};margin-right:.5em"></span><b class="py">${L('นิ้วชี้', 'Index')}</b> = ${L('ทางบวกของแกน', 'positive direction of axis')} <b>Y</b><br><span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:${CZ};margin-right:.5em"></span><b class="pz">${L('นิ้วกลาง', 'Middle')}</b> = ${L('ทางบวกของแกน', 'positive direction of axis')} <b>Z</b></div></div>
+  </div>
+  <div class="card">${title('🧭', 'แกนที่เห็นในหนังสือ (ลากหมุนได้)', 'The axes as drawn in the textbook (drag to rotate)')}
+    <p class="intro">${L('นิยมวาดแค่แกน<b>ทางบวก</b>ของ X, Y, Z ที่มีหัวลูกศร — มุมมองมาตรฐาน: X พุ่งออกมาซ้ายล่าง, Y ไปทางขวา, Z ขึ้นบน', 'Books usually draw only the <b>positive</b> half of X, Y, Z with arrowheads. Standard view: X comes out to the lower left, Y goes right, Z goes up.')}</p>
+    ${sceneBox('axSvg')}
+    <div class="btn-row">${viewBtn('ax')}<button class="chip ${AXS.neg ? 'active' : ''}" onclick="AXS.neg=!AXS.neg;renderAll()">${L('โชว์แกนทางลบ (เส้นประ)', 'Show negative axes (dashed)')}</button></div>
+  </div>`;
+}
+function mountAx() { const sc = mkScene('ax', 'axSvg', { R: 5, fit: .966 }); if (!sc) return; sc.draw = S => S.axes({ neg: AXS.neg, ticks: true, len: 5 }); sc.render(); }
+
+// ═══════════════════════ ② ระนาบอ้างอิง ═══════════════════════
+const PLN = { xy: true, yz: false, xz: false };
+const PLC = { xy: '#3B82F6', yz: '#EF4444', xz: '#22C55E' };
+function tab_pl() {
+  const nm = { xy: L('ระนาบ XY', 'XY-plane'), yz: L('ระนาบ YZ', 'YZ-plane'), xz: L('ระนาบ XZ', 'XZ-plane') };
+  return `
+  <div class="card">${title('🟦', 'ระนาบอ้างอิง 3 ระนาบ', 'The three reference planes')}
+    <p class="intro">${L('จากแกน X, Y, Z จะกำหนดได้ 3 ระนาบ เรียกว่า <b>ระนาบอ้างอิง</b>: ระนาบที่กำหนดด้วยแกน X กับ Y เรียก <b>ระนาบ XY</b> เป็นต้น เปิด/ปิดทีละระนาบดูเลย', 'The axes X, Y, Z determine three <b>reference planes</b>: the plane made by axes X and Y is the <b>XY-plane</b>, and so on. Toggle them one at a time.')}</p>
+    <div class="chips">${['xy', 'yz', 'xz'].map(k => `<button class="chip ${PLN[k] ? 'active' : ''}" onclick="PLN.${k}=!PLN.${k};renderAll()" style="${PLN[k] ? `background:${PLC[k]};border-color:${PLC[k]}` : `border-color:${PLC[k]}`}">${nm[k]}</button>`).join('')}</div>
+    ${sceneBox('plSvg')}
+    <div class="btn-row">${viewBtn('pl')}</div>
+    <div class="box-info">${L('ระนาบ XY มี <b>z = 0</b> ทุกจุด • ระนาบ YZ มี <b>x = 0</b> ทุกจุด • ระนาบ XZ มี <b>y = 0</b> ทุกจุด', 'Every point of the XY-plane has <b>z = 0</b> • YZ-plane: <b>x = 0</b> • XZ-plane: <b>y = 0</b>')}</div>
+  </div>`;
+}
+function mountPl() {
+  const sc = mkScene('pl', 'plSvg', { R: 5, fit: .966 }); if (!sc) return;
+  sc.draw = S => {
+    let s = '';
+    ['xy', 'yz', 'xz'].forEach(k => { if (PLN[k]) s += S.plane(k, 4.6, PLC[k]) + S.grid(k, 4, PLC[k]); });
+    s += S.axes({ len: 5, neg: true });
+    if (PLN.xy) s += S.text([3.6, 3.6, 0], L('ระนาบ XY', 'XY-plane'), '#1D4ED8', 15);
+    if (PLN.yz) s += S.text([0, 3.6, 3.6], L('ระนาบ YZ', 'YZ-plane'), '#B91C1C', 15);
+    if (PLN.xz) s += S.text([3.6, 0, 3.6], L('ระนาบ XZ', 'XZ-plane'), '#15803D', 15);
+    return s;
+  };
+  sc.render();
+}
+
+// ═══════════════════════ ③ พล็อตจุดด้วยกล่อง ═══════════════════════
+const BXR = new Set();
+const BOXV = { A: [2, 4, 2], B: [0, 4, 2], C: [0, 0, 2], D: [2, 0, 2], E: [2, 0, 0], F: [2, 4, 0], G: [0, 4, 0] };
+function tab_bx() {
+  return `
+  <div class="card">${title('📦', 'พล็อตจุด P(x, y, z) ด้วยกล่อง', 'Plot P(x, y, z) with a box')}
+    <p class="intro">${L('เดินจาก O ตามแกนทีละขั้น: <b class="px">x</b> ตามแกน X → <b class="py">y</b> ขนานแกน Y → <b class="pz">z</b> ขนานแกน Z แล้วจะได้ <b>กล่อง</b> ที่มีจุด P อยู่มุมตรงข้าม O', 'Walk from O one axis at a time: <b class="px">x</b> along X → <b class="py">y</b> parallel to Y → <b class="pz">z</b> parallel to Z. You end up with a <b>box</b> whose corner opposite O is P.')}</p>
+    <div class="num3">${nin('x', 'bx', 'x', 'updBx')}${nin('y', 'bx', 'y', 'updBx')}${nin('z', 'bx', 'z', 'updBx')}</div>
+    <div class="chips"><span class="note" style="align-self:center">${L('ตัวอย่างจาก PDF:', 'From the PDF:')}</span>
+      ${[['A', [2, 2, -1]], ['B', [1, -3, 2]], ['C', [-1, 3, 3]]].map(([n, p]) => `<button class="chip" onclick="setBx([${p}])">${n}${P3(p)}</button>`).join('')}</div>
+    ${stpHtml('bx')}
+    ${sceneBox('bxSvg')}
+    <div class="cap" id="bxCap"></div>
+    <div class="btn-row">${viewBtn('bx')}</div>
+  </div>
+  <div class="card">${title('🧩', 'ฝึก: อ่านพิกัดจากกล่อง 2 × 4 × 2', 'Practice: read coordinates off a 2 × 4 × 2 box')}
+    <p class="intro">${L('กล่องกว้าง 2 (ตามแกน X) ยาว 4 (ตามแกน Y) สูง 2 (ตามแกน Z) — คิดพิกัดของจุด A–G ในใจก่อน แล้ว<b>กดที่จุด</b>เพื่อเฉลย (หมุนภาพได้)', 'The box is 2 (along X) by 4 (along Y) by 2 (along Z). Work out the coordinates of A–G in your head, then <b>tap a point</b> to check (you can rotate the view).')}</p>
+    ${sceneBox('bx2Svg')}
+    <div class="btn-row">${viewBtn('bx2')}<button class="btn small" onclick="BXR.clear();['A','B','C','D','E','F','G'].forEach(k=>BXR.add(k));SC.bx2.render();bx2List()">${L('เผยทั้งหมด', 'Reveal all')}</button><button class="btn ghost small" onclick="BXR.clear();SC.bx2.render();bx2List()">${L('ซ่อนทั้งหมด', 'Hide all')}</button></div>
+    <div class="readout" id="bx2List"></div>
+  </div>`;
+}
+function setBx(p) { S3.bx.x = p[0]; S3.bx.y = p[1]; S3.bx.z = p[2]; renderAll(); stpSet('bx', 3); }
+function updBx() { stpDraw('bx'); }
+function drawBx(S, step) {
+  const { x, y, z } = S3.bx;
+  let s = S.grid('xy', 5) + S.axes({ len: 5.6, neg: true, ticks: true });
+  const O = [0, 0, 0], p1 = [x, 0, 0], p2 = [x, y, 0], p3 = [x, y, z];
+  if (step >= 3) s += S.box(O, p3, { c: '#94A3B8', w: 1.6, dash: '5 5' });
+  if (step >= 1 && x) s += S.arrow(O, p1, { c: CX, w: 5 }) + S.text([x / 2, 0, 0], 'x = ' + sg(x), CX, 15, { dy: 24 });
+  if (step >= 2 && y) s += S.arrow(p1, p2, { c: CY, w: 5 }) + S.text([x, y / 2, 0], 'y = ' + sg(y), CY, 15, { dx: 24, dy: 18 });
+  if (step >= 3 && z) s += S.arrow(p2, p3, { c: CZ, w: 5 }) + S.text([x, y, z / 2], 'z = ' + sg(z), CZ, 15, { dx: 30 });
+  if (step >= 1) s += S.dot(step === 1 ? p1 : step === 2 ? p2 : p3, step === 3 ? '#DC2626' : '#111827', step === 3 ? 7 : 5);
+  if (step >= 3) s += S.text(p3, 'P' + P3([x, y, z]), '#DC2626', 16, { dy: -14 });
+  return s;
+}
+function mountBx() {
+  const sc = mkScene('bx', 'bxSvg', { R: 6, fit: .966 }); if (!sc) return;
+  stpReg('bx', 0, 3, step => {
+    sc.draw = S => drawBx(S, step); sc.render();
+    const { x, y, z } = S3.bx;
+    $('bxCap').innerHTML = [
+      L('เริ่มที่จุดกำเนิด O(0, 0, 0)', 'Start at the origin O(0, 0, 0)'),
+      L(`ขั้น 1 — เดินตามแกน X ไป <b class="px">x = ${sg(x)}</b> ${x < 0 ? '(ติดลบ = ถอยไปทางตรงข้าม)' : ''}`, `Step 1 — walk along X by <b class="px">x = ${sg(x)}</b> ${x < 0 ? '(negative = the opposite way)' : ''}`),
+      L(`ขั้น 2 — เดินขนานแกน Y ไป <b class="py">y = ${sg(y)}</b> ${y < 0 ? '(ติดลบ)' : ''}`, `Step 2 — walk parallel to Y by <b class="py">y = ${sg(y)}</b> ${y < 0 ? '(negative)' : ''}`),
+      L(`ขั้น 3 — เดินขนานแกน Z ไป <b class="pz">z = ${sg(z)}</b> ${z < 0 ? '(ติดลบ = ลงไป)' : ''} ถึงจุด <b>P${P3([x, y, z])}</b> = มุมตรงข้าม O ของกล่อง`, `Step 3 — walk parallel to Z by <b class="pz">z = ${sg(z)}</b> ${z < 0 ? '(negative = down)' : ''} to reach <b>P${P3([x, y, z])}</b>, the corner opposite O`),
+    ][step];
+  });
+  stpDraw('bx');
+  const s2 = mkScene('bx2', 'bx2Svg', { R: 5, fit: .96 }); if (!s2) return;
+  s2.draw = S => {
+    let s = S.axes({ len: 5, ticks: true });
+    s += S.box([0, 0, 0], [2, 4, 2], { c: '#6366F1', w: 2.4 });
+    Object.keys(BOXV).forEach(k => {
+      const p = BOXV[k], A = S.P(p), shown = BXR.has(k);
+      s += `<g class="pick" data-pick="${k}"><circle cx="${r1(A[0])}" cy="${r1(A[1])}" r="18" fill="#fff" fill-opacity="0"/>${svgDot(A[0], A[1], shown ? '#DC2626' : '#F59E0B', 6)}</g>`;
+      s += svgText(A[0] + 10, A[1] - 10, shown ? k + P3(p) : k, shown ? '#B91C1C' : '#111827', 15, 'start');
+    });
+    return s;
+  };
+  s2.onPick = k => { BXR.has(k) ? BXR.delete(k) : BXR.add(k); s2.render(); bx2List(); };
+  s2.render(); bx2List();
+}
+function bx2List() {
+  const el = $('bx2List'); if (!el) return;
+  el.innerHTML = Object.keys(BOXV).map(k => `<span style="display:inline-block;min-width:150px;margin-right:8px">${k} = ${BXR.has(k) ? '<b>' + P3(BOXV[k]) + '</b>' : '?'}</span>`).join('') + `<div class="note">${L('มุม O = (0, 0, 0) • ตามแกน X ไป 2, Y ไป 4, Z ไป 2', 'Corner O = (0, 0, 0) • 2 along X, 4 along Y, 2 along Z')}</div>`;
+}
+
+// ═══════════════════════ ④ ภาพฉายของจุด ═══════════════════════
+const PJM = { XY: [1, 1, 0], YZ: [0, 1, 1], XZ: [1, 0, 1], X: [1, 0, 0], Y: [0, 1, 0], Z: [0, 0, 1] };
+function tab_pj() {
+  const modes = ['XY', 'YZ', 'XZ', 'X', 'Y', 'Z', 'ALL'];
+  return `
+  <div class="card">${title('🔦', 'ภาพฉายของจุด', 'Projection of a point')}
+    <div class="box-info">${L('<b>ภาพฉายของจุด P</b> คือจุดที่ได้จากการลากเส้นผ่าน P <u>ขนานกับแกนที่ไม่อยู่บนระนาบนั้น</u> ไปชนระนาบ — เช่น ลากขนานแกน Z ไปชนระนาบ XY ได้ Q(x, y, 0)', '<b>The projection of P</b> is where the line through P, <u>parallel to the axis not on that plane</u>, meets the plane — e.g. going parallel to Z down to the XY-plane gives Q(x, y, 0).')}</div>
+    <div class="formula">${L('กฎจำ: พิกัดของแกนที่อยู่บนระนาบ <u>คงไว้</u> ตัวที่เหลือเป็น <u>0</u>', 'Rule: keep the coordinates of the axes on the plane, set the rest to 0')}</div>
+    <div class="num3">${nin('x', 'pj', 'x', 'updPj')}${nin('y', 'pj', 'y', 'updPj')}${nin('z', 'pj', 'z', 'updPj')}</div>
+    <div class="chips">${modes.map(m => `<button class="chip ${S3.pj.mode === m ? 'active' : ''}" onclick="S3.pj.mode='${m}';updPj(true)">${m === 'ALL' ? L('ดูทั้งหมด', 'Show all') : (m.length === 2 ? L('ระนาบ ', 'plane ') + m : L('แกน ', 'axis ') + m)}</button>`).join('')}</div>
+    ${sceneBox('pjSvg')}
+    <div class="btn-row">${viewBtn('pj')}</div>
+    <div class="readout big" id="pjRead"></div>
+    <div id="pjTable"></div>
+  </div>`;
+}
+const pjPt = (m, { x, y, z }) => [x * PJM[m][0], y * PJM[m][1], z * PJM[m][2]];
+function updPj(chips) {
+  if (chips) document.querySelectorAll('#tab-pj .chips .chip').forEach((b, i) => b.classList.toggle('active', ['XY', 'YZ', 'XZ', 'X', 'Y', 'Z', 'ALL'][i] === S3.pj.mode));
+  SC.pj.render();
+  const P = S3.pj, m = S3.pj.mode;
+  $('pjRead').innerHTML = m === 'ALL' ? L('P' + P3([P.x, P.y, P.z]) + ' — ดูภาพฉายทั้ง 6 จุดพร้อมกัน', 'P' + P3([P.x, P.y, P.z]) + ' — all six projections at once')
+    : `P${P3([P.x, P.y, P.z])} ${L('ฉายลง' + (m.length === 2 ? 'ระนาบ ' : 'แกน ') + m, 'projected onto ' + (m.length === 2 ? 'plane ' : 'axis ') + m)} = <b>${P3(pjPt(m, P))}</b>`;
+  const nm = { XY: '(x, y, 0)', YZ: '(0, y, z)', XZ: '(x, 0, z)', X: '(x, 0, 0)', Y: '(0, y, 0)', Z: '(0, 0, z)' };
+  $('pjTable').innerHTML = `<div style="overflow-x:auto"><table class="tbl"><tr><th>${L('ฉายลง', 'onto')}</th><th>${L('สูตร', 'formula')}</th><th>${L('ได้', 'result')}</th></tr>
+    ${Object.keys(PJM).map(k => `<tr class="${m === k ? '' : ''}"><td class="${m === k ? 'hl' : ''}">${k.length === 2 ? L('ระนาบ ', 'plane ') : L('แกน ', 'axis ')}${k}</td><td class="${m === k ? 'hl' : ''}">${nm[k]}</td><td class="${m === k ? 'hl' : ''}">${P3(pjPt(k, P))}</td></tr>`).join('')}</table></div>`;
+}
+function mountPj() {
+  const sc = mkScene('pj', 'pjSvg', { R: 5, fit: .966 }); if (!sc) return;
+  sc.draw = S => {
+    const P = S3.pj, m = P.mode, p = [P.x, P.y, P.z];
+    let s = '';
+    if (m.length === 2 && m !== 'ALL') { const k = m.toLowerCase(); s += S.plane(k, 4.6, PLC[k]) + S.grid(k, 4, PLC[k]); }
+    s += S.axes({ len: 5, neg: true, ticks: true });
+    if (m === 'ALL') {
+      s += S.box([0, 0, 0], p, { c: '#94A3B8', w: 1.6, dash: '5 5' });
+      const pts = [['Q', [P.x, P.y, 0]], ['R', [0, P.y, P.z]], ['S', [P.x, 0, P.z]], ["P'", [P.x, 0, 0]], ["P''", [0, P.y, 0]], ["P'''", [0, 0, P.z]]];
+      pts.forEach(([n, q]) => { s += S.line(p, q, { c: '#F59E0B', w: 1.8, dash: '4 4' }) + S.dot(q, '#16A34A', 5) + S.text(q, n + P3(q), '#166534', 13, { dx: 4, dy: -9 }); });
+    } else {
+      const q = pjPt(m, P);
+      s += S.line(p, q, { c: '#F59E0B', w: 2.6, dash: '6 5' }) + S.dot(q, '#16A34A', 7) + S.text(q, P3(q), '#166534', 15, { dy: 24 });
+    }
+    return s + S.dot(p, '#DC2626', 7) + S.text(p, 'P' + P3(p), '#B91C1C', 15, { dy: -14 });
+  };
+  updPj();
+}
+
+// ═══════════════════════ ⑤ ระยะห่าง 2 จุด ═══════════════════════
+function tab_ds() {
+  return `
+  <div class="card">${title('📏', 'ระยะห่างระหว่างจุด 2 จุด', 'Distance between two points')}
+    <p class="intro">${L('ใช้ <b>พีทาโกรัส 2 รอบ</b> บนกล่องที่มี P₁, P₂ เป็นมุมตรงข้าม: รอบแรกหาเส้นทแยงของ<b>พื้น</b> รอบสองหาเส้นทแยงของ<b>กล่อง</b>', 'Use <b>Pythagoras twice</b> on the box with P₁ and P₂ as opposite corners: first the diagonal of the <b>floor</b>, then the diagonal of the <b>box</b>.')}</p>
+    <div class="num3"><b>P₁</b> ${nin('x₁', 'ds', 'a', 'updDs', 0)}${nin('y₁', 'ds', 'a', 'updDs', 1)}${nin('z₁', 'ds', 'a', 'updDs', 2)}</div>
+    <div class="num3"><b>P₂</b> ${nin('x₂', 'ds', 'b', 'updDs', 0)}${nin('y₂', 'ds', 'b', 'updDs', 1)}${nin('z₂', 'ds', 'b', 'updDs', 2)}</div>
+    ${stpHtml('ds')}
+    ${sceneBox('dsSvg')}
+    <div class="cap" id="dsCap"></div>
+    <div class="btn-row">${viewBtn('ds')}</div>
+    <div class="formula">d = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</div>
+  </div>
+  ${wkHtml('ds1')}`;
+}
+function updDs() { stpDraw('ds'); }
+function mountDs() {
+  const sc = mkScene('ds', 'dsSvg', { R: 6, fit: .966 }); if (!sc) return;
+  stpReg('ds', 1, 2, step => {
+    const a = S3.ds.a, b = S3.ds.b, dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+    sc.draw = S => {
+      let s = S.grid('xy', 5) + S.axes({ len: 5.6, neg: true, ticks: true }) + S.box(a, b, { c: '#94A3B8', w: 1.8 });
+      const f = [b[0], b[1], a[2]], m = [b[0], a[1], a[2]];
+      if (a.some((v, i) => v !== b[i])) {
+        s += S.line(a, m, { c: CX, w: 3, dash: '5 4' }) + S.line(m, f, { c: CY, w: 3, dash: '5 4' });
+        if (dx || dy) s += S.arrow(a, f, { c: '#F59E0B', w: step === 1 ? 6 : 4 });
+        if (step === 2) { if (dz) s += S.line(f, b, { c: CZ, w: 3, dash: '5 4' }); s += S.arrow(a, b, { c: '#DC2626', w: 6 }); }
+      }
+      return s + S.dot(a, '#111827', 6) + S.text(a, 'P₁' + P3(a), '#111827', 14, { dx: -6, dy: 20 }) + S.dot(b, '#111827', 6) + S.text(b, 'P₂' + P3(b), '#111827', 14, { dy: -12 });
+    };
+    sc.render();
+    const d1 = dx * dx + dy * dy, dd = d1 + dz * dz;
+    $('dsCap').innerHTML = step === 1
+      ? L(`รอบที่ 1 (พื้นกล่อง) — ด้านประกอบมุมฉากคือ <span class="px">|Δx| = ${Math.abs(dx)}</span> กับ <span class="py">|Δy| = ${Math.abs(dy)}</span><br>เส้นทแยงพื้น d₁² = ${dx * dx} + ${dy * dy} = <b>${d1}</b>`, `Round 1 (the floor) — legs <span class="px">|Δx| = ${Math.abs(dx)}</span> and <span class="py">|Δy| = ${Math.abs(dy)}</span><br>floor diagonal d₁² = ${dx * dx} + ${dy * dy} = <b>${d1}</b>`)
+      : L(`รอบที่ 2 (ทแยงกล่อง) — ด้านประกอบมุมฉากคือ d₁ = √${d1} กับ <span class="pz">|Δz| = ${Math.abs(dz)}</span><br>d² = ${d1} + ${dz * dz} = <b>${dd}</b> → <b>d = ${sqrtStr(dd)}</b>${Number.isInteger(Math.sqrt(dd)) ? '' : ' ≈ ' + Math.sqrt(dd).toFixed(3)}`, `Round 2 (the box diagonal) — legs d₁ = √${d1} and <span class="pz">|Δz| = ${Math.abs(dz)}</span><br>d² = ${d1} + ${dz * dz} = <b>${dd}</b> → <b>d = ${sqrtStr(dd)}</b>${Number.isInteger(Math.sqrt(dd)) ? '' : ' ≈ ' + Math.sqrt(dd).toFixed(3)}`);
+  });
+  stpDraw('ds');
+}
+addWk('ds1', { title: T('ตัวอย่าง: หาระยะห่าง', 'Example: find the distance'), prob: () => L('A(1, 2, 3) และ B(4, 6, 15) ห่างกันเท่าไร', 'How far apart are A(1, 2, 3) and B(4, 6, 15)?'),
+  steps: [
+    { h: () => P(L('หาผลต่างของแต่ละพิกัด', 'Take the difference in each coordinate')) + al([[`<span class="px">Δx</span>`, '=', '4 − 1 = 3'], [`<span class="py">Δy</span>`, '=', '6 − 2 = 4'], [`<span class="pz">Δz</span>`, '=', '15 − 3 = 12']]) },
+    { h: () => P(L('พีทาโกรัสรอบ 1 — เส้นทแยงของพื้น', 'Pythagoras round 1 — the floor diagonal')) + al([['d₁²', '=', '3² + 4² = 9 + 16 = 25'], ['d₁', '=', '5']]) },
+    { h: () => P(L('พีทาโกรัสรอบ 2 — เส้นทแยงของกล่อง', 'Pythagoras round 2 — the box diagonal')) + al([['d²', '=', '5² + 12² = 25 + 144 = 169'], ['d', '=', '<b>13</b>']]) },
+    { h: () => P(L('สูตรลัด (ทั้งสองรอบรวมกัน)', 'The one-line formula (both rounds together)')) + `<div class="formula" style="font-size:1.1rem">d = √(3² + 4² + 12²) = √169 = 13</div>` },
+  ] });
+
+// ═══════════════════════ แบบฝึกหัด ═══════════════════════
+quizData = [
+  { q_th: 'ในระบบมือขวา <b>นิ้วโป้ง</b> แทนทิศบวกของแกนใด?', q_en: 'In the right-hand rule, the <b>thumb</b> is the positive direction of which axis?', opts: ['แกน X', 'แกน Y', 'แกน Z', 'ไม่แทนแกนใด'], opts_en: ['X-axis', 'Y-axis', 'Z-axis', 'None of them'], ans: 0,
+    exp_th: 'นิ้วโป้ง = X, นิ้วชี้ = Y, นิ้วกลาง = Z', exp_en: 'Thumb = X, index = Y, middle = Z.' },
+  { q_th: 'ในระบบมือขวา <b>นิ้วกลาง</b> แทนทิศบวกของแกนใด?', q_en: 'The <b>middle finger</b> is the positive direction of which axis?', opts: ['แกน Z', 'แกน X', 'แกน Y', 'ไม่แทนแกนใด'], opts_en: ['Z-axis', 'X-axis', 'Y-axis', 'None of them'], ans: 0,
+    exp_th: 'นิ้วกลางแทนแกน Z', exp_en: 'The middle finger stands for Z.' },
+  { q_th: 'จุด (3, 0, 5) อยู่บนระนาบใด?', q_en: 'On which plane does the point (3, 0, 5) lie?', opts: ['ระนาบ XZ', 'ระนาบ XY', 'ระนาบ YZ', 'ไม่อยู่บนระนาบอ้างอิงใดเลย'], opts_en: ['XZ-plane', 'XY-plane', 'YZ-plane', 'On no reference plane'], ans: 0,
+    exp_th: 'y = 0 → อยู่บนระนาบ XZ', exp_en: 'y = 0 → it lies on the XZ-plane.' },
+  { q_th: 'กล่องกว้าง 2 (แกน X) ยาว 4 (แกน Y) สูง 2 (แกน Z) มีมุมหนึ่งที่จุดกำเนิด พิกัดมุมตรงข้าม O คือ?', q_en: 'A box 2 along X, 4 along Y and 2 along Z has one corner at the origin. What is the corner opposite O?', opts: ['(2, 4, 2)', '(4, 2, 2)', '(2, 2, 4)', '(0, 4, 2)'], ans: 0,
+    exp_th: 'เดิน x = 2, y = 4, z = 2 ตามลำดับ → (2, 4, 2)', exp_en: 'Walk x = 2, y = 4, z = 2 in turn → (2, 4, 2).' },
+  { q_th: 'ภาพฉายของจุด (2, −3, 5) บนระนาบ XY คือ?', q_en: 'What is the projection of (2, −3, 5) onto the XY-plane?', opts: ['(2, −3, 0)', '(0, −3, 5)', '(2, 0, 5)', '(2, −3, 5)'], ans: 0,
+    exp_th: 'ระนาบ XY: คง x กับ y ไว้ ส่วน z เป็น 0', exp_en: 'XY-plane: keep x and y, set z to 0.' },
+  { q_th: 'ภาพฉายของจุด (4, 5, −2) บนระนาบ YZ คือ?', q_en: 'What is the projection of (4, 5, −2) onto the YZ-plane?', opts: ['(0, 5, −2)', '(4, 5, 0)', '(4, 0, −2)', '(0, 0, −2)'], ans: 0,
+    exp_th: 'ระนาบ YZ: คง y กับ z ไว้ ส่วน x เป็น 0', exp_en: 'YZ-plane: keep y and z, set x to 0.' },
+  { q_th: 'ภาพฉายของจุด (1, 2, 3) บน<b>แกน Z</b> คือ?', q_en: 'What is the projection of (1, 2, 3) onto the <b>Z-axis</b>?', opts: ['(0, 0, 3)', '(1, 0, 0)', '(0, 2, 0)', '(1, 2, 0)'], ans: 0,
+    exp_th: 'บนแกน Z คง z ไว้ ที่เหลือเป็น 0', exp_en: 'On the Z-axis keep z, set the others to 0.' },
+  { q_th: 'ระยะจากจุดกำเนิด (0, 0, 0) ถึง (1, 2, 2) คือ?', q_en: 'What is the distance from the origin to (1, 2, 2)?', opts: ['3', '5', '9', '√5'], ans: 0,
+    exp_th: '√(1² + 2² + 2²) = √9 = 3', exp_en: '√(1² + 2² + 2²) = √9 = 3' },
+  { q_th: 'ระยะห่างของ A(−1, 2, 0) และ B(3, −2, 7) คือ?', q_en: 'What is the distance between A(−1, 2, 0) and B(3, −2, 7)?', opts: ['9', '81', '√33', '7'], ans: 0,
+    exp_th: 'Δ = (4, −4, 7) → √(16 + 16 + 49) = √81 = 9', exp_en: 'Δ = (4, −4, 7) → √(16 + 16 + 49) = √81 = 9' },
+  { q_th: 'ทำไมหาระยะห่างในสามมิติต้องใช้พีทาโกรัส 2 รอบ?', q_en: 'Why does 3D distance need Pythagoras twice?', opts: ['รอบแรกหาเส้นทแยงพื้น รอบสองรวมกับความสูง', 'รอบแรกหาความสูง รอบสองหาความกว้าง', 'เพราะมี 2 จุด', 'ใช้รอบเดียวก็พอ'], opts_en: ['First the floor diagonal, then combine it with the height', 'First the height, then the width', 'Because there are two points', 'One round is enough'], ans: 0,
+    exp_th: 'd₁² = Δx² + Δy² (พื้น) แล้ว d² = d₁² + Δz² (ทแยงกล่อง)', exp_en: 'd₁² = Δx² + Δy² (floor), then d² = d₁² + Δz² (box diagonal).' },
+];
+
+window.addEventListener('load', () => { initQuiz(); applyLang(getLang()); });
+</script>
+<script id="pen-js">
+//  ═══ ปากกาสี (ขีดเขียนทับสื่อ) — tools/build_lessons.py ใส่ให้ทุกหน้าสื่อเป็นสคริปต์ id=pen-js (ห้ามแก้ในหน้า แก้ไฟล์นี้แล้วรันสคริปต์ใหม่) ═══
+// ปุ่มปากกามุมล่างขวา · คีย์ P เปิด/ปิด (ดูตำแหน่งปุ่ม ใช้ได้ทั้งแป้นไทย) · Esc ปิด · Ctrl+Z ย้อน
+// เส้นผูกกับกล่องที่เริ่มขีด (.card / section / main ที่ใกล้ที่สุด) → เลื่อนจอแล้วเส้นตามเนื้อหา, แท็บถูกซ่อน = เส้นซ่อน
+//   + ผูกกับฉากของ makeScenes ใน lesson_kit (host.dataset.scene) → เปลี่ยนฉาก เส้นซ่อน กลับมาฉากเดิมเส้นยังอยู่
+//   เส้นไม่ได้บันทึกถาวร (รีเฟรชหน้า = หาย) · ไม่พึ่งโค้ดของหน้า (ภาษาอ่านจาก <html lang>)
+// อุปกรณ์: เมาส์/ปากกา stylus ขีดได้ · นิ้วขีดได้จนกว่าจะเห็นปากกา stylus ครั้งแรก จากนั้นนิ้วกลับไปเลื่อนจอ/ลากของในฉาก (กันฝ่ามือ)
+// สีอ่านจาก --g-red/--g-blue/--g-green/--ink ทุกครั้งที่วาด → สลับโหมดมืดแล้วสีเปลี่ยนตาม
+(function () {
+  if (window.__penInk) return; window.__penInk = true;
+  const COLORS = [['red', '--g-red', '#D32F2F', 'แดง', 'Red'], ['blue', '--g-blue', '#1E66D0', 'น้ำเงิน', 'Blue'],
+    ['green', '--g-green', '#2E9E4F', 'เขียว', 'Green'], ['yellow', null, '#FFC400', 'เหลือง', 'Yellow'], ['ink', '--ink', '#000000', 'ดำ/ขาว', 'Black/White']];
+  const S = { on: false, tool: 'pen', color: 'red', strokes: [], hist: [], sawPen: false, cur: null, eraseDel: null, id: null, eatUntil: 0 };
+  const ICON = {
+    pen: '<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z"/><path d="M14.5 6.1l3.4 3.4"/></svg>',
+    hl: '<svg viewBox="0 0 24 24"><path d="M9 14l-3 3v3h6l1-1"/><path d="M9 14l7.5-9.5a2 2 0 0 1 2.9-.3l.4.4a2 2 0 0 1-.3 2.9L10 15z"/><path d="M14 20h6"/></svg>',
+    eraser: '<svg viewBox="0 0 24 24"><path d="M8.5 20H20"/><path d="M4.6 15.4l9.9-9.9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7.2z"/><path d="M9 11l5 5"/></svg>',
+    undo: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    clear: '<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5.5 7l1 13h11l1-13"/><path d="M9 7V4h6v3"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  const LBL = { pen: ['ปากกา (P)', 'Pen (P)'], hl: ['ปากกาเน้นข้อความ', 'Highlighter'], eraser: ['ยางลบ (ลบทีละเส้น)', 'Eraser (whole stroke)'],
+    undo: ['ย้อนกลับ (Ctrl+Z)', 'Undo (Ctrl+Z)'], clear: ['ล้างเส้นในหน้านี้', 'Clear this view'], close: ['ปิดปากกา (Esc)', 'Close pen (Esc)'] };
+  const isEn = () => document.documentElement.lang === 'en';
+  const L = k => LBL[k][isEn() ? 1 : 0];
+
+  let cv, ctx, bar, dpr = 1, W = 0, H = 0, queued = false;
+  const colorOf = c => { const d = COLORS.find(x => x[0] === c) || COLORS[0]; if (d[1]) { const v = getComputedStyle(document.documentElement).getPropertyValue(d[1]).trim(); if (v) return v; } return d[2]; };
+  const visible = s => s.anchor.isConnected && s.anchor.getClientRects().length > 0 && (!s.host || (s.host.isConnected && s.host.dataset.scene === s.scene));
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1; W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); paint();
+  }
+  function schedule() { if (queued || (!S.strokes.length && !S.cur)) return; queued = true; requestAnimationFrame(() => { queued = false; paint(); }); }
+  function strokePath(s, ox, oy, perSeg) {
+    const p = s.pts, n = p.length;
+    if (n === 1) { ctx.beginPath(); ctx.arc(ox + p[0][0], oy + p[0][1], s.w * (perSeg ? .4 + p[0][2] * 1.2 : 1) / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    if (!perSeg) {
+      ctx.beginPath(); ctx.moveTo(ox + p[0][0], oy + p[0][1]);
+      for (let i = 1; i < n - 1; i++) ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + (p[i][0] + p[i + 1][0]) / 2, oy + (p[i][1] + p[i + 1][1]) / 2);
+      ctx.lineTo(ox + p[n - 1][0], oy + p[n - 1][1]); ctx.stroke(); return;
+    }
+    let sx = p[0][0], sy = p[0][1];
+    for (let i = 1; i < n; i++) {
+      const last = i === n - 1, ex = last ? p[i][0] : (p[i][0] + p[i + 1][0]) / 2, ey = last ? p[i][1] : (p[i][1] + p[i + 1][1]) / 2;
+      ctx.lineWidth = s.w * (.4 + p[i][2] * 1.2);
+      ctx.beginPath(); ctx.moveTo(ox + sx, oy + sy);
+      if (last) ctx.lineTo(ox + ex, oy + ey); else ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + ex, oy + ey);
+      ctx.stroke(); sx = ex; sy = ey;
+    }
+  }
+  function paint() {
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const rects = new Map();
+    for (const s of S.strokes) {
+      if (!s.pts.length || !visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const c = colorOf(s.color);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = c; ctx.fillStyle = c;
+      if (s.tool === 'hl') { ctx.globalAlpha = .32; ctx.lineWidth = s.w; strokePath(s, r.left, r.top, false); }
+      else strokePath(s, r.left, r.top, true);
+      ctx.restore();
+    }
+  }
+
+  // ── รับการขีด ──
+  const inBar = e => e.target && e.target.closest && e.target.closest('#penBar');
+  function claims(e) {
+    if (!S.on || inBar(e)) return false;
+    if (e.pointerType === 'pen') { if (!S.sawPen) { S.sawPen = true; syncMode(); } return true; }
+    if (e.pointerType === 'mouse') return e.button === 0;
+    return e.pointerType === 'touch' && !S.sawPen;
+  }
+  const swallow = e => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+  // ยางลบ: ลากผ่านเส้นไหน ลบทั้งเส้น — เช็คระยะจาก "แนวที่ลาก" (จุดก่อน→จุดนี้) ถึงทุกช่วงของเส้น ลากเร็วก็ไม่พลาด
+  const segDist = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+  let eLast = null;
+  function eraseAt(x, y) {
+    const from = eLast || [x, y], steps = Math.max(1, Math.ceil(Math.hypot(x - from[0], y - from[1]) / 6)), rects = new Map();
+    eLast = [x, y];
+    for (let i = S.strokes.length - 1; i >= 0; i--) {
+      const s = S.strokes[i]; if (!visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const pad = 10 + s.w / 2, p = s.pts;
+      let hit = false;
+      for (let k = 0; k <= steps && !hit; k++) {
+        const qx = from[0] + (x - from[0]) * k / steps - r.left, qy = from[1] + (y - from[1]) * k / steps - r.top;
+        for (let j = 0; j < p.length && !hit; j++) { const b = p[Math.min(j + 1, p.length - 1)]; hit = segDist(qx, qy, p[j][0], p[j][1], b[0], b[1]) < pad; }
+      }
+      if (hit) { S.strokes.splice(i, 1); S.eraseDel.push(s); }
+    }
+    paint();
+  }
+  function addPts(e) {
+    const s = S.cur, r = s.anchor.getBoundingClientRect();
+    const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of (co.length ? co : [e])) {
+      const x = ev.clientX - r.left, y = ev.clientY - r.top, last = s.pts[s.pts.length - 1];
+      if (last && Math.hypot(x - last[0], y - last[1]) < 1.2) continue;
+      s.pts.push([x, y, ev.pointerType === 'pen' && ev.pressure > 0 ? ev.pressure : .5]);
+    }
+  }
+  window.addEventListener('pointerdown', e => {
+    if (!claims(e) || S.id !== null) return;
+    swallow(e); S.id = e.pointerId;
+    if (S.tool === 'eraser') { S.eraseDel = []; eLast = null; eraseAt(e.clientX, e.clientY); return; }
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const anchor = (under && under.closest('.card, section, main')) || document.querySelector('main') || document.body;
+    const host = under && under.closest('[data-scene]');
+    S.cur = { anchor, host: host || null, scene: host ? host.dataset.scene : null, tool: S.tool, color: S.color, w: S.tool === 'hl' ? 20 : 3.6, pts: [] };
+    S.strokes.push(S.cur); addPts(e); paint();
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e);
+    if (S.cur) { addPts(e); schedule(); } else if (S.eraseDel) eraseAt(e.clientX, e.clientY);
+  }, true);
+  const end = e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e); S.id = null; S.eatUntil = Date.now() + 250;
+    if (S.cur) { S.hist.push({ add: S.cur }); S.cur = null; }
+    if (S.eraseDel) { if (S.eraseDel.length) S.hist.push({ del: S.eraseDel }); S.eraseDel = null; }
+    paint();
+  };
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+  // ขีดเสร็จแล้วอย่าให้ "คลิก" หลุดไปกดปุ่ม/ชิปที่อยู่ใต้เส้น
+  window.addEventListener('click', e => { if (S.on && Date.now() < S.eatUntil && !inBar(e)) swallow(e); }, true);
+  // iPad: ปากกา Apple Pencil ลากแล้วจอเลื่อน → กันเฉพาะสัมผัสที่มาจากปากกา (นิ้วยังเลื่อนจอได้)
+  const isStylus = e => Array.prototype.some.call(e.touches, t => t.touchType === 'stylus');
+  window.addEventListener('touchstart', e => {
+    if (!S.on || inBar(e) || !isStylus(e)) return;
+    e.preventDefault(); if (!S.sawPen) { S.sawPen = true; syncMode(); }
+  }, { capture: true, passive: false });
+  window.addEventListener('touchmove', e => { if (S.on && isStylus(e)) e.preventDefault(); }, { capture: true, passive: false });
+
+  // ── ประวัติ ──
+  function undo() {
+    const h = S.hist.pop(); if (!h) return;
+    if (h.add) { const i = S.strokes.indexOf(h.add); if (i >= 0) S.strokes.splice(i, 1); }
+    if (h.del) S.strokes.push(...h.del);
+    paint();
+  }
+  function clearView() {
+    const del = S.strokes.filter(visible); if (!del.length) return;
+    S.strokes = S.strokes.filter(s => !del.includes(s)); S.hist.push({ del }); paint();
+  }
+
+  // ── แถบเครื่องมือ ──
+  function syncMode() {
+    const root = document.documentElement;
+    root.classList.toggle('pen-on', S.on);
+    root.classList.toggle('pen-finger', S.on && !S.sawPen);
+    root.classList.toggle('pen-erase', S.on && S.tool === 'eraser');
+    if (!bar) return;
+    bar.classList.toggle('open', S.on);
+    bar.querySelectorAll('.pen-sw').forEach(b => b.classList.toggle('sel', S.tool !== 'eraser' && b.dataset.c === S.color));
+    bar.querySelector('[data-t="hl"]').classList.toggle('sel', S.tool === 'hl');
+    bar.querySelector('[data-t="eraser"]').classList.toggle('sel', S.tool === 'eraser');
+    const m = bar.querySelector('.pen-main'); m.setAttribute('aria-pressed', S.on ? 'true' : 'false');
+    m.innerHTML = S.on ? ICON.close : ICON.pen;
+  }
+  function setOn(v) { S.on = v; if (!v) { S.id = null; S.cur = null; S.eraseDel = null; } syncMode(); relabel(); }
+  function relabel() {
+    if (!bar) return;
+    bar.querySelectorAll('[data-l]').forEach(b => { const k = b.dataset.l; const t = k === 'main' ? (S.on ? L('close') : L('pen')) : L(k); b.title = t; b.setAttribute('aria-label', t); });
+    bar.querySelectorAll('.pen-sw').forEach(b => { const d = COLORS.find(x => x[0] === b.dataset.c); const t = isEn() ? d[4] : d[3]; b.title = t; b.setAttribute('aria-label', t); });
+  }
+  function build() {
+    cv = document.createElement('canvas'); cv.id = 'penCanvas'; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d'); document.body.appendChild(cv);
+    bar = document.createElement('div'); bar.id = 'penBar'; bar.className = 'pen-bar';
+    bar.innerHTML = '<div class="pen-tools">'
+      + COLORS.map(c => `<button type="button" class="pen-sw pen-c-${c[0]}" data-c="${c[0]}"><span></span></button>`).join('')
+      + '<span class="pen-sep"></span>'
+      + `<button type="button" class="pen-btn" data-t="hl" data-l="hl">${ICON.hl}</button>`
+      + `<button type="button" class="pen-btn" data-t="eraser" data-l="eraser">${ICON.eraser}</button>`
+      + `<button type="button" class="pen-btn" data-a="undo" data-l="undo">${ICON.undo}</button>`
+      + `<button type="button" class="pen-btn" data-a="clear" data-l="clear">${ICON.clear}</button>`
+      + '</div>'
+      + `<button type="button" class="pen-main" data-l="main" aria-pressed="false">${ICON.pen}</button>`;
+    document.body.appendChild(bar);
+    // iPad + Apple Pencil: จิ้มด้วยปากกามักขยับนิดนึง → Safari ไม่ยิง "click" ให้ ปุ่มเลยกดไม่ติด (นิ้วกดได้ปกติ)
+    // → ปากกา stylus ให้ทำงานตอนยกปากกา (pointerup) บนปุ่มเดียวกับที่จิ้มลง แล้วกัน click ที่อาจตามมาไม่ให้กดซ้ำ
+    let penBtn = null, penTapAt = 0;
+    bar.addEventListener('pointerdown', e => { penBtn = e.pointerType === 'pen' ? e.target.closest('button') : null; });
+    bar.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'pen' || !penBtn) return;
+      const b = penBtn; penBtn = null;
+      const r = b.getBoundingClientRect(), slop = 14;   // ยกปากกาเลยขอบปุ่มได้นิดหน่อย
+      if (e.clientX < r.left - slop || e.clientX > r.right + slop || e.clientY < r.top - slop || e.clientY > r.bottom + slop) return;
+      e.preventDefault(); penTapAt = Date.now(); act(b);
+    });
+    bar.addEventListener('pointercancel', () => { penBtn = null; });
+    bar.addEventListener('click', e => {
+      if (Date.now() - penTapAt < 700) return;
+      const b = e.target.closest('button'); if (b) act(b);
+    });
+    function act(b) {
+      if (b.classList.contains('pen-main')) { setOn(!S.on); return; }
+      if (b.dataset.c) { S.color = b.dataset.c; if (S.tool === 'eraser') S.tool = 'pen'; }
+      else if (b.dataset.t) S.tool = S.tool === b.dataset.t ? 'pen' : b.dataset.t;
+      else if (b.dataset.a === 'undo') undo();
+      else if (b.dataset.a === 'clear') clearView();
+      syncMode();
+    }
+    resize(); syncMode(); relabel();
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('themechange', () => paint());
+    new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'data-scene', 'data-theme', 'style'] });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(schedule).observe(document.body);
+    new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (typing) return;
+    if (e.code === 'KeyP' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setOn(!S.on); }
+    else if (e.key === 'Escape' && S.on) setOn(false);
+    else if (S.on && (e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { e.preventDefault(); undo(); }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+//  ═══ END ปากกาสี ═══
+</script>
+<script id="theme-js">
+// ── ปุ่มสลับโหมดสว่าง/มืด (สร้างโดย tools/build_lessons.py) — จำค่าไว้ใน localStorage 'siteTheme' ──
+// สื่อที่วาดด้วย canvas หรือเก็บสีไว้ในตัวแปร ให้ฟัง window 'themechange' แล้ววาดใหม่
+function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function syncThemeButton() {
+  const b = document.getElementById('themeToggle');
+  if (!b) return;
+  const dark = currentTheme() === 'dark';
+  b.innerHTML = dark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+  const en = document.documentElement.lang === 'en';
+  b.title = dark ? (en ? 'Switch to light mode' : 'เปลี่ยนเป็นโหมดสว่าง') : (en ? 'Switch to dark mode' : 'เปลี่ยนเป็นโหมดมืด');
+  b.setAttribute('aria-label', b.title);
+}
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('siteTheme', next); } catch (e) {}
+  syncThemeButton();
+  window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+}
+// ── ตัวปรับสีโหมดมืดตอนรัน: สีที่ JS เขียนตรงๆ ลงกราฟ SVG (fill/stroke) หรือ style="" ──
+// โหมดมืด: สีเข้ม → สว่าง (คงเฉดเดิม), พื้นอ่อน → เข้ม, สีสดกลางๆ คงไว้ — กลับโหมดสว่างจะคืนค่าเดิม
+(function () {
+  function parse(c) {
+    c = String(c).trim().toLowerCase();
+    if (c === 'white') c = '#ffffff'; else if (c === 'black') c = '#000000';
+    let m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+    if (m) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255, 1]; }
+    m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+    m = c.match(/^color\(srgb ([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    return null;
+  }
+  function toHsl(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+  function hue(p, q, t) { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return p + (q - p) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6; return p; }
+  function toRgb(h, s, l) { if (!s) return [l, l, l]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [hue(p, q, h + 1 / 3), hue(p, q, h), hue(p, q, h - 1 / 3)]; }
+  function fmt(rgb, a) { const v = rgb.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255)); return a < 1 ? 'rgba(' + v.join(',') + ',' + a + ')' : '#' + v.map(x => x.toString(16).padStart(2, '0')).join(''); }
+  // role: 'fg' ตัวหนังสือ, 'bg' พื้น, 'shape' พื้นของรูปใน SVG, 'stroke' เส้นใน SVG
+  function remap(c, role) {
+    const p = parse(c); if (!p) return null;
+    const hsl = toHsl(p[0], p[1], p[2]), h = hsl[0], s = hsl[1], l = hsl[2];
+    if (role === 'fg' && l >= .6) return null;
+    if ((role === 'fg' && l < .6) || ((role === 'shape' || role === 'stroke') && l < .5)) { return fmt(toRgb(h, Math.min(s, .85), .9 - l * .35), p[3]); }
+    if (role === 'stroke') { if (l <= .82) return null; return l > .97 && s < .1 ? 'var(--card)' : fmt(toRgb(h, Math.min(s, .3), .2 + (1 - l) * .5), p[3]); }
+    if (l <= .72) return null;
+    if (p[3] < 1) return fmt(toRgb(h, Math.min(s, .6), .55), p[3]);
+    return fmt(toRgb(h, Math.min(s, .45), .09 + (1 - l) * .55), 1);
+  }
+  const SKIP = 'header, header *, .lesson-cover, .lesson-cover *';
+  function adapt() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    for (const el of document.querySelectorAll('svg [fill], svg [stroke]')) {
+      if (el.matches(SKIP)) continue;
+      for (const prop of ['fill', 'stroke']) {
+        const flag = 'data-dk-' + prop;
+        if (!dark) { if (el.hasAttribute(flag)) { el.style.removeProperty(prop); el.removeAttribute(flag); } continue; }
+        const v = el.getAttribute(prop);
+        if (!v || v.includes('var(')) continue;
+        const tag = el.tagName.toLowerCase();
+        const role = prop === 'stroke' ? 'stroke' : (tag === 'text' || tag === 'tspan') ? 'fg' : 'shape';
+        const m = remap(v, role);
+        if (m && el.style.getPropertyValue(prop) !== m) { el.style.setProperty(prop, m); el.setAttribute(flag, ''); }
+      }
+    }
+    for (const el of document.querySelectorAll('body [style]')) {
+      if (el.matches(SKIP) || el.closest('svg')) continue;
+      if (!dark) { if (el.hasAttribute('data-dk-style')) { el.style.cssText = el.getAttribute('data-dk-style'); el.removeAttribute('data-dk-style'); } continue; }
+      if (el.hasAttribute('data-dk-style')) continue;
+      const st = el.style, orig = st.cssText;
+      let changed = false;
+      const bgKept = st.backgroundColor && !remap(st.backgroundColor, 'bg');
+      for (const pr of [['background-color', 'bg'], ['color', 'fg'], ['border-color', 'stroke']]) {
+        const v = st.getPropertyValue(pr[0]);
+        if (!v || v.includes('var(') || (pr[1] === 'fg' && bgKept)) continue;
+        let m = remap(v, pr[1]);
+        // แถบสีเล็กๆ (ตัวอย่างสีในคำอธิบายกราฟ) ที่เป็นสีเข้ม → ทำแบบเส้น: ยกให้สว่าง
+        if (!m && pr[1] === 'bg' && el.offsetWidth * el.offsetHeight < 1500) m = remap(v, 'stroke');
+        if (m) { st.setProperty(pr[0], m); changed = true; }
+      }
+      if (changed) el.setAttribute('data-dk-style', orig);
+    }
+    clearTimeout(fcTimer);
+    fcTimer = setTimeout(() => { mo.disconnect(); fixContrast(); watch(); }, 300);
+  }
+  let fcTimer = 0;
+  function rgbOf(c) { const p = parse(c); return p ? p : null; }
+  function lum(p) { const f = v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(p[0]) + .7152 * f(p[1]) + .0722 * f(p[2]); }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function bgBehind(el) {
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage !== 'none') return null;
+      const c = rgbOf(cs.backgroundColor);
+      if (!c) return null;
+      if (c[3] >= .9) return c;
+    }
+    return rgbOf(getComputedStyle(document.body).backgroundColor);
+  }
+  function readable(fg, bg) {
+    const hsl = toHsl(fg[0], fg[1], fg[2]), darker = lum(bg) > .4;
+    for (let l = hsl[2], i = 0; i < 25; i++) {
+      l = darker ? l - .035 : l + .035;
+      if (l < .05 || l > .97) break;
+      const c = toRgb(hsl[0], Math.min(hsl[1], .9), l);
+      if (contrast([c[0], c[1], c[2], 1], bg) >= 3.6) return fmt(c, 1);
+    }
+    return darker ? '#121212' : '#ffffff';
+  }
+  function fixContrast() {
+    for (const el of document.querySelectorAll('[data-dk-c]')) { el.style.color = el.getAttribute('data-dk-c'); el.removeAttribute('data-dk-c'); }
+    for (const el of document.querySelectorAll('body *')) {
+      if (el.closest('svg, header, script, style')) continue;
+      let own = false;
+      for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { own = true; break; }
+      if (!own) continue;
+      const fg = rgbOf(getComputedStyle(el).color), bg = bgBehind(el);
+      if (!fg || !bg || fg[3] < .5) continue;
+      if (contrast(fg, bg) >= 3) continue;
+      el.setAttribute('data-dk-c', el.style.color || '');
+      el.style.color = readable(fg, bg);
+    }
+    // ตัวเลขแกน/ป้ายสีเทากลางๆ ในกราฟ (#94A3B8 บนพื้นขาว) — ปรับเฉพาะสีเทา ไม่แตะตัวหนังสือขาวบนป้ายสี
+    for (const el of document.querySelectorAll('[data-dk-sf]')) { el.style.fill = el.getAttribute('data-dk-sf'); el.removeAttribute('data-dk-sf'); }
+    for (const el of document.querySelectorAll('svg text')) {
+      if (el.closest('header, .lesson-cover')) continue;
+      const fg = rgbOf(getComputedStyle(el).fill);
+      if (!fg) continue;
+      const hsl = toHsl(fg[0], fg[1], fg[2]);
+      if (hsl[1] > .3 || hsl[2] < .3 || hsl[2] > .8) continue;
+      const bg = bgBehind(el.ownerSVGElement || el);
+      if (!bg || contrast(fg, bg) >= 3.2) continue;
+      el.setAttribute('data-dk-sf', el.style.fill || '');
+      el.style.fill = readable(fg, bg);
+    }
+  }
+  let queued = false;
+  const mo = new MutationObserver(schedule);
+  function watch() { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['fill', 'stroke', 'style'] }); }
+  function schedule() { if (queued) return; queued = true; setTimeout(() => { queued = false; mo.disconnect(); adapt(); watch(); }, 30); }
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  watch(); schedule();
+})();
+syncThemeButton();
+new MutationObserver(syncThemeButton).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+// แถบแท็บบนจอแคบเลื่อนซ้าย-ขวาได้: กดแท็บแล้วเลื่อนปุ่มนั้นมาให้เห็นทั้งปุ่ม
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('nav .tab-btn');
+  if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
