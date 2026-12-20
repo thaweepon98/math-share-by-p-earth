@@ -590,7 +590,7 @@ const M = {
     document.getElementById('m-apply').disabled = !!msg;
     return !msg;
   },
-  apply() { if (!this.check()) return; this.nums = JSON.parse(JSON.stringify(this.draft)); this.i = 1; this.build();   // ไปฉากเหยือกแรก (ข้ามฉากอัตราส่วนรอบตัว) },
+  apply() { if (!this.check()) return; this.nums = JSON.parse(JSON.stringify(this.draft)); this.i = 1; this.build(); },   // ไปฉากเหยือกแรก (ข้ามฉากอัตราส่วนรอบตัว)
   reset() { this.draft = JSON.parse(JSON.stringify(PLAN1)); this.nums = JSON.parse(JSON.stringify(PLAN1)); this.i = 1; this.editUI(); this.build(); }
 };
 window.onReveal = function (id) {
