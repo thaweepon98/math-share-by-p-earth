@@ -12,7 +12,7 @@
 <title>สื่อการสอน : อัตราส่วน ม.1</title>
 <!--
   สื่ออัตราส่วน ม.1 — คู่แผนการสอน ค21102 แผนที่ 1-3 (สเปก docs/design-ratio-m1.md · ศัพท์ CONTEXT.md หมวด "อัตราส่วน ม.1")
-  แท็บ 1 แท็บ = 1 แผน (ตัวเลขตามแผนเป็นค่าเริ่มต้น) · ท้ายแท็บทุกเรื่องมีเกม "ใช่หรือมั่ว ชัวร์หรือไม่" ของเรื่องนั้น (Earth สั่ง 2026-12-22)
+  แท็บ 1 แท็บ = 1 แผน (ตัวเลขตามแผนเป็นค่าเริ่มต้น) · ท้ายแท็บมีเกมของเรื่องนั้น เรื่องละแบบ (Earth สั่ง 2026-12-22): ①② ใช่หรือมั่ว ชัวร์หรือไม่ · ③ YES or NO (มือถือกลุ่ม ratio-yesno.html)
   แท็บที่ยังไม่เสร็จ: ไม่ใส่ปุ่มแท็บ
 -->
 <style>
@@ -127,6 +127,30 @@
   .eq-tbl .hid { visibility: hidden; color: var(--ok); font-weight: 700; }
   .eq-tbl.show .hid { visibility: visible; }
   @media (max-width: 900px) { .eq-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* ── แท็บ ③ การเปรียบเทียบอัตราส่วน: สีร้าน A = ส้ม, B = น้ำเงิน ── */
+  .cA { color: var(--syrup-d); } .cB { color: var(--g-blue); }
+  .c-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .c-shop { border: 3px solid var(--border); border-radius: 18px; padding: 14px 18px; text-align: center; transition: border-color .3s, background .3s; }
+  .c-shop.win { border-color: var(--ok); background: var(--ok-bg); }
+  .c-shop h3 { font-size: 1.4rem; }
+  .c-eggs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 250px; min-height: 92px; margin: 8px auto; align-content: center; }
+  .c-eggs svg { width: 34px; height: 42px; }
+  .c-shop svg.car { width: 150px; height: 70px; }
+  .c-price { font-size: 1.55rem; font-weight: 700; color: var(--text); }
+  .c-scroll { overflow-x: auto; }
+  .c-tbl { border-collapse: collapse; margin: 0 auto 16px; font-size: 1.25rem; text-align: center; }
+  .c-tbl th, .c-tbl td { border: 2px solid var(--border); padding: 7px 10px; min-width: 66px; height: 48px; }
+  .c-tbl th { white-space: nowrap; text-align: left; }
+  .c-tbl td.meet { background: var(--sum-bg); border-color: var(--sum); font-weight: 700; }
+  .c-line { display: grid; grid-template-columns: 110px 130px 1fr; gap: 14px; align-items: center; padding: 10px 0; font-size: 1.45rem; font-weight: 700; border-top: 1px dashed var(--border); }
+  .c-line:first-child { border-top: none; }
+  .c-line .res.off { visibility: hidden; }
+  .c-cross { text-align: center; }
+  .c-cross svg { width: 270px; max-width: 100%; height: auto; }
+  .c-prod { font-size: 1.3rem; font-weight: 700; line-height: 1.6; }
+  .c-prod.off { visibility: hidden; }
+  @media (max-width: 720px) { .c-two { grid-template-columns: 1fr; } .c-line { grid-template-columns: 1fr; gap: 2px; } }
 
   /* ── สรุป (ซ่อน) ── */
   .sum { display: none; border: 2px solid var(--sum); background: var(--sum-bg); border-radius: 14px; padding: 18px 24px; margin-top: 14px; line-height: 1.9; font-size: 1.12rem; }
@@ -290,6 +314,7 @@ input[type=range]{ accent-color:var(--primary); }
 :root[data-theme="dark"]{--syrup:#f4b475;--syrup-d:#f4be90;--syrup-soft:#312213;--water-line:#a5b8cc;--ok:#aee1cb;--ok-bg:#162b1e;--bad:#e79583;--sum:#f5d687;--sum-bg:#302912}
 :root[data-theme="dark"] .dot.on{background:var(--strong)}
 :root[data-theme="dark"] .stp button{background:#171717}
+:root[data-theme="dark"] .qr-svg{background:#171717}
   /* ═══ ปากกาสี (คู่กับ tools/pen_ink.js · build_lessons.py ใส่ให้ทุกหน้า) — สีปุ่มใช้โทเคน --g-* เปลี่ยนตามโหมดสว่าง/มืดเอง ═══ */
   #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
   .pen-bar { position: fixed; right: 18px; bottom: 18px; z-index: 9001; display: flex; align-items: center; gap: 6px; padding: 6px;
@@ -341,6 +366,7 @@ input[type=range]{ accent-color:var(--primary); }
 <nav>
   <button class="tab-btn active" onclick="showTab('meaning', this)">ความหมายของอัตราส่วน</button>
   <button class="tab-btn" onclick="showTab('equal', this)">อัตราส่วนที่เท่ากัน</button>
+  <button class="tab-btn" onclick="showTab('compare', this)">การเปรียบเทียบอัตราส่วน</button>
 </nav>
 
 <main>
@@ -427,14 +453,59 @@ input[type=range]{ accent-color:var(--primary); }
     </div>
   </section>
 
+  <section id="tab-compare" class="tab-panel">
+    <div class="card">
+      <div class="scene-bar">
+        <button class="btn ghost" id="c-prev" onclick="C.go(C.i - 1)">◀ ย้อน</button>
+        <button class="btn" id="c-next" onclick="C.go(C.i + 1)">ถัดไป ▶</button>
+        <span class="scene-title" id="c-title"></span>
+        <div class="dots" id="c-dots"></div>
+      </div>
+      <div id="c-body"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="btn ghost" id="c-sum-btn" onclick="toggleSum('c')">เปิดสรุป</button>
+        <span class="hint">ถามให้นักเรียนคิดก่อน แล้วค่อยกดเปิด</span>
+      </div>
+      <div class="sum" id="c-sum"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:center"><button class="btn big" onclick="showQR('yesno')">เกม YES or NO สำหรับกลุ่ม (QR)</button></div>
+      <div class="game-sub" style="margin:10px 0 0">อัตราส่วนสองตัวนี้เท่ากันไหม 5 ข้อ · สแกนเล่นในมือถือของกลุ่ม</div>
+    </div>
+
+    <div class="card">
+      <details class="edit">
+        <summary>เปลี่ยนตัวเลข</summary>
+        <div class="edit-grid" id="c-edit-grid"></div>
+        <div class="warn" id="c-warn"></div>
+        <div class="row">
+          <button class="btn" id="c-apply" onclick="C.apply()">ใช้ตัวเลขนี้</button>
+          <button class="btn ghost" onclick="C.reset()">กลับเลขตามแผน</button>
+          <span class="hint">ไข่ 2-12 ฟอง จำนวนไข่สองร้านต้องไม่เท่ากัน · ราคา 1-99 บาท</span>
+        </div>
+      </details>
+    </div>
+  </section>
+
 </main>
 
-<!-- QR เกมจับคู่ (ratio-match.html) ลิงก์เว็บแชร์ ไม่มีรหัส · ส่วน qr:… สร้างโดย tools/make_qr.py ห้ามแก้มือ -->
+<!-- QR เกมกลุ่ม (ratio-match.html · ratio-yesno.html) ลิงก์เว็บแชร์ ไม่มีรหัส · ส่วน qr:… สร้างโดย tools/make_qr.py ห้ามแก้มือ -->
 <div class="qr-modal" id="qr-modal" hidden onclick="if (event.target === this) showQR(false)">
   <div class="qr-box">
+    <div class="qr-game" id="qr-match">
     <div class="game-title">เกมจับคู่อัตราส่วนที่เท่ากัน</div>
     <div class="game-sub">แต่ละกลุ่มสแกน QR เล่นในมือถือ · เล่นจบแล้วแคปหน้าคะแนนส่งในไลน์กลุ่ม</div>
     <!-- qr:m1/ratio-proportion-percent/ratio-match.html:start --><div class="qr-svg"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM14,2H15V3H14zM17,2H18V3H17zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM22,2H23V3H22zM23,2H24V3H23zM24,2H25V3H24zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM13,3H14V4H13zM15,3H16V4H15zM17,3H18V4H17zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM23,3H24V4H23zM24,3H25V4H24zM27,3H28V4H27zM28,3H29V4H28zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM28,4H29V5H28zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM28,5H29V6H28zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM18,6H19V7H18zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM27,6H28V7H27zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM20,7H21V8H20zM24,7H25V8H24zM26,7H27V8H26zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM16,9H17V10H16zM17,9H18V10H17zM22,9H23V10H22zM26,9H27V10H26zM28,9H29V10H28zM29,9H30V10H29zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM20,10H21V11H20zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM2,11H3V12H2zM3,11H4V12H3zM9,11H10V12H9zM10,11H11V12H10zM11,11H12V12H11zM15,11H16V12H15zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM23,11H24V12H23zM27,11H28V12H27zM28,11H29V12H28zM30,11H31V12H30zM35,11H36V12H35zM37,11H38V12H37zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM12,12H13V13H12zM13,12H14V13H13zM15,12H16V13H15zM22,12H23V13H22zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM31,12H32V13H31zM32,12H33V13H32zM35,12H36V13H35zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM18,13H19V14H18zM23,13H24V14H23zM25,13H26V14H25zM30,13H31V14H30zM32,13H33V14H32zM34,13H35V14H34zM35,13H36V14H35zM38,13H39V14H38zM2,14H3V15H2zM3,14H4V15H3zM6,14H7V15H6zM8,14H9V15H8zM13,14H14V15H13zM14,14H15V15H14zM19,14H20V15H19zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM9,15H10V16H9zM10,15H11V16H10zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM30,15H31V16H30zM33,15H34V16H33zM37,15H38V16H37zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM3,17H4V18H3zM6,17H7V18H6zM10,17H11V18H10zM14,17H15V18H14zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM24,17H25V18H24zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM33,17H34V18H33zM34,17H35V18H34zM37,17H38V18H37zM38,17H39V18H38zM3,18H4V19H3zM4,18H5V19H4zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM18,18H19V19H18zM23,18H24V19H23zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM4,19H5V20H4zM7,19H8V20H7zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM20,19H21V20H20zM22,19H23V20H22zM24,19H25V20H24zM26,19H27V20H26zM27,19H28V20H27zM30,19H31V20H30zM31,19H32V20H31zM33,19H34V20H33zM36,19H37V20H36zM37,19H38V20H37zM5,20H6V21H5zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM11,20H12V21H11zM13,20H14V21H13zM14,20H15V21H14zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM24,20H25V21H24zM29,20H30V21H29zM30,20H31V21H30zM37,20H38V21H37zM38,20H39V21H38zM5,21H6V22H5zM7,21H8V22H7zM11,21H12V22H11zM12,21H13V22H12zM14,21H15V22H14zM15,21H16V22H15zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM26,21H27V22H26zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM38,21H39V22H38zM2,22H3V23H2zM3,22H4V23H3zM7,22H8V23H7zM8,22H9V23H8zM10,22H11V23H10zM12,22H13V23H12zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM21,22H22V23H21zM24,22H25V23H24zM27,22H28V23H27zM29,22H30V23H29zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM10,23H11V24H10zM11,23H12V24H11zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM25,23H26V24H25zM28,23H29V24H28zM30,23H31V24H30zM35,23H36V24H35zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM8,24H9V25H8zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM24,24H25V25H24zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM32,24H33V25H32zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM38,24H39V25H38zM3,25H4V26H3zM5,25H6V26H5zM6,25H7V26H6zM11,25H12V26H11zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM26,25H27V26H26zM29,25H30V26H29zM30,25H31V26H30zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM37,25H38V26H37zM38,25H39V26H38zM2,26H3V27H2zM5,26H6V27H5zM8,26H9V27H8zM10,26H11V27H10zM12,26H13V27H12zM14,26H15V27H14zM15,26H16V27H15zM17,26H18V27H17zM20,26H21V27H20zM21,26H22V27H21zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM32,26H33V27H32zM33,26H34V27H33zM34,26H35V27H34zM36,26H37V27H36zM2,27H3V28H2zM3,27H4V28H3zM5,27H6V28H5zM7,27H8V28H7zM11,27H12V28H11zM13,27H14V28H13zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM31,27H32V28H31zM33,27H34V28H33zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM12,28H13V29H12zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM29,28H30V29H29zM32,28H33V29H32zM34,28H35V29H34zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM6,29H7V30H6zM10,29H11V30H10zM11,29H12V30H11zM13,29H14V30H13zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM20,29H21V30H20zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM37,29H38V30H37zM2,30H3V31H2zM8,30H9V31H8zM10,30H11V31H10zM11,30H12V31H11zM19,30H20V31H19zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM15,31H16V32H15zM16,31H17V32H16zM18,31H19V32H18zM19,31H20V32H19zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM37,31H38V32H37zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM11,32H12V33H11zM12,32H13V33H12zM13,32H14V33H13zM15,32H16V33H15zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM13,33H14V34H13zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM15,34H16V35H15zM17,34H18V35H17zM18,34H19V35H18zM21,34H22V35H21zM23,34H24V35H23zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM12,35H13V36H12zM15,35H16V36H15zM16,35H17V36H16zM17,35H18V36H17zM20,35H21V36H20zM22,35H23V36H22zM24,35H25V36H24zM26,35H27V36H26zM27,35H28V36H27zM30,35H31V36H30zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM35,35H36V36H35zM37,35H38V36H37zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM21,36H22V37H21zM24,36H25V37H24zM27,36H28V37H27zM28,36H29V37H28zM31,36H32V37H31zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM12,37H13V38H12zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM30,37H31V38H30zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM12,38H13V39H12zM14,38H15V39H14zM15,38H16V39H15zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM21,38H22V39H21zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM29,38H30V39H29zM31,38H32V39H31zM34,38H35V39H34zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div><div class="qr-link">https://thaweepon98.github.io/math-share-by-p-earth/p36enny3ds/</div><!-- qr:m1/ratio-proportion-percent/ratio-match.html:end -->
+    </div>
+    <div class="qr-game" id="qr-yesno" hidden>
+    <div class="game-title">เกม YES or NO</div>
+    <div class="game-sub">แต่ละกลุ่มสแกน QR กรอกห้องและเลขที่ · เล่นจบแล้วแคปหน้าคะแนนส่งในไลน์กลุ่ม</div>
+    <!-- qr:m1/ratio-proportion-percent/ratio-yesno.html:start --><div class="qr-svg"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM14,2H15V3H14zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM22,2H23V3H22zM23,2H24V3H23zM24,2H25V3H24zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM15,3H16V4H15zM18,3H19V4H18zM20,3H21V4H20zM21,3H22V4H21zM23,3H24V4H23zM24,3H25V4H24zM27,3H28V4H27zM28,3H29V4H28zM29,3H30V4H29zM30,3H31V4H30zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM13,5H14V6H13zM16,5H17V6H16zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM28,5H29V6H28zM29,5H30V6H29zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM18,6H19V7H18zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM20,7H21V8H20zM24,7H25V8H24zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM22,9H23V10H22zM26,9H27V10H26zM28,9H29V10H28zM29,9H30V10H29zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM15,10H16V11H15zM17,10H18V11H17zM20,10H21V11H20zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM23,11H24V12H23zM27,11H28V12H27zM28,11H29V12H28zM30,11H31V12H30zM35,11H36V12H35zM37,11H38V12H37zM3,12H4V13H3zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM22,12H23V13H22zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM31,12H32V13H31zM32,12H33V13H32zM35,12H36V13H35zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM7,13H8V14H7zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM14,13H15V14H14zM16,13H17V14H16zM18,13H19V14H18zM23,13H24V14H23zM25,13H26V14H25zM29,13H30V14H29zM32,13H33V14H32zM34,13H35V14H34zM35,13H36V14H35zM38,13H39V14H38zM2,14H3V15H2zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM13,14H14V15H13zM14,14H15V15H14zM19,14H20V15H19zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM30,15H31V16H30zM33,15H34V16H33zM37,15H38V16H37zM2,16H3V17H2zM3,16H4V17H3zM8,16H9V17H8zM10,16H11V17H10zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM6,17H7V18H6zM10,17H11V18H10zM14,17H15V18H14zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM24,17H25V18H24zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM33,17H34V18H33zM34,17H35V18H34zM37,17H38V18H37zM38,17H39V18H38zM2,18H3V19H2zM4,18H5V19H4zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM18,18H19V19H18zM23,18H24V19H23zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM30,18H31V19H30zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM9,19H10V20H9zM12,19H13V20H12zM15,19H16V20H15zM17,19H18V20H17zM20,19H21V20H20zM22,19H23V20H22zM24,19H25V20H24zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM31,19H32V20H31zM33,19H34V20H33zM36,19H37V20H36zM37,19H38V20H37zM4,20H5V21H4zM5,20H6V21H5zM7,20H8V21H7zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM13,20H14V21H13zM14,20H15V21H14zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM24,20H25V21H24zM29,20H30V21H29zM37,20H38V21H37zM38,20H39V21H38zM7,21H8V22H7zM10,21H11V22H10zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM26,21H27V22H26zM28,21H29V22H28zM29,21H30V22H29zM32,21H33V22H32zM33,21H34V22H33zM38,21H39V22H38zM2,22H3V23H2zM3,22H4V23H3zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM21,22H22V23H21zM24,22H25V23H24zM27,22H28V23H27zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM2,23H3V24H2zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM10,23H11V24H10zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM25,23H26V24H25zM28,23H29V24H28zM30,23H31V24H30zM35,23H36V24H35zM3,24H4V25H3zM4,24H5V25H4zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM10,24H11V25H10zM13,24H14V25H13zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM24,24H25V25H24zM27,24H28V25H27zM29,24H30V25H29zM30,24H31V25H30zM32,24H33V25H32zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM38,24H39V25H38zM2,25H3V26H2zM3,25H4V26H3zM5,25H6V26H5zM6,25H7V26H6zM7,25H8V26H7zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM26,25H27V26H26zM29,25H30V26H29zM30,25H31V26H30zM33,25H34V26H33zM34,25H35V26H34zM37,25H38V26H37zM38,25H39V26H38zM2,26H3V27H2zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM17,26H18V27H17zM20,26H21V27H20zM21,26H22V27H21zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM31,26H32V27H31zM32,26H33V27H32zM33,26H34V27H33zM34,26H35V27H34zM36,26H37V27H36zM2,27H3V28H2zM3,27H4V28H3zM5,27H6V28H5zM7,27H8V28H7zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM27,27H28V28H27zM30,27H31V28H30zM31,27H32V28H31zM33,27H34V28H33zM2,28H3V29H2zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM29,28H30V29H29zM32,28H33V29H32zM34,28H35V29H34zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM4,29H5V30H4zM6,29H7V30H6zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM20,29H21V30H20zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM31,29H32V30H31zM32,29H33V30H32zM37,29H38V30H37zM2,30H3V31H2zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM19,30H20V31H19zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM11,31H12V32H11zM15,31H16V32H15zM16,31H17V32H16zM18,31H19V32H18zM19,31H20V32H19zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM37,31H38V32H37zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM13,32H14V33H13zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM27,32H28V33H27zM28,32H29V33H28zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM13,33H14V34H13zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM15,34H16V35H15zM17,34H18V35H17zM18,34H19V35H18zM21,34H22V35H21zM23,34H24V35H23zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM12,35H13V36H12zM14,35H15V36H14zM15,35H16V36H15zM16,35H17V36H16zM17,35H18V36H17zM20,35H21V36H20zM22,35H23V36H22zM24,35H25V36H24zM26,35H27V36H26zM27,35H28V36H27zM30,35H31V36H30zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM35,35H36V36H35zM37,35H38V36H37zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM13,36H14V37H13zM14,36H15V37H14zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM21,36H22V37H21zM24,36H25V37H24zM27,36H28V37H27zM28,36H29V37H28zM31,36H32V37H31zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM12,37H13V38H12zM13,37H14V38H13zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM12,38H13V39H12zM14,38H15V39H14zM15,38H16V39H15zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM21,38H22V39H21zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM29,38H30V39H29zM31,38H32V39H31zM32,38H33V39H32zM34,38H35V39H34zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div><div class="qr-link">https://thaweepon98.github.io/math-share-by-p-earth/2u2h8uwurf/</div><!-- qr:m1/ratio-proportion-percent/ratio-yesno.html:end -->
+    </div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="showQR(false)">ปิด</button></div>
   </div>
 </div>
@@ -686,6 +757,7 @@ window.onReveal = function (id) {
     return;
   }
   if (id === 'e-a6') return document.getElementById('e-tbl').classList.add('show');
+  if (id.startsWith('c-')) return C.onReveal(id);
   const sc = M.list && M.list[M.i];
   if (!sc) return;
   if (sc.labelsOn === id) { M.jugs.A.bar.showLabel(true); M.jugs.B.bar.showLabel(true); }
@@ -812,6 +884,152 @@ const E = {
   reset() { this.draft = { ...PLAN2 }; this.nums = { ...PLAN2 }; this.i = 0; this.editUI(); this.build(); }
 };
 
+/* ───────── แท็บ ③ การเปรียบเทียบอัตราส่วน (แผนที่ 3) ─────────
+   ตัวเลขและตัวอย่างชุดเดียวกับชีตห้องเรียน "อัตราส่วน ม.1" ตอนที่ 3 (ไข่ 10:45 กับ 12:52 · 2:5 กับ 8:20 · 3:4 กับ 9:13 · รถ 150:2 กับ 220:3) */
+const PLAN3 = { A: { n: 10, p: 45 }, B: { n: 12, p: 52 } };
+const lcm = (a, b) => a / gcd(a, b) * b;
+const EGG = `<svg viewBox="0 0 20 25" aria-hidden="true"><path d="M10 1.5 C15 1.5 18.5 9.5 18.5 15 A8.5 8.5 0 0 1 1.5 15 C1.5 9.5 5 1.5 10 1.5 Z" fill="#E8B583" stroke="#A8713F" stroke-width="1"/><path d="M6.2 8.5 Q7 6 8.6 5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".8"/></svg>`;
+const CARPIC = c => `<svg class="car" viewBox="0 0 90 42" aria-hidden="true"><path d="M6 31 V22 Q7 18 13 17 L24 15 L33 6 Q35 4 39 4 H56 Q60 4 63 7 L71 16 L80 18 Q85 19 85 24 V31 Z" fill="${c}" stroke="#51657D" stroke-width="1.2" stroke-linejoin="round"/><path d="M29 15 L36 8.5 H45 V15 Z M49 8.5 H57 L64 15 H49 Z" fill="#DDF1FC" stroke="#51657D" stroke-width="1"/><g fill="#33404F"><circle cx="23" cy="32" r="7.5"/><circle cx="68" cy="32" r="7.5"/></g><g fill="#D5DCE4"><circle cx="23" cy="32" r="3.2"/><circle cx="68" cy="32" r="3.2"/></g></svg>`;
+const C = {
+  i: 0, nums: JSON.parse(JSON.stringify(PLAN3)), draft: JSON.parse(JSON.stringify(PLAN3)), fill: { A: 1, B: 1 },
+  EQ: [[2, 5, 8, 20], [3, 4, 9, 13]], CAR: { A: [150, 2], B: [220, 3] },
+  calc() {
+    const { A, B } = this.nums, L = lcm(A.n, B.n);
+    const pa = A.p * L / A.n, pb = B.p * L / B.n;
+    return { L, pa, pb, win: pa < pb ? 'A' : pb < pa ? 'B' : '=' };
+  },
+  verdict() { const w = this.calc().win; return w === '=' ? 'ราคาเท่ากัน' : `ร้าน ${w} ถูกกว่า`; },
+  shop(k, n, p, pic) {
+    return `<div class="c-shop" id="c-s${k}"><h3 class="c${k}">ร้าน ${k}</h3>` + (pic ? `<div class="c-eggs">${EGG.repeat(n)}</div>` : '') +
+      `<div class="c-price">ไข่ ${n} ฟอง ${p} บาท</div></div>`;
+  },
+  /* a/b กับ c/d พร้อมลูกศรไขว้ · สีส้ม = b × c (ของตัวแรก) · สีน้ำเงิน = a × d (ของตัวหลัง) */
+  cross(a, b, c, d) {
+    const T = (x, y, v) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="700" style="fill:var(--text)">${v}</text>`;
+    const L = (x1, y1, x2, y2, col) => {
+      const h = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / h, v = (y2 - y1) / h, bx = x2 - 10 * u, by = y2 - 10 * v;
+      return `<path d="M${x1} ${y1} L${bx} ${by}" style="stroke:${col}" stroke-width="3" fill="none"/><path d="M${x2} ${y2} L${bx - 5 * v} ${by + 5 * u} L${bx + 5 * v} ${by - 5 * u} Z" style="fill:${col}"/>`;
+    };
+    return `<svg viewBox="0 0 220 96">${T(38, 34, a)}${T(38, 78, b)}${T(182, 34, c)}${T(182, 78, d)}` +
+      `<path d="M14 45 H62 M158 45 H206" style="stroke:var(--text)" stroke-width="2.5"/>` +
+      L(70, 66, 150, 26, 'var(--syrup-d)') + L(70, 26, 150, 66, 'var(--g-blue)') + `</svg>`;
+  },
+  scenes() {
+    const { A, B } = this.nums, { L, pa, pb, win } = this.calc(), X = A.n * B.n, xa = A.p * B.n, xb = B.p * A.n;
+    const lowLabel = A.p < B.p ? 'A' : 'B', R = this.CAR, T = R.A[1] * R.B[1], da = R.A[0] * R.B[1], db = R.B[0] * R.A[1], fast = da > db ? 'A' : 'B';
+    const eqCard = ([a, b, c, d], k) => {
+      const P = a * d, Q = b * c, ok = P === Q;
+      return `<div class="c-shop c-cross"><h3>${a} : ${b} กับ ${c} : ${d}</h3>${this.cross(a, b, c, d)}` +
+        `<div><button class="btn" onclick="revealAns('c-e${k}', this)">เฉลย</button></div>` +
+        `<div class="q-ans" id="c-e${k}"><span class="cB">${a} × ${d} = ${P}</span> &nbsp;·&nbsp; <span class="cA">${b} × ${c} = ${Q}</span><br>${P} ${ok ? '=' : '≠'} ${Q} จึง${ok ? 'เท่ากัน' : 'ไม่เท่ากัน'}</div></div>`;
+    };
+    const car = k => `<div class="c-shop" id="c-car${k}"><h3 class="c${k}">รถ ${k}</h3>${CARPIC(k === 'A' ? '#F28C28' : '#5E93D6')}` +
+      `<div class="c-price">${R[k][0]} กิโลเมตร ใช้เวลา ${R[k][1]} ชั่วโมง</div></div>`;
+    return [
+      { title: 'ร้านไหนถูกกว่า',
+        html: `<div class="c-two">${this.shop('A', A.n, A.p, true)}${this.shop('B', B.n, B.p, true)}</div>` +
+          qBox('Which shop is cheaper? Vote!', 'ร้านไหนถูกกว่า ยกมือโหวต แล้วบอกว่าทำไมเทียบราคาตรง ๆ ไม่ได้',
+            `เทียบ ${A.p} บาท กับ ${B.p} บาท ตรง ๆ ไม่ได้ เพราะจำนวนไข่ไม่เท่ากัน<span class="note">ต้องทำจำนวนไข่ให้เท่ากันก่อน กดถัดไป</span>`, 'c-a1') },
+      { title: 'ซื้อเพิ่มจนไข่เท่ากัน', table: true,
+        html: `<div class="c-scroll" id="c-table"></div><div class="eq-ops"><button class="btn" id="c-fA" onclick="C.add('A')">ร้าน A เพิ่มอีก ${A.n} ฟอง</button>` +
+          `<button class="btn" id="c-fB" onclick="C.add('B')">ร้าน B เพิ่มอีก ${B.n} ฟอง</button><button class="btn ghost" onclick="C.add('all')">เติมให้ครบ</button></div>` +
+          qBox('At what number of eggs do the two tables meet?', 'สองตารางมีจำนวนไข่เท่ากันครั้งแรกที่กี่ฟอง',
+            `${L} ฟอง<span class="note">${L} เป็น ค.ร.น. ของ ${A.n} และ ${B.n}</span>`, 'c-a2') },
+      { title: 'ไข่เท่ากันแล้ว เทียบราคาได้เลย',
+        html: `<div class="c-two">${this.shop('A', L, pa)}${this.shop('B', L, pb)}</div>` +
+          qBox('Now which shop is cheaper?', 'ตอนนี้ตอบได้หรือยัง ร้านไหนถูกกว่า',
+            `${this.verdict()}<span class="note">ไข่ ${L} ฟองเท่ากัน ร้าน A ${pa} บาท ร้าน B ${pb} บาท</span>` +
+            (win !== '=' && win !== lowLabel && A.p !== B.p ? `<span class="note">ร้าน ${lowLabel} ป้ายราคาน้อยกว่า แต่จริง ๆ แล้วแพงกว่า</span>` : ''), 'c-a3') },
+      { title: 'ทางลัด: คูณไขว้',
+        html: `<div><div class="c-line"><span class="cA">ร้าน A</span><span>${A.n} : ${A.p}</span><span class="res off" id="c-xA">= (${A.n} × ${B.n}) : (${A.p} × ${B.n}) = ${X} : <span class="cA">${xa}</span></span></div>` +
+          `<div class="c-line"><span class="cB">ร้าน B</span><span>${B.n} : ${B.p}</span><span class="res off" id="c-xB">= (${B.n} × ${A.n}) : (${B.p} × ${A.n}) = ${X} : <span class="cB">${xb}</span></span></div></div>` +
+          `<div class="eq-ops"><button class="btn" onclick="C.on('c-xA')">ร้าน A คูณ ${B.n} ทั้งคู่</button><button class="btn" onclick="C.on('c-xB')">ร้าน B คูณ ${A.n} ทั้งคู่</button>` +
+          `<button class="btn ghost" onclick="C.on('c-xs')">เขียนแบบลัด</button></div>` +
+          `<div class="c-prod off c-cross" id="c-xs" style="margin-top:12px">${this.cross(A.n, A.p, B.n, B.p)}<br><span class="cA">${A.p} × ${B.n} = ${xa}</span> &nbsp;·&nbsp; <span class="cB">${B.p} × ${A.n} = ${xb}</span></div>` +
+          qBox('Which product belongs to which shop?', 'ผลคูณแต่ละตัวเป็นราคาของร้านไหน',
+            `<span class="cA">${xa} บาท เป็นของร้าน A</span> (มี ${A.p} อยู่) · <span class="cB">${xb} บาท เป็นของร้าน B</span> (มี ${B.p} อยู่)<span class="note">เป็นราคาไข่ ${X} ฟองเท่ากัน ${this.verdict()} ได้คำตอบเดิม</span><span class="note">วิธีนี้เรียกว่า การคูณไขว้ (cross multiplication)</span>`, 'c-a4') },
+      { title: 'คูณไขว้เช็กว่าเท่ากันไหม',
+        html: `<div class="c-two">${this.EQ.map(eqCard).join('')}</div>` +
+          qBox('Why does this work?', 'ทำไมดูแค่ผลคูณไขว้ก็รู้ว่าเท่ากันหรือไม่',
+            `เพราะการคูณไขว้ทำจำนวนแรกให้เท่ากันแล้ว เหลือดูแค่จำนวนหลัง<span class="note">เช่น 2 : 5 = 16 : 40 และ 8 : 20 = 16 : 40</span>`, 'c-a5') },
+      { title: 'ใช้กับโจทย์: รถคันไหนเร็วกว่า',
+        html: `<div class="c-two">${car('A')}${car('B')}</div>` +
+          `<table class="eq-tbl" id="c-ctbl"><tr><th>เวลาเท่ากัน</th><th>รถ A</th><th>รถ B</th></tr><tr><th><span class="hid">${T}</span> ชั่วโมง</th>` +
+          `<td><span class="hid">${R.A[0]} × ${R.B[1]} = ${da} กม.</span></td><td><span class="hid">${R.B[0]} × ${R.A[1]} = ${db} กม.</span></td></tr></table>` +
+          qBox('Which car is faster?', 'รถคันไหนเร็วกว่า ต้องทำอะไรให้เท่ากันก่อน',
+            `รถ ${fast} เร็วกว่า<span class="note">ใช้เวลา ${T} ชั่วโมงเท่ากัน รถ ${fast} ไปได้ไกลกว่า</span><span class="note">ระวัง: ราคาไข่ จำนวนน้อยกว่าคือถูกกว่า แต่ระยะทาง จำนวนมากกว่าคือเร็วกว่า ต้องถามตัวเองทุกครั้งว่า “มากกว่า” แปลว่าอะไร</span>`, 'c-a6') }
+    ];
+  },
+  table() {   // ตารางไล่จำนวนไข่ของสองร้านจนเจอ ค.ร.น.
+    const { L } = this.calc(), cols = Math.max(L / this.nums.A.n, L / this.nums.B.n);
+    const rows = ['A', 'B'].map(k => {
+      const { n, p } = this.nums[k], end = L / n, f = this.fill[k];
+      const both = this.fill.A === L / this.nums.A.n && this.fill.B === L / this.nums.B.n;
+      const cells = v => Array.from({ length: cols }, (_, j) => `<td${j + 1 === end && both ? ' class="meet"' : ''}>${j < f ? v * (j + 1) : ''}</td>`).join('');
+      document.getElementById('c-f' + k).disabled = f >= end;
+      return `<tr><th class="c${k}">ร้าน ${k} ไข่ (ฟอง)</th>${cells(n)}</tr><tr><th class="c${k}">ร้าน ${k} ราคา (บาท)</th>${cells(p)}</tr>`;
+    });
+    document.getElementById('c-table').innerHTML = rows.map(r => `<table class="c-tbl">${r}</table>`).join('');
+  },
+  add(k) {
+    const { L } = this.calc();
+    for (const s of ['A', 'B']) { const end = L / this.nums[s].n; if (k === 'all') this.fill[s] = end; else if (k === s && this.fill[s] < end) this.fill[s]++; }
+    this.table();
+  },
+  on(id) { document.getElementById(id).classList.remove('off'); },
+  onReveal(id) {
+    const win = this.calc().win;
+    if (id === 'c-a2') this.add('all');
+    if (id === 'c-a3') ['A', 'B'].forEach(k => { if (win === '=' || win === k) document.getElementById('c-s' + k).classList.add('win'); });
+    if (id === 'c-a4') ['c-xA', 'c-xB', 'c-xs'].forEach(x => this.on(x));
+    if (id === 'c-a6') { document.getElementById('c-ctbl').classList.add('show'); document.getElementById('c-carA').classList.add('win'); }
+  },
+  build() {
+    this.list = this.scenes();
+    document.getElementById('c-dots').innerHTML = this.list.map((_, k) => `<button class="dot" onclick="C.go(${k})" title="ฉาก ${k + 1}"></button>`).join('');
+    document.getElementById('c-sum').innerHTML =
+      `<b>จะเปรียบเทียบอัตราส่วน</b> ทำปริมาณหนึ่งให้เท่ากันก่อน แล้วจึงเทียบอีกปริมาณหนึ่ง<br>` +
+      `<b>ทำให้เท่ากันได้ 2 วิธี</b> ใช้ ค.ร.น. หรือ คูณไขว้ (วิธีลัด)<br>` +
+      `<b>ตรวจการเท่ากัน</b> <span class="big">a × d = b × c</span> เมื่อ <span class="big">a : b = c : d</span> &nbsp;(ผลคูณไขว้ไม่เท่ากัน อัตราส่วนก็ไม่เท่ากัน)<br>` +
+      `<b>ระวัง</b> ผลคูณตัวไหนเป็นของใคร และ “มากกว่า” แปลว่าดีกว่าหรือแย่กว่า`;
+    this.go(Math.min(this.i, this.list.length - 1));
+  },
+  go(k) {
+    if (k < 0 || k >= this.list.length) return;
+    this.i = k;
+    const sc = this.list[k];
+    document.getElementById('c-title').textContent = `ฉาก ${k + 1} / ${this.list.length} · ${sc.title}`;
+    document.querySelectorAll('#c-dots .dot').forEach((d, j) => d.classList.toggle('on', j === k));
+    document.getElementById('c-prev').disabled = k === 0;
+    document.getElementById('c-next').disabled = k === this.list.length - 1;
+    document.getElementById('c-body').innerHTML = sc.html;
+    if (sc.table) { this.fill = { A: 1, B: 1 }; this.table(); }
+  },
+  editUI() {
+    const b = (k, f, d, t) => `<button onclick="C.bump('${k}','${f}',${d})">${t}</button>`;
+    document.getElementById('c-edit-grid').innerHTML = ['A', 'B'].map(k =>
+      `<div class="stp"><label>ร้าน ${k} ไข่ (ฟอง)</label>${b(k, 'n', -1, '−')}<output id="c-${k}n">${this.draft[k].n}</output>${b(k, 'n', 1, '+')}</div>` +
+      `<div class="stp"><label>ร้าน ${k} ราคา</label>${b(k, 'p', -5, '−5')}${b(k, 'p', -1, '−')}<output id="c-${k}p">${this.draft[k].p}</output>${b(k, 'p', 1, '+')}${b(k, 'p', 5, '+5')}</div>`).join('');
+    this.check();
+  },
+  bump(k, f, d) {
+    const v = this.draft[k][f] + d;
+    if (f === 'n' ? v < 2 || v > 12 : v < 1 || v > 99) return;
+    this.draft[k][f] = v; document.getElementById(`c-${k}${f}`).textContent = v; this.check();
+  },
+  check() {
+    const a = this.draft.A.n, b = this.draft.B.n, L = lcm(a, b);
+    let msg = '';
+    if (a === b) msg = 'จำนวนไข่เท่ากันอยู่แล้ว เทียบราคาได้ทันที ลองเปลี่ยนให้ไม่เท่ากัน';
+    else if (Math.max(L / a, L / b) > 8) msg = `ไข่เท่ากันครั้งแรกที่ ${L} ฟอง ตารางจะยาวเกิน 8 ช่อง ลองเปลี่ยนจำนวนไข่`;
+    document.getElementById('c-warn').textContent = msg;
+    document.getElementById('c-apply').disabled = !!msg;
+    return !msg;
+  },
+  apply() { if (!this.check()) return; this.nums = JSON.parse(JSON.stringify(this.draft)); this.i = 0; this.build(); },
+  reset() { this.draft = JSON.parse(JSON.stringify(PLAN3)); this.nums = JSON.parse(JSON.stringify(PLAN3)); this.i = 0; this.editUI(); this.build(); }
+};
+
 /* ───────── เกม "ใช่หรือมั่ว ชัวร์หรือไม่" ─────────
    คำตอบคำนวณจากตัวเลขเสมอ (ไม่พิมพ์คำตอบเอง) · แต่ละเรื่องเล่นท้ายแท็บของตัวเอง */
 const GAME = {
@@ -857,7 +1075,7 @@ const mkGame = k => ({
     this.box.innerHTML =
       `<div class="row" style="justify-content:center">` +
       `<button class="btn big" onclick="${this.ref}.start()">เล่นเกม ใช่หรือมั่ว ชัวร์หรือไม่ ▶</button>` +
-      (this.k === 'equal' ? `<button class="btn ghost big" onclick="showQR(true)">เกมจับคู่สำหรับกลุ่ม (QR)</button>` : '') +
+      (this.k === 'equal' ? `<button class="btn ghost big" onclick="showQR('match')">เกมจับคู่สำหรับกลุ่ม (QR)</button>` : '') +
       `</div><div class="game-sub" style="margin:10px 0 0">เกมท้ายเรื่อง ${GAME[this.k].items.length} ข้อ · ครูคุมหน้าจอ ยกป้าย A หรือ B</div>`;
   },
   start() {
@@ -970,7 +1188,11 @@ const mkGame = k => ({
   }
 });
 const GM = { meaning: mkGame('meaning'), equal: mkGame('equal') };
-function showQR(on) { document.getElementById('qr-modal').hidden = !on; }
+
+function showQR(k) {   // k = 'match' (เรื่อง ②) · 'yesno' (เรื่อง ③) · false = ปิด
+  document.getElementById('qr-modal').hidden = !k;
+  if (k) document.querySelectorAll('.qr-game').forEach(x => { x.hidden = x.id !== 'qr-' + k; });
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') showQR(false); });
 
 /* ───────── เริ่ม ───────── */
@@ -978,8 +1200,11 @@ M.editUI();
 M.build();
 E.editUI();
 E.build();
+C.editUI();
+C.build();
 GM.meaning.setup();
 GM.equal.setup();
+
 </script>
 <script id="pen-js">
 //  ═══ ปากกาสี (ขีดเขียนทับสื่อ) — tools/build_lessons.py ใส่ให้ทุกหน้าสื่อเป็นสคริปต์ id=pen-js (ห้ามแก้ในหน้า แก้ไฟล์นี้แล้วรันสคริปต์ใหม่) ═══
