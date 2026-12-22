@@ -12,8 +12,9 @@
 <title>เกมจับคู่อัตราส่วนที่เท่ากัน</title>
 <!--
   เกมจับคู่อัตราส่วนที่เท่ากัน — นักเรียนเล่นในมือถือของกลุ่ม (เปิดจาก QR ท้ายแท็บ ② ของ ratio.html)
-  การ์ดคว่ำ 6 ใบ เปิดทีละ 2 ใบ · 2 ด่าน ด่านละ 3 คู่ 2 นาที · คะแนน = คู่ที่จับได้ (เต็ม 6)
-  หน้าจบมีแค่ชื่อกลุ่มกับคะแนน ให้แคปส่งไลน์กลุ่ม (Earth สั่ง 2026-12-22) · สเปก docs/design-ratio-m1.md
+  การ์ดหงาย แตะทีละ 2 ใบ (เดิมการ์ดคว่ำ Earth เปลี่ยนเป็นหงาย 2026-12-22) · ด่าน 1 ง่าย 8 คู่ ด่าน 2 ยาก 3 คู่ ด่านละ 2 นาที
+  จับผิด = เสียหัวใจ 1 ดวง มี 5 ดวงทั้งเกม หัวใจหมด = จบเกมทันที (Earth สั่ง 2026-12-22 กันแตะมั่ว) · คะแนน = คู่ที่จับได้ (เต็ม 11)
+  หน้าจบมีชื่อกลุ่ม เลขที่สมาชิก และคะแนน ให้แคปส่งไลน์กลุ่ม (Earth สั่ง 2026-12-22) · สเปก docs/design-ratio-m1.md
   ตัวเลขสุ่มใหม่ทุกครั้ง: ด่าน 1 = อัตราส่วนอย่างต่ำ ↔ คูณทั้งคู่ · ด่าน 2 = คูณคนละจำนวนทั้งสองใบ (ต้องทอนก่อนถึงเห็น) + มีคู่กลับข้าง เช่น 2:3 กับ 3:2
 -->
 <style>
@@ -46,23 +47,25 @@
   .clock.low { color: var(--bad); }
   .got { color: var(--ok); }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .mc { aspect-ratio: 3 / 4; perspective: 700px; cursor: pointer; border: none; background: none; font-family: inherit; padding: 0; }
-  .mc .in { position: relative; width: 100%; height: 100%; transition: transform .35s; transform-style: preserve-3d; }
-  .mc.up .in, .mc.done .in { transform: rotateY(180deg); }
-  .mc .f, .mc .b { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-  .mc .b { background: var(--primary); color: #fff; font-size: 2.4rem; font-weight: 700;
-           background-image: radial-gradient(circle at 30% 25%, rgba(255,255,255,.14) 0 18%, transparent 19%), radial-gradient(circle at 75% 80%, rgba(242,140,40,.35) 0 14%, transparent 15%); }
-  .mc .f { background: var(--card); border: 3px solid var(--syrup); transform: rotateY(180deg); font-size: clamp(1.4rem, 7vw, 2.1rem); font-weight: 700; color: var(--primary); white-space: nowrap; }
-  .mc.done .f { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
-  .mc.miss .f { border-color: var(--bad); animation: shake .4s; }
-  .mc.shown .f { border-style: dashed; border-color: var(--muted); color: var(--muted); }
-  @keyframes shake { 25% { transform: rotateY(180deg) translateX(-6px); } 75% { transform: rotateY(180deg) translateX(6px); } }
+  .grid.g4 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .grid.g4 .mc { aspect-ratio: 1; font-size: clamp(1rem, 4.6vw, 1.6rem); border-radius: 12px; }
+  .hearts { text-align: center; font-size: 1.5rem; letter-spacing: 4px; margin: -4px 0 12px; }
+  .hearts .lost { filter: grayscale(1); opacity: .3; }
+  .hearts.hit { animation: shake .4s; }
+  .mc { aspect-ratio: 4 / 3; border: 3px solid var(--border); border-radius: 16px; background: var(--card); cursor: pointer; font-family: inherit; padding: 0;
+         font-size: clamp(1.4rem, 7vw, 2.1rem); font-weight: 700; color: var(--primary); white-space: nowrap; transition: border-color .2s, background .2s, opacity .3s; }
+  .mc.sel { border-color: var(--syrup); background: rgba(242,140,40,.14); }
+  .mc.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); cursor: default; }
+  .mc.miss { border-color: var(--bad); animation: shake .4s; }
+  .mc.off { opacity: .45; cursor: default; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   .msg { text-align: center; font-size: 1.2rem; font-weight: 700; min-height: 1.8em; margin: 14px 0 6px; }
   .msg .sub { display: block; font-size: .95rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
   .result { text-align: center; padding: 34px 16px; border: 4px solid var(--syrup); }
   .result .k { color: var(--muted); font-weight: 600; font-size: 1.05rem; }
-  .result .grp { font-size: 2.2rem; font-weight: 700; color: var(--primary); margin: 2px 0 20px; word-break: break-word; }
+  .result .grp { font-size: 2.2rem; font-weight: 700; color: var(--primary); margin: 2px 0 14px; word-break: break-word; }
+  .result .nos { font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 2px 0 20px; word-break: break-word; }
   .result .score { font-size: 4.2rem; font-weight: 700; color: var(--syrup-d); line-height: 1.1; }
   .result .score small { font-size: 2rem; color: var(--muted); }
   .snap { margin-top: 22px; color: var(--muted); font-size: .95rem; }
@@ -171,7 +174,6 @@ input[type=range]{ accent-color:var(--primary); }
 :root[data-theme] .btn{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 /* โหมดมืด: สีที่หน้านี้ฝังไว้เอง (สร้างอัตโนมัติ) */
 :root[data-theme="dark"]{--syrup:#f4b475;--syrup-d:#f4be90;--ok:#aee1cb;--ok-bg:#162b1e;--bad:#e79583}
-:root[data-theme="dark"] .mc .b{background:var(--strong)}
   /* ═══ ปากกาสี (คู่กับ tools/pen_ink.js · build_lessons.py ใส่ให้ทุกหน้า) — สีปุ่มใช้โทเคน --g-* เปลี่ยนตามโหมดสว่าง/มืดเอง ═══ */
   #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
   .pen-bar { position: fixed; right: 18px; bottom: 18px; z-index: 9001; display: flex; align-items: center; gap: 6px; padding: 6px;
@@ -237,9 +239,9 @@ function bases(n, withFlip) {
   }
   return shuffle(out);
 }
-function makeLevel(hard) {
+function makeLevel(hard, n) {
   const cards = [];
-  bases(3, hard).forEach(([a, b], id) => {
+  bases(n, hard).forEach(([a, b], id) => {
     if (!hard) {
       let k; do { k = rnd(2, 4); } while (k * Math.max(a, b) > 20);
       cards.push({ id, r: [a, b] }, { id, r: [k * a, k * b] });
@@ -252,34 +254,45 @@ function makeLevel(hard) {
 }
 
 /* ───────── เกม ───────── */
-const SECS = 120, PAIRS = 3;
-const LEVELS = [{ name: 'ด่าน 1 · ง่าย', hard: false }, { name: 'ด่าน 2 · ยาก', hard: true }];
+const SECS = 120, HEARTS = 5;
+const LEVELS = [{ name: 'ด่าน 1 · ง่าย', hard: false, pairs: 8 }, { name: 'ด่าน 2 · ยาก', hard: true, pairs: 3 }];
+const FULL = LEVELS.reduce((t, L) => t + L.pairs, 0);
 const app = document.getElementById('app');
 const G = {
   group: '', score: 0, lv: 0,
   intro() {
     app.innerHTML = `<div class="card">
       <div class="rules">
-        การ์ดคว่ำอยู่ <b>6 ใบ</b> เปิดทีละ 2 ใบ<br>
-        ถ้าเป็น<b>อัตราส่วนที่เท่ากัน</b> ได้ 1 คะแนน การ์ดจะเปิดค้างไว้<br>
-        ถ้าไม่เท่ากัน การ์ดจะคว่ำกลับ ต้องจำให้ได้ว่าใบไหนเป็นเลขอะไร<br>
-        มี <b>2 ด่าน</b> ด่านละ 3 คู่ เวลาด่านละ <b>2 นาที</b> · คะแนนเต็ม 6
+        แตะการ์ดทีละ 2 ใบ ถ้าเป็น<b>อัตราส่วนที่เท่ากัน</b> ได้ 1 คะแนน การ์ดคู่นั้นจะเป็นสีเขียว<br>
+        <b>ด่าน 1</b> ง่าย 8 คู่ · <b>ด่าน 2</b> ยาก 3 คู่ · เวลาด่านละ <b>2 นาที</b><br>
+        จับผิดเสียหัวใจ 1 ดวง มี <b>❤️ 5 ดวง</b>ทั้งเกม <b>หัวใจหมด = จบเกม</b><br>
+        คะแนนเต็ม ${FULL}
       </div>
       <label class="name" for="grp">ชื่อกลุ่ม</label>
       <input class="name" id="grp" maxlength="40" placeholder="เช่น กลุ่ม 3 ห้อง 1/2" autocomplete="off">
+      <label class="name" for="nos">เลขที่สมาชิก</label>
+      <input class="name" id="nos" maxlength="60" placeholder="เช่น 3, 7, 12, 25" autocomplete="off" inputmode="numeric">
       <div class="center"><button class="btn" id="go" disabled>เริ่มเกม ▶</button></div>
     </div>`;
-    const inp = document.getElementById('grp'), go = document.getElementById('go');
-    inp.addEventListener('input', () => go.disabled = !inp.value.trim());
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) go.click(); });
-    go.onclick = () => { this.group = inp.value.trim(); this.score = 0; this.lv = 0; this.level(); };
+    const inp = document.getElementById('grp'), nos = document.getElementById('nos'), go = document.getElementById('go');
+    const ok = () => inp.value.trim() && /\d/.test(nos.value);   // ต้องมีชื่อกลุ่ม และเลขที่อย่างน้อย 1 ตัว
+    [inp, nos].forEach(x => {
+      x.addEventListener('input', () => go.disabled = !ok());
+      x.addEventListener('keydown', e => { if (e.key === 'Enter' && ok()) go.click(); });
+    });
+    go.onclick = () => {
+      this.group = inp.value.trim();
+      this.nos = (nos.value.match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join(', ');
+      this.score = 0; this.lv = 0; this.hearts = HEARTS; this.level();
+    };
   },
   level() {
     const L = LEVELS[this.lv];
-    this.cards = makeLevel(L.hard); this.open = []; this.got = 0; this.lock = false; this.over = false;
+    this.cards = makeLevel(L.hard, L.pairs); this.open = []; this.got = 0; this.lock = false; this.over = false;
     app.innerHTML = `<div class="card">
-      <div class="bar"><span class="lvl">${L.name}</span><span class="got" id="got">จับได้ 0 / ${PAIRS} คู่</span><span class="clock" id="clock">2:00</span></div>
-      <div class="grid">${this.cards.map((c, i) => `<button class="mc" data-i="${i}" aria-label="การ์ดใบที่ ${i + 1}"><div class="in"><div class="b">?</div><div class="f">${c.r[0]} : ${c.r[1]}</div></div></button>`).join('')}</div>
+      <div class="bar"><span class="lvl">${L.name}</span><span class="got" id="got">จับได้ 0 / ${L.pairs} คู่</span><span class="clock" id="clock">2:00</span></div>
+      <div class="hearts" id="hearts">${this.heartHTML()}</div>
+      <div class="grid${L.pairs > 4 ? ' g4' : ''}">${this.cards.map((c, i) => `<button class="mc" data-i="${i}">${c.r[0]} : ${c.r[1]}</button>`).join('')}</div>
       <div class="msg" id="msg"></div>
       <div class="center" id="nx"></div>
     </div>`;
@@ -287,25 +300,30 @@ const G = {
     this.end = Date.now() + SECS * 1000;
     clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 250); this.tick();
   },
+  heartHTML() { return Array.from({ length: HEARTS }, (_, k) => `<span${k < this.hearts ? '' : ' class="lost"'}>❤️</span>`).join(''); },
   el(i) { return app.querySelector(`.mc[data-i="${i}"]`); },
   flip(i) {
     const b = this.el(i);
-    if (this.over || this.lock || b.classList.contains('up') || b.classList.contains('done')) return;
-    b.classList.add('up'); this.open.push(i);
+    if (this.over || this.lock || b.classList.contains('done')) return;
+    if (b.classList.contains('sel')) { b.classList.remove('sel'); this.open = []; return; }   // แตะซ้ำ = ยกเลิก
+    b.classList.add('sel'); this.open.push(i);
     if (this.open.length < 2) return;
     const [p, q] = this.open, P = this.cards[p], Q = this.cards[q];
     this.open = [];
     if (same(P.r, Q.r)) {
-      [p, q].forEach(k => { this.el(k).classList.remove('up'); this.el(k).classList.add('done'); });
+      [p, q].forEach(k => { this.el(k).classList.remove('sel'); this.el(k).classList.add('done'); });
       this.got++; this.score++;
-      document.getElementById('got').textContent = `จับได้ ${this.got} / ${PAIRS} คู่`;
+      document.getElementById('got').textContent = `จับได้ ${this.got} / ${LEVELS[this.lv].pairs} คู่`;
       this.say(`✓ ${P.r.join(' : ')} = ${Q.r.join(' : ')}`, 'var(--ok)');
-      if (this.got === PAIRS) this.finish(true);
+      if (this.got === LEVELS[this.lv].pairs) this.finish('all');
     } else {
       this.lock = true;
       [p, q].forEach(k => this.el(k).classList.add('miss'));
-      this.say(`✗ ${P.r.join(' : ')} กับ ${Q.r.join(' : ')} ไม่เท่ากัน`, 'var(--bad)');
-      setTimeout(() => { [p, q].forEach(k => this.el(k).classList.remove('up', 'miss')); this.lock = false; }, 1000);
+      this.hearts--;
+      const h = document.getElementById('hearts'); h.innerHTML = this.heartHTML(); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+      this.say(`✗ ${P.r.join(' : ')} กับ ${Q.r.join(' : ')} ไม่เท่ากัน · เหลือหัวใจ ${this.hearts} ดวง`, 'var(--bad)');
+      if (this.hearts === 0) return this.finish('dead');
+      setTimeout(() => { [p, q].forEach(k => this.el(k).classList.remove('sel', 'miss')); this.lock = false; }, 700);
     }
   },
   say(t, c) { const m = document.getElementById('msg'); m.innerHTML = t; m.style.color = c; },
@@ -315,24 +333,29 @@ const G = {
     if (!c) return clearInterval(this.timer);
     c.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     c.classList.toggle('low', left <= 15);
-    if (left === 0 && !this.over) this.finish(false);
+    if (left === 0 && !this.over) this.finish('time');
   },
-  finish(all) {
+  /* why: 'all' จับครบ · 'time' หมดเวลา · 'dead' หัวใจหมด (จบทั้งเกม ไม่ไปด่านต่อ) */
+  finish(why) {
     this.over = true; clearInterval(this.timer);
-    // หมดเวลา: เปิดการ์ดที่เหลือให้ดู (กรอบประ) แต่ไม่ได้คะแนน
-    if (!all) setTimeout(() => this.cards.forEach((c, i) => { const b = this.el(i); if (b && !b.classList.contains('done')) b.classList.add('up', 'shown'); }), this.lock ? 1050 : 0);
-    const last = this.lv === LEVELS.length - 1;
-    this.say(all ? `ผ่าน${LEVELS[this.lv].name.split(' ·')[0]}! จับครบ ${PAIRS} คู่` : `หมดเวลา! จับได้ ${this.got} / ${PAIRS} คู่<span class="sub">การ์ดกรอบประ = คู่ที่ยังไม่ได้จับ</span>`, all ? 'var(--ok)' : 'var(--bad)');
+    // ยังจับไม่ครบ: การ์ดที่เหลือจางลง แตะไม่ได้แล้ว
+    if (why !== 'all') setTimeout(() => this.cards.forEach((c, i) => { const b = this.el(i); if (b && !b.classList.contains('done')) { b.classList.remove('sel', 'miss'); b.classList.add('off'); } }), why === 'dead' ? 700 : (this.lock ? 750 : 0));
+    const last = why === 'dead' || this.lv === LEVELS.length - 1, n = LEVELS[this.lv].pairs;
+    if (why === 'all') this.say(`ผ่าน${LEVELS[this.lv].name.split(' ·')[0]}! จับครบ ${n} คู่`, 'var(--ok)');
+    else if (why === 'time') this.say(`หมดเวลา! จับได้ ${this.got} / ${n} คู่`, 'var(--bad)');
+    else this.say(`หัวใจหมด! จบเกม`, 'var(--bad)');
     document.getElementById('nx').innerHTML = `<button class="btn">${last ? 'ดูคะแนน ▶' : 'ไปด่าน 2 ▶'}</button>`;
     document.querySelector('#nx button').onclick = () => { if (last) this.result(); else { this.lv++; this.level(); } };
   },
   result() {
     app.innerHTML = `<div class="card result">
       <div class="k">ชื่อกลุ่ม</div><div class="grp" id="rg"></div>
-      <div class="k">คะแนน</div><div class="score">${this.score}<small> / ${PAIRS * LEVELS.length}</small></div>
+      <div class="k">เลขที่</div><div class="nos" id="rn"></div>
+      <div class="k">คะแนน</div><div class="score">${this.score}<small> / ${FULL}</small></div>
       <div class="snap">แคปหน้าจอนี้ ส่งในไลน์กลุ่มได้เลย</div>
     </div>`;
     document.getElementById('rg').textContent = this.group;   // textContent กันชื่อกลุ่มที่มี < >
+    document.getElementById('rn').textContent = this.nos;
   }
 };
 G.intro();
