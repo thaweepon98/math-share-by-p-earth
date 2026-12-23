@@ -224,6 +224,7 @@ input[type=range]{ accent-color:var(--primary); }
 <main id="app"></main>
 
 <script>
+window.__penInk = true;   // หน้าเกมนักเรียนไม่ใช้ปากกา: แตะโดนปุ่มปากกาแล้วทุกปุ่มในเกมกดไม่ติด (2026-12-23)
 /* ───────── สุ่มโจทย์ ───────── */
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));

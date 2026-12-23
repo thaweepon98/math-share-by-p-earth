@@ -223,6 +223,7 @@ input[type=range]{ accent-color:var(--primary); }
 <main id="app"></main>
 
 <script>
+window.__penInk = true;   // หน้าเกมนักเรียนไม่ใช้ปากกา: แตะโดนปุ่มปากกาแล้วทุกปุ่มในเกมกดไม่ติด (2026-12-23)
 const ROOMS = ['1/1', '1/2', '1/3', '1/4', '1/5'], N = 5;
 const POOL = [[2, 3, 8, 12], [3, 5, 12, 20], [4, 6, 6, 9], [5, 2, 15, 6], [6, 8, 9, 12], [1, 4, 5, 20],   // เท่ากัน
   [2, 3, 4, 5], [5, 6, 6, 7], [3, 4, 8, 6], [4, 5, 12, 16], [3, 2, 9, 4], [2, 7, 6, 20]];                  // บวกทั้งคู่ ×2 / สลับที่ / คูณไม่เท่ากัน ×3
@@ -247,18 +248,23 @@ const G = {
       <label class="name">ห้อง</label>
       <div class="rooms">${ROOMS.map(r => `<button type="button" class="room" data-r="${r}">${r}</button>`).join('')}</div>
       <label class="name" for="nos">เลขที่สมาชิกในกลุ่ม</label>
-      <input class="name" id="nos" maxlength="60" placeholder="เช่น 3, 7, 12, 25" autocomplete="off">
-      <div class="center"><button class="btn" id="go" disabled>เริ่มเกม ▶</button></div>
+      <input class="name" id="nos" maxlength="60" placeholder="เช่น 3, 7, 12, 25" autocomplete="off" enterkeyhint="go">
+      <div class="msg" id="need" style="color:var(--bad);margin:0 0 12px" role="alert"></div>
+      <div class="center"><button class="btn" id="go">เริ่มเกม ▶</button></div>
     </div>`;
-    const ok = () => this.room && /\d/.test($('nos').value), sync = () => { $('go').disabled = !ok(); };
+    // เลขไทย ๐-๙ → 0-9 · ปุ่มเริ่มกดได้เสมอ ถ้ากรอกไม่ครบบอกว่าขาดอะไร
+    const nums = () => ($('nos').value.replace(/[๐-๙]/g, c => c.charCodeAt(0) - 0x0E50).match(/\d+/g) || []).map(Number);
+    const sync = () => { $('need').textContent = ''; };
     this.room = '';
     app.querySelectorAll('.room').forEach(b => b.onclick = () => {
       this.room = b.dataset.r; app.querySelectorAll('.room').forEach(x => x.classList.toggle('sel', x === b)); sync();
     });
     $('nos').addEventListener('input', sync);
-    $('nos').addEventListener('keydown', e => { if (e.key === 'Enter' && ok()) $('go').click(); });
+    $('nos').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
     $('go').onclick = () => {
-      this.nos = [...new Set(($('nos').value.match(/\d+/g) || []).map(Number))].sort((a, b) => a - b).join(', ');
+      const miss = [!this.room && 'แตะเลือกห้อง', !nums().length && 'กรอกเลขที่'].filter(Boolean);
+      if (miss.length) { $('need').textContent = miss.join(' และ') + 'ก่อนนะ'; return; }
+      this.nos = [...new Set(nums())].sort((a, b) => a - b).join(', ');
       const y = 2 + Math.floor(Math.random() * 2), P = shuffle(POOL);
       this.q = shuffle([...P.filter(same).slice(0, y), ...P.filter(x => !same(x)).slice(0, N - y)]);
       this.i = 0; this.score = 0; this.show();
