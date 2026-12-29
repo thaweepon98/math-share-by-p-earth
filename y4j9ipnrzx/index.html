@@ -150,6 +150,9 @@
   .c-cross svg { width: 270px; max-width: 100%; height: auto; }
   .c-prod { font-size: 1.3rem; font-weight: 700; line-height: 1.6; }
   .c-prod.off { visibility: hidden; }
+  .c-why { margin: 14px auto 0; padding-left: 1.6em; max-width: 860px; font-size: 1.2rem; line-height: 1.8; }
+  .whyon .wn { background: var(--sum-bg); color: var(--ok); border-radius: 8px; padding: 0 6px; }
+  .whyon .wa { color: var(--syrup-d); } .whyon .wb { color: var(--g-blue); }
   @media (max-width: 720px) { .c-two { grid-template-columns: 1fr; } .c-line { grid-template-columns: 1fr; gap: 2px; } }
 
   /* ── แท็บ ④ อัตราส่วนของจำนวนหลาย ๆ จำนวน ── */
@@ -970,16 +973,17 @@ const C = {
     return `<div class="c-shop" id="c-s${k}"><h3 class="c${k}">ร้าน ${k}</h3>` + (pic ? `<div class="c-eggs">${EGG.repeat(n)}</div>` : '') +
       `<div class="c-price">ไข่ ${n} ฟอง ${p} บาท</div></div>`;
   },
-  /* a/b กับ c/d พร้อมลูกศรไขว้ · สีส้ม = b × c (ของตัวแรก) · สีน้ำเงิน = a × d (ของตัวหลัง) */
+  /* a/b กับ c/d พร้อมลูกศรไขว้ · ลูกศรชี้จากล่างขึ้นบนทั้งสองเส้น เริ่มจากตัวล่างของอันไหน ผลคูณเป็นของอันนั้น (Earth 2026-12-29)
+     สีส้ม = b × c (ของตัวแรก) · สีน้ำเงิน = d × a (ของตัวหลัง) */
   cross(a, b, c, d) {
-    const T = (x, y, v) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="700" style="fill:var(--text)">${v}</text>`;
+    const T = (x, y, v, col = 'var(--text)') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="700" style="fill:${col}">${v}</text>`;
     const L = (x1, y1, x2, y2, col) => {
       const h = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / h, v = (y2 - y1) / h, bx = x2 - 10 * u, by = y2 - 10 * v;
       return `<path d="M${x1} ${y1} L${bx} ${by}" style="stroke:${col}" stroke-width="3" fill="none"/><path d="M${x2} ${y2} L${bx - 5 * v} ${by + 5 * u} L${bx + 5 * v} ${by - 5 * u} Z" style="fill:${col}"/>`;
     };
-    return `<svg viewBox="0 0 220 96">${T(38, 34, a)}${T(38, 78, b)}${T(182, 34, c)}${T(182, 78, d)}` +
+    return `<svg viewBox="0 0 220 96">${T(38, 34, a)}${T(38, 78, b, 'var(--syrup-d)')}${T(182, 34, c)}${T(182, 78, d, 'var(--g-blue)')}` +
       `<path d="M14 45 H62 M158 45 H206" style="stroke:var(--text)" stroke-width="2.5"/>` +
-      L(70, 66, 150, 26, 'var(--syrup-d)') + L(70, 26, 150, 66, 'var(--g-blue)') + `</svg>`;
+      L(70, 66, 150, 26, 'var(--syrup-d)') + L(150, 66, 70, 26, 'var(--g-blue)') + `</svg>`;
   },
   scenes() {
     const { A, B } = this.nums, { L, pa, pb, win } = this.calc(), X = A.n * B.n, xa = A.p * B.n, xb = B.p * A.n;
@@ -988,7 +992,7 @@ const C = {
       const P = a * d, Q = b * c, ok = P === Q;
       return `<div class="c-shop c-cross"><h3>${a} : ${b} กับ ${c} : ${d}</h3>${this.cross(a, b, c, d)}` +
         `<div><button class="btn" onclick="revealAns('c-e${k}', this)">เฉลย</button></div>` +
-        `<div class="q-ans" id="c-e${k}"><span class="cB">${a} × ${d} = ${P}</span> &nbsp;·&nbsp; <span class="cA">${b} × ${c} = ${Q}</span><br>${P} ${ok ? '=' : '≠'} ${Q} จึง${ok ? 'เท่ากัน' : 'ไม่เท่ากัน'}</div></div>`;
+        `<div class="q-ans" id="c-e${k}"><span class="cB">${d} × ${a} = ${P}</span> &nbsp;·&nbsp; <span class="cA">${b} × ${c} = ${Q}</span><br>${P} ${ok ? '=' : '≠'} ${Q} จึง${ok ? 'เท่ากัน' : 'ไม่เท่ากัน'}</div></div>`;
     };
     const car = k => `<div class="c-shop" id="c-car${k}"><h3 class="c${k}">รถ ${k}</h3>${CARPIC(k === 'A' ? '#F28C28' : '#5E93D6')}` +
       `<div class="c-price">${R[k][0]} กิโลเมตร ใช้เวลา ${R[k][1]} ชั่วโมง</div></div>`;
@@ -1008,13 +1012,16 @@ const C = {
             `${this.verdict()}<span class="note">ไข่ ${L} ฟองเท่ากัน ร้าน A ${pa} บาท ร้าน B ${pb} บาท</span>` +
             (win !== '=' && win !== lowLabel && A.p !== B.p ? `<span class="note">ร้าน ${lowLabel} ป้ายราคาน้อยกว่า แต่จริง ๆ แล้วแพงกว่า</span>` : ''), 'c-a3') },
       { title: 'ทางลัด: คูณไขว้',
-        html: `<div><div class="c-line"><span class="cA">ร้าน A</span><span>${A.n} : ${A.p}</span><span class="res off" id="c-xA">= (${A.n} × ${B.n}) : (${A.p} × ${B.n}) = ${X} : <span class="cA">${xa}</span></span></div>` +
-          `<div class="c-line"><span class="cB">ร้าน B</span><span>${B.n} : ${B.p}</span><span class="res off" id="c-xB">= (${B.n} × ${A.n}) : (${B.p} × ${A.n}) = ${X} : <span class="cB">${xb}</span></span></div></div>` +
+        html: `<div><div class="c-line"><span class="cA">ร้าน A</span><span>${A.n} : ${A.p}</span><span class="res off" id="c-xA">= <span class="wn">(${A.n} × ${B.n})</span> : <span class="wa">(${A.p} × ${B.n})</span> = <span class="wn">${X}</span> : <span class="cA">${xa}</span></span></div>` +
+          `<div class="c-line"><span class="cB">ร้าน B</span><span>${B.n} : ${B.p}</span><span class="res off" id="c-xB">= <span class="wn">(${B.n} × ${A.n})</span> : <span class="wb">(${B.p} × ${A.n})</span> = <span class="wn">${X}</span> : <span class="cB">${xb}</span></span></div></div>` +
           `<div class="eq-ops"><button class="btn" onclick="C.on('c-xA')">ร้าน A คูณ ${B.n} ทั้งคู่</button><button class="btn" onclick="C.on('c-xB')">ร้าน B คูณ ${A.n} ทั้งคู่</button>` +
-          `<button class="btn ghost" onclick="C.on('c-xs')">เขียนแบบลัด</button></div>` +
+          `<button class="btn ghost" onclick="C.on('c-xs')">เขียนแบบลัด</button><button class="btn ghost" id="c-whyb" onclick="C.why()">ทำไมลัดได้</button></div>` +
           `<div class="c-prod off c-cross" id="c-xs" style="margin-top:12px">${this.cross(A.n, A.p, B.n, B.p)}<br><span class="cA">${A.p} × ${B.n} = ${xa}</span> &nbsp;·&nbsp; <span class="cB">${B.p} × ${A.n} = ${xb}</span></div>` +
+          `<ol class="c-why" id="c-why" hidden><li><b class="wn">จำนวนไข่เท่ากันเสมอ</b> เพราะ ${A.n} × ${B.n} กับ ${B.n} × ${A.n} แค่สลับที่กันคูณ เลยไม่ต้องเขียนก็ได้</li>` +
+          `<li><b>เหลือเทียบแค่ราคา</b> คือ <span class="cA">${A.p} × ${B.n}</span> กับ <span class="cB">${B.p} × ${A.n}</span></li>` +
+          `<li><b>ลูกศรไขว้ เพราะตัวคูณคือจำนวนไข่ของอีกร้าน</b> ราคาร้าน A (${A.p}) คูณไข่ร้าน B (${B.n}) ราคาร้าน B (${B.p}) คูณไข่ร้าน A (${A.n})</li></ol>` +
           qBox('Which product belongs to which shop?', 'ผลคูณแต่ละตัวเป็นราคาของร้านไหน',
-            `<span class="cA">${xa} บาท เป็นของร้าน A</span> (มี ${A.p} อยู่) · <span class="cB">${xb} บาท เป็นของร้าน B</span> (มี ${B.p} อยู่)<span class="note">เป็นราคาไข่ ${X} ฟองเท่ากัน ${this.verdict()} ได้คำตอบเดิม</span><span class="note">วิธีนี้เรียกว่า การคูณไขว้ (cross multiplication)</span>`, 'c-a4') },
+            `<span class="cA">${xa} บาท เป็นของร้าน A</span> (เริ่มจาก ${A.p}) · <span class="cB">${xb} บาท เป็นของร้าน B</span> (เริ่มจาก ${B.p})<span class="note">คูณจากล่างขึ้นบน เริ่มจากตัวล่างของร้านไหน ผลคูณเป็นราคาของร้านนั้น</span><span class="note">เป็นราคาไข่ ${X} ฟองเท่ากัน ${this.verdict()} ได้คำตอบเดิม</span><span class="note">วิธีนี้เรียกว่า การคูณไขว้ (cross multiplication)</span>`, 'c-a4') },
       { title: 'คูณไขว้เช็กว่าเท่ากันไหม',
         html: `<div class="c-two">${this.EQ.map(eqCard).join('')}</div>` +
           qBox('Why does this work?', 'ทำไมดูแค่ผลคูณไขว้ก็รู้ว่าเท่ากันหรือไม่',
@@ -1043,6 +1050,8 @@ const C = {
     for (const s of ['A', 'B']) { const end = L / this.nums[s].n; if (k === 'all') this.fill[s] = end; else if (k === s && this.fill[s] < end) this.fill[s]++; }
     this.table();
   },
+  // ฉาก 4: ที่มาของการเขียนลัด แรเงาไข่ (เท่ากันเสมอ) และราคาในบรรทัดเต็ม แล้วเปิดเหตุผล 3 ข้อ (Earth ขอ 2026-12-29)
+  why() { ['c-xA', 'c-xB', 'c-xs'].forEach(k => this.on(k)); document.getElementById('c-why').hidden = false; document.getElementById('c-body').classList.add('whyon'); document.getElementById('c-whyb').disabled = true; },
   on(id) { document.getElementById(id).classList.remove('off'); },
   onReveal(id) {
     const win = this.calc().win;
@@ -1069,7 +1078,7 @@ const C = {
     document.querySelectorAll('#c-dots .dot').forEach((d, j) => d.classList.toggle('on', j === k));
     document.getElementById('c-prev').disabled = k === 0;
     document.getElementById('c-next').disabled = k === this.list.length - 1;
-    document.getElementById('c-body').innerHTML = sc.html;
+    document.getElementById('c-body').innerHTML = sc.html; document.getElementById('c-body').classList.remove('whyon');
     if (sc.table) { this.fill = { A: 1, B: 1 }; this.table(); }
   },
   editUI() {
@@ -1129,8 +1138,11 @@ const D = {
             `<span class="note">ลำดับสำคัญเหมือนเดิม ถ้าพูดว่า น้ำแข็ง : น้ำ : น้ำหวาน ต้องเขียน ${O[2]} : ${O[1]} : ${O[0]}</span>`, 'd-a1') },
       { title: 'แยกกลับเป็นทีละคู่',
         html: `<div class="d-big">น้ำหวาน : น้ำ : น้ำแข็ง = ${this.r3(O)}</div><div class="d-three">${pair(0, 1)}${pair(1, 2)}${pair(0, 2)}</div>` +
+          `<div class="eq-ops" style="margin-top:16px"><button class="btn" id="d-lineup" onclick="D.lineup()">เรียงให้น้ำตรงกัน</button></div>` +
+          `<div class="d-chain same" id="d-lines" hidden>${head}${this.row('d-c1', 'คู่ที่ 1', [O[0], O[1], null], `น้ำหวาน : น้ำ = ${O[0]} : ${O[1]}`)}` +
+          `${this.row('d-c2', 'คู่ที่ 2', [null, O[1], O[2]], `น้ำ : น้ำแข็ง = ${O[1]} : ${O[2]}`)}${this.row('d-c3', 'ต่อกัน', O, '')}</div>` +
           qBox('How many pairs can we make?', 'จากสามจำนวน แยกเป็นอัตราส่วนทีละสองจำนวนได้อย่างไร',
-            `หยิบมาทีละสองจำนวน โดยเรียงตามชื่อ<span class="note">a : b : c แยกได้เป็น a : b, b : c และ a : c</span>`, 'd-a2') },
+            `หยิบมาทีละสองจำนวน โดยเรียงตามชื่อ<span class="note">a : b : c แยกได้เป็น a : b, b : c และ a : c</span><span class="note">สองคู่แรกมีน้ำ ${O[1]} ถ้วยเท่ากัน จึงต่อกลับเป็น ${O.join(' : ')} ได้เลย</span>`, 'd-a2') },
       { title: 'สองสูตรต่อกันเลยได้ไหม',
         html: `<div class="c-two"><div class="c-shop"><h3>${this.nm(0)} : ${this.nm(1)}</h3><div class="d-cups">${this.cups(n.a, 0)}<span class="d-colon">:</span>${this.cups(n.b, 1)}</div><div class="c-price">${n.a} : ${n.b}</div></div>` +
           `<div class="c-shop"><h3>${this.nm(1)} : ${this.nm(2)}</h3><div class="d-cups">${this.cups(n.c, 1)}<span class="d-colon">:</span>${this.cups(n.d, 2)}</div><div class="c-price">${n.c} : ${n.d}</div></div></div>` +
@@ -1164,9 +1176,12 @@ const D = {
     $('d-chain').classList.toggle('same', x && y);
     $('d-m1').disabled = x; $('d-m2').disabled = y; $('d-m3').disabled = z || !(x && y);
   },
+  // ฉาก 2: เรียงสองคู่ให้น้ำตรงคอลัมน์กัน เห็นว่าต่อกลับได้เพราะน้ำเท่ากันอยู่แล้ว (ปูทางไปฉาก 3-4)
+  lineup() { document.getElementById('d-lines').hidden = false; document.getElementById('d-lineup').disabled = true; },
   mul(k) { this.done[k - 1] = true; this.chain(); },
   onReveal(id) {
     const show = t => document.getElementById(t).classList.add('show');
+    if (id === 'd-a2') this.lineup();
     if (id === 'd-a2') ['01', '12', '02'].forEach(k => { const a = document.getElementById('d-p' + k); if (!a.classList.contains('show')) a.previousElementSibling.querySelector('button').click(); });
     if (id === 'd-a3') document.getElementById('d-vC').classList.add('win');
     if (id === 'd-a4') { this.done = [true, true, true]; this.chain(); }

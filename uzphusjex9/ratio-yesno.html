@@ -230,7 +230,7 @@ const POOL = [[2, 3, 8, 12], [3, 5, 12, 20], [4, 6, 6, 9], [5, 2, 15, 6], [6, 8,
 const same = ([a, b, c, d]) => a * d === b * c;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const $ = id => document.getElementById(id), app = $('app');
-/* ภาพคูณไขว้ชุดเดียวกับแท็บ ③: สีส้ม = b × c · สีน้ำเงิน = a × d */
+/* ภาพคูณไขว้ชุดเดียวกับแท็บ ③: สีส้ม = b × c · สีน้ำเงิน = d × a · ลูกศรชี้ล่างขึ้นบนทั้งสองเส้น */
 function cross(a, b, c, d) {
   const T = (x, y, v) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="700" style="fill:var(--text)">${v}</text>`;
   const L = (x1, y1, x2, y2, col) => {
@@ -238,7 +238,7 @@ function cross(a, b, c, d) {
     return `<path d="M${x1} ${y1} L${bx} ${by}" style="stroke:${col}" stroke-width="3" fill="none"/><path d="M${x2} ${y2} L${bx - 5 * v} ${by + 5 * u} L${bx + 5 * v} ${by - 5 * u} Z" style="fill:${col}"/>`;
   };
   return `<svg viewBox="0 0 220 96">${T(38, 34, a)}${T(38, 78, b)}${T(182, 34, c)}${T(182, 78, d)}<path d="M14 45 H62 M158 45 H206" style="stroke:var(--text)" stroke-width="2.5"/>` +
-    L(70, 66, 150, 26, 'var(--syrup-d)') + L(70, 26, 150, 66, 'var(--g-blue)') + `</svg>`;
+    L(70, 66, 150, 26, 'var(--syrup-d)') + L(150, 66, 70, 26, 'var(--g-blue)') + `</svg>`;
 }
 const G = {
   room: '', nos: '', q: [], i: 0, score: 0,
@@ -292,7 +292,7 @@ const G = {
     $('sign').textContent = ok ? '=' : '≠';
     $('got').textContent = `คะแนน ${this.score}`;
     $('why').innerHTML = `<div class="msg" style="color:var(--${right ? 'ok' : 'bad'})">${right ? '✓ ถูกต้อง!' : '✗ ยังไม่ถูก'}</div>
-      <div class="cross">${cross(a, b, c, d)}<br><span class="cB">${a} × ${d} = ${a * d}</span> &nbsp;·&nbsp; <span class="cA">${b} × ${c} = ${b * c}</span></div>
+      <div class="cross">${cross(a, b, c, d)}<br><span class="cB">${d} × ${a} = ${a * d}</span> &nbsp;·&nbsp; <span class="cA">${b} × ${c} = ${b * c}</span></div>
       <div class="center"><button class="btn" id="nx">${this.i + 1 < N ? 'ข้อต่อไป ▶' : 'ดูคะแนน ▶'}</button></div>`;
     $('nx').onclick = () => { this.i++; this.i < N ? this.show() : this.result(); };
     $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
