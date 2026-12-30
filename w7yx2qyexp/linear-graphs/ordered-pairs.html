@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- site-icon:start -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='9' fill='%23FFFFFF'/%3E%3Crect x='0.75' y='0.75' width='38.5' height='38.5' rx='8.4' fill='none' stroke='%23B5D4F4' stroke-width='1.5'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 30.5 V9.5 H17 C25.5 9.5 25.5 21.5 17 21.5 H10' stroke='%230064E0' stroke-width='4.6'/%3E%3Cpath d='M32.4 6.6 L30.4 12.6' stroke='%23EF9F27' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<!-- site-icon:end -->
+<script id="theme-boot">(function(){var t='light';try{t=localStorage.getItem('siteTheme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่อันดับและกราฟของคู่อันดับ</title>
+<!--
+  คู่อันดับและกราฟของคู่อันดับ ม.1 · แผนที่ 13 คู่อันดับและการลงจุด (วัตถุ O) · แท็บต่อไป คาบ 14 จำนวนลบและจตุภาค
+  สเปก docs/design-linear-graphs-m1.md
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1F3A5F;
+    --syrup: #F28C28; --syrup-d: #B85E12; --syrup-soft: #FDEBD9;
+    --water: #BFD7EA; --water-line: #5E7FA3;
+    --bg: #F4F6F9; --card: #FFFFFF; --text: #1F2937; --muted: #5B6675; --border: #D8DEE6;
+    --ok: #2E7D5B; --ok-bg: #E8F3EC; --bad: #D9573B; --sum: #E0A100; --sum-bg: #FDF5DC;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 19px; }
+  body { font-family: 'Anuphan', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header { background: var(--primary); color: #fff; padding: 30px 40px 22px; text-align: center; position: relative; overflow: hidden; }
+  header h1 { font-size: 2.1rem; font-weight: 700; }
+  header p { font-size: 1rem; opacity: .85; margin-top: 4px; }
+  .back-link { position: absolute; top: 14px; left: 20px; color: #fff; text-decoration: none; font-size: .85rem; font-weight: 600; opacity: .9; z-index: 2; }
+  .back-link:hover { opacity: 1; text-decoration: underline; }
+
+  nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 18px 24px 0; background: #fff; border-bottom: 3px solid var(--border); }
+  .tab-btn { padding: 12px 22px; border: none; background: transparent; border-radius: 10px 10px 0 0; font-family: inherit; font-size: 1.05rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  main { max-width: 1060px; margin: 0 auto; padding: 28px 20px 70px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 30px; margin-bottom: 22px; }
+  .card-title { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+  .hint { color: var(--muted); font-size: .9rem; }
+
+  .btn { padding: 11px 26px; background: var(--primary); color: #fff; border: none; border-radius: 30px; font-family: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+  .btn:hover:not(:disabled) { filter: brightness(1.15); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn.big-btn { font-size: 1.25rem; padding: 14px 34px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* ── ฉาก ── */
+  .scene-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .dots { display: flex; gap: 8px; margin-left: auto; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--border); cursor: pointer; border: none; }
+  .dot.on { background: var(--primary); }
+  .scene-title { font-size: 1.05rem; font-weight: 700; color: var(--syrup-d); }
+
+  .q { background: var(--bg); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px 22px; margin-top: 16px; }
+  .q-en { font-size: 1.45rem; font-weight: 700; color: var(--primary); line-height: 1.4; }
+  .q-th { font-size: 1.05rem; color: var(--muted); margin-top: 2px; }
+  .q .btn { margin-top: 12px; }
+  .q-ans { display: none; margin-top: 12px; font-size: 1.25rem; font-weight: 700; color: var(--ok); line-height: 1.5; }
+  .q-ans.show { display: block; }
+  .q-ans .note { display: block; font-size: 1rem; font-weight: 500; color: var(--text); margin-top: 6px; }
+  .joke { display: block; font-size: .98rem; font-weight: 500; color: var(--muted); border: 2px dashed var(--syrup); border-radius: 10px; padding: 8px 14px; margin-top: 10px; }
+
+  /* ── สรุป (ซ่อน) ── */
+  .sum { display: none; border: 2px solid var(--sum); background: var(--sum-bg); border-radius: 14px; padding: 18px 24px; margin-top: 14px; line-height: 1.9; font-size: 1.12rem; }
+  .sum.show { display: block; }
+  .sum b { color: var(--primary); }
+  .sum .big { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+  /* ── โหมดเปลี่ยนตัวเลข ── */
+  details.edit summary { cursor: pointer; font-weight: 700; color: var(--primary); font-size: 1.1rem; }
+  .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px 26px; margin: 16px 0; }
+  .stp { display: flex; align-items: center; gap: 10px; }
+  .stp label { flex: 1; min-width: 120px; font-weight: 600; }
+  .stp button { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--primary); background: #fff; color: var(--primary); font-size: 1.4rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .stp output { min-width: 34px; text-align: center; font-size: 1.35rem; font-weight: 700; }
+  .warn { color: var(--bad); font-weight: 600; min-height: 1.5em; margin-bottom: 10px; }
+
+  /* ── เกม ── */
+  .game-title { text-align: center; font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+  .game-sub { text-align: center; color: var(--muted); margin-bottom: 18px; }
+  .qr-modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .qr-modal[hidden] { display: none; }
+  .qr-box { background: var(--card); border-radius: var(--radius); padding: 24px 28px; max-width: 560px; width: 100%; max-height: 100%; overflow: auto; text-align: center; }
+  .qr-svg { width: min(62vh, 100%); margin: 0 auto; background: #fff; padding: 10px; border-radius: 12px; }
+  .qr-svg svg { display: block; width: 100%; height: auto; }
+  .qr-link { font-size: 1rem; font-weight: 600; color: var(--muted); word-break: break-all; margin-top: 8px; }
+
+  @media (max-width: 720px) {
+    html { font-size: 16px; }
+    .jug { grid-template-columns: 1fr; }
+    .g-cards { grid-template-columns: 1fr; }
+  }
+
+  /* ── สัดส่วนและสัดส่วนตรง: สีครั้งแรก = ส้ม ครั้งที่สอง = น้ำเงิน ── */
+  .cA { color: var(--syrup-d); } .cB { color: var(--g-blue); }
+  .c-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .c-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .c-shop { border: 3px solid var(--border); border-radius: 18px; padding: 14px 18px; text-align: center; transition: border-color .3s, background .3s; }
+  .c-shop.win { border-color: var(--ok); background: var(--ok-bg); }
+  .c-shop.lose { border-color: var(--bad); }
+  .c-shop h3 { font-size: 1.3rem; margin-bottom: 6px; }
+  .c-price { font-size: 1.5rem; font-weight: 700; line-height: 1.6; }
+  .c-cross svg { width: 270px; max-width: 100%; height: auto; }
+  .ops { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; justify-content: center; }
+  .off { visibility: hidden; }
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 .2em; }
+  .fr > :first-child { border-bottom: 3px solid currentColor; padding: 0 .3em; } .fr > :last-child { padding: 0 .3em; }
+  .big { text-align: center; font-size: 2rem; font-weight: 700; margin: 16px 0; }
+  .hidv { visibility: hidden; color: var(--ok); } .show .hidv { visibility: visible; }
+  .say { text-align: center; font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+  .p-scroll { overflow-x: auto; }
+  .p-tbl { border-collapse: collapse; width: 100%; font-size: 1.5rem; font-weight: 700; text-align: center; table-layout: fixed; min-width: 640px; }
+  .p-tbl th { width: 150px; font-size: 1.1rem; color: var(--primary); text-align: left; padding: 8px 10px; border: 2px solid var(--border); }
+  .p-tbl td { border: 2px solid var(--border); padding: 8px 4px; transition: background .3s; }
+  .p-tbl td.a { background: rgba(242,140,40,.18); color: var(--syrup-d); } .p-tbl td.b { background: rgba(30,102,208,.13); color: var(--g-blue); }
+  .p-tbl.tap td { cursor: pointer; }
+  .pile { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 2px; height: 74px; }
+  .pile svg { width: 30px; height: 35px; }
+  .jump { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; text-align: center; font-size: 1.35rem; font-weight: 700; border: 2px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 14px; min-height: 104px; }
+  .jump .x { color: var(--ok); font-size: 1.6rem; }
+  .p-side { display: flex; align-items: center; justify-content: center; gap: 6px 22px; flex-wrap: wrap; }
+  .c-cross .p-side svg { width: 220px; }
+  .p-lines { font-size: 1.5rem; font-weight: 700; line-height: 1.6; }
+  .ln { visibility: hidden; margin: 4px 0; } .ln.on { visibility: visible; }
+  .ln .p-cap { font-size: 1rem; line-height: 1.4; }
+  .p-tall { margin: 26px 0 4px; } .p-tall .p-cap { margin-top: 22px; }
+  .ct { position: relative; display: inline-block; }
+  .ct i { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .8em; line-height: 1; color: var(--ok); visibility: hidden; }
+  .ct i.up { bottom: 100%; } .ct i.dn { top: 100%; }
+  .ln.cut .ct i { visibility: visible; }
+  .ln.cut .ct::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; background: var(--bad); transform: rotate(-24deg); }
+  .dt { font-weight: 900; font-size: 1.25em; line-height: 1; }   /* จุดแทนเครื่องหมายคูณ ในสมการที่มีตัวแปร */
+  .p-x { color: var(--ok); }
+  .p-rt { display: flex; align-items: center; justify-content: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 6px; }
+  .p-cap { color: var(--muted); font-weight: 600; }
+  .p-end { display: flex; align-items: center; justify-content: center; gap: 4px 28px; flex-wrap: wrap; margin-top: 12px; }
+  .p-end .big { margin: 0; }
+  .p-name { font-size: 1.7rem; font-weight: 700; color: var(--ok); }
+  .p-why { margin: 14px auto 0; padding-left: 1.5em; max-width: 860px; font-size: 1.2rem; line-height: 1.8; }
+  @media (max-width: 720px) { .c-two, .c-three { grid-template-columns: 1fr; } .jump { font-size: 1.1rem; } }
+  /* ── ระนาบและผังที่นั่ง: เลขตัวแรก = ส้ม เลขตัวที่สอง = น้ำเงิน ── */
+  .pl { display: block; width: min(470px, 100%); height: auto; margin: 0 auto; }
+  .hit { cursor: pointer; } .pr { white-space: nowrap; }
+  .h-area { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 12px; }
+  .v-pick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .tell { font-size: 1.2rem; font-weight: 600; line-height: 1.6; margin-top: 8px; }
+  .walk { text-align: left; font-size: 1.25rem; font-weight: 600; line-height: 1.9; padding-left: 1.5em; }
+  .p-tbl td.pickd { background: var(--ok-bg); }
+  @media (max-width: 720px) { .h-area { grid-template-columns: 1fr; } .p-tbl { min-width: 0; font-size: 1.05rem; } .p-tbl th { width: 62px; font-size: .82rem; padding: 4px; } .p-tbl td { padding: 8px 1px; } .p-tbl .pr { font-size: .78rem; letter-spacing: -.03em; } }
+/* ── theme:start — สร้างโดย tools/build_lessons.py ห้ามแก้มือ (แก้ที่สคริปต์แล้วรันใหม่) ── */
+/* ธีมชุดเดียวกับหน้าสารบัญ (tools/build_index.py · DESIGN.md หมวด Meta-inspired) — สีของเรื่องอยู่ที่ปกและในตัวบทเรียน กรอบหน้าเป็นสีกลาง */
+:root{ --page:#5B4BA8; }
+:root[data-theme="light"]{
+  --bg:#ffffff; --surface:#ffffff; --card:#ffffff; --panel:#f1f4f7; --raise:#e4e9ee;
+  --text:#1c1e21; --muted:#5d6c7b; --dim:#8595a4; --line:#ced0d4; --line-soft:#dee3e9; --border:#ced0d4;
+  --ink:#000000; --on-ink:#ffffff; --ink-hover:#2b3138; --link:#0064e0; --strong:#1c1e21; --shadow:none;
+  --primary:color-mix(in srgb, var(--page) 86%, #000); --primary-2:color-mix(in srgb, var(--page) 62%, #000);
+  --secondary:#C2540A; --secondary-light:#F2A15F; --accent:#68EF3F; --accent-2:#2E9E3F;
+  --g-x:#E53935; --g-y:#2E9E4F; --g-z:#3949AB; --g-curve:#F07400; --g-curve-fill:rgba(240,116,0,.12);
+  --g-pink:#D81B60; --g-plane:rgba(60,190,200,.28); --g-cone:rgba(153,51,0,.20); --g-cone-line:rgba(153,51,0,.35);
+  --g-blue:#1E66D0; --g-red:#D32F2F; --g-green:#2E9E4F; --g-purple:#7B3FC4; --g-orange:#E8710A; --g-teal:#0F8A80;
+  --g-ring:#FFFFFF;
+}
+:root[data-theme="dark"]{
+  --bg:#0a1317; --surface:#0a1317; --card:#0a1317; --panel:#1c1e21; --raise:#2b3138;
+  --text:#ffffff; --muted:#9aa8b5; --dim:#6b7884; --line:#444950; --line-soft:#32383e; --border:#444950;
+  --ink:#ffffff; --on-ink:#000000; --ink-hover:#d5dbe1; --link:#4da3ff; --strong:#2b3138; --shadow:none;
+  --primary:#9f95d0; --primary-2:#b9b1dc;
+  --secondary:#FFB37A; --secondary-light:#FFD0A8; --accent:#8AF25E; --accent-2:#5BD27E;
+  --g-x:#FF6B6B; --g-y:#5BD27E; --g-z:#8C9BFF; --g-curve:#FFA040; --g-curve-fill:rgba(255,160,64,.16);
+  --g-pink:#FF5C9A; --g-plane:rgba(90,220,230,.26); --g-cone:rgba(255,170,110,.18); --g-cone-line:rgba(255,170,110,.45);
+  --g-blue:#6AA8FF; --g-red:#FF6B6B; --g-green:#5BD27E; --g-purple:#B48CFF; --g-orange:#FFA040; --g-teal:#4FD1C5;
+  --g-ring:#0a1317;
+}
+html{ background:var(--bg); color-scheme:light; }
+html[data-theme="dark"]{ color-scheme:dark; }
+body{ font-family:'Anuphan',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+
+/* หัวหน้า: แผ่นสีอ่อนมุมโค้ง ตัวหนังสือเข้ม + ปกข้างชื่อ (สีของเรื่องอยู่ที่ปก) */
+header{
+  background:var(--panel); color:var(--text); text-align:left; overflow:hidden;
+  display:grid; grid-template-columns:auto 1fr; column-gap:24px; align-items:end;
+  margin:8px 8px 0; padding:74px 32px 28px; border-radius:32px; box-shadow:none;
+}
+header::before, header::after{ display:none !important; }
+header > *:not(.lesson-cover):not(.back-link):not(.lang-toggle):not(.theme-toggle){ grid-column:2; }
+.lesson-cover{ grid-column:1; grid-row:1 / span 6; align-self:end; width:clamp(96px, 11vw, 136px); aspect-ratio:1; border-radius:16px; overflow:hidden; box-shadow:none; }
+.lesson-cover svg{ display:block; width:100%; height:100%; }
+header h1{ font-size:clamp(1.9rem, 4.4vw, 3.2rem); font-weight:500; letter-spacing:0; line-height:1.25; margin:0; color:var(--text); }
+header p{ font-size:1.02rem; opacity:1; margin:8px 0 0; color:var(--muted); line-height:1.55; }
+.back-link{
+  position:absolute; top:16px; left:16px; z-index:2; display:inline-flex; align-items:center; gap:6px;
+  height:38px; padding:0 16px; border-radius:100px; background:var(--surface); color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--line); font-size:.92rem; font-weight:700; opacity:1; text-decoration:none;
+}
+.back-link:hover{ background:var(--raise); opacity:1; text-decoration:none; }
+.lang-toggle, .theme-toggle{
+  position:absolute; top:16px; height:38px; border-radius:100px; font-family:inherit; font-weight:700; font-size:.88rem;
+  cursor:pointer; z-index:2; transition:transform .12s, background .12s;
+}
+.lang-toggle{ right:16px; min-width:64px; padding:0 16px; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); }
+.lang-toggle:hover{ background:var(--ink); border-color:var(--ink); transform:scale(1.04); }
+.theme-toggle{ right:88px; width:38px; padding:0; display:grid; place-items:center; background:var(--surface); color:var(--text); border:1px solid var(--line); }
+.theme-toggle svg{ width:18px; height:18px; }
+.theme-toggle:hover{ background:var(--raise); border-color:var(--line); }
+body > .lang-toggle, body > .theme-toggle{ position:fixed; top:14px; z-index:50; }
+body > .lang-toggle{ right:14px; } body > .theme-toggle{ right:86px; }
+header:not(:has(.back-link)):not(:has(.lang-toggle)){ padding-top:28px; }
+
+/* แถบแท็บ: ชิปขอบบาง ตัวที่เลือก = สีหมึก (ดำ / โหมดมืดขาว) */
+nav{ background:var(--bg); border-bottom:0; padding:16px 16px 8px; gap:8px; box-shadow:none; }
+.tab-btn{
+  font-family:inherit; border:0; margin:0; border-radius:100px; padding:8px 18px;
+  background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--line); font-weight:600; font-size:.95rem;
+}
+.tab-btn:hover{ background:var(--raise); color:var(--text); }
+.tab-btn.active{ background:var(--ink); color:var(--on-ink); box-shadow:none; border-bottom-color:transparent; }
+
+/* การ์ดและกล่อง: พื้นเรียบ ขอบ 1px ไม่มีเงา */
+.card{ background:var(--card); border:1px solid var(--line); border-radius:24px; box-shadow:none; }
+.card-title{ color:var(--text); font-size:1.2rem; }
+.card-title .icon{ display:none; }
+.desc-text{ color:var(--text); font-size:1rem; }
+.formula, .step.result, .stats{ background:var(--strong) !important; color:#fff; border-radius:16px; letter-spacing:0; }
+.stat .k, .step-tag{ text-transform:none; letter-spacing:0; }
+
+/* ปุ่ม: หลัก = แคปซูลหมึก, รอง = แคปซูลขอบบาง */
+.btn-action{ font-family:inherit; background:var(--ink); color:var(--on-ink); border:1px solid var(--ink); border-radius:100px; }
+.btn-action:hover:not(:disabled){ background:var(--ink-hover); border-color:var(--ink-hover); }
+.btn-action.secondary{ background:transparent; color:var(--text); border:1px solid var(--line); }
+.btn-action.secondary:hover:not(:disabled){ background:var(--raise); }
+.mode-btn{ font-family:inherit; border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:100px; }
+.mode-btn:hover{ border-color:var(--text); color:var(--text); }
+.mode-btn.active{ background:var(--ink); border-color:var(--ink); color:var(--on-ink); }
+input[type=range]{ accent-color:var(--primary); }
+
+@media (max-width:600px){
+  header{ margin:0; border-radius:0 0 24px 24px; padding:64px 16px 20px; column-gap:14px; }
+  .lesson-cover{ width:72px; border-radius:12px; }
+  header h1{ font-size:clamp(1.5rem, 7vw, 2rem); }
+  header p{ font-size:.95rem; }
+  .back-link{ top:14px; left:12px; height:36px; padding:0 14px; max-width:calc(100% - 150px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; line-height:36px; }
+  .lang-toggle, .theme-toggle{ top:14px; height:36px; }
+  .lang-toggle{ right:12px; min-width:58px; padding:0 12px; }
+  .theme-toggle{ right:78px; width:36px; }
+  nav{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scrollbar-width:none; padding:12px 12px 6px; }
+  nav .tab-btn{ flex:0 0 auto; white-space:nowrap; }   /* ชื่อแท็บบรรทัดเดียว ปัดแถบซ้าย-ขวาแทน (ไม่บีบจนตัดคำ) */
+  nav::-webkit-scrollbar{ display:none; }
+}
+/* สีกรอบธีมเก่าที่หน้านี้ฝังไว้เอง → โทเคนธีมใหม่ ทั้ง 2 โหมด (สร้างอัตโนมัติ) */
+:root[data-theme] .btn{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+:root[data-theme] .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+/* โหมดมืด: สีที่หน้านี้ฝังไว้เอง (สร้างอัตโนมัติ) */
+:root[data-theme="dark"]{--syrup:#f4b475;--syrup-d:#f4be90;--syrup-soft:#312213;--water-line:#a5b8cc;--ok:#aee1cb;--ok-bg:#162b1e;--bad:#e79583;--sum:#f5d687;--sum-bg:#302912}
+:root[data-theme="dark"] .dot.on{background:var(--strong)}
+:root[data-theme="dark"] .stp button{background:#171717}
+:root[data-theme="dark"] .qr-svg{background:#171717}
+  /* ═══ ปากกาสี (คู่กับ tools/pen_ink.js · build_lessons.py ใส่ให้ทุกหน้า) — สีปุ่มใช้โทเคน --g-* เปลี่ยนตามโหมดสว่าง/มืดเอง ═══ */
+  #penCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; }
+  .pen-bar { position: fixed; right: 18px; bottom: 18px; z-index: 9001; display: flex; align-items: center; gap: 6px; padding: 6px;
+    background: var(--card, #fff); border: 1px solid var(--line, #ced0d4); border-radius: 999px; box-shadow: 0 6px 22px rgba(0,0,0,.16);
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .pen-bar:not(.open) { padding: 4px; }
+  .pen-tools { display: none; align-items: center; gap: 4px; padding-left: 4px; }
+  .pen-bar.open .pen-tools { display: flex; }
+  .pen-bar button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--text, #1c1e21);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex: none; }
+  .pen-bar button:hover { background: var(--raise, #e4e9ee); }
+  .pen-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pen-bar .pen-main { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-bar .pen-main:hover { background: var(--ink-hover, #2b3138); }
+  .pen-bar .pen-btn.sel { background: var(--ink, #000); color: var(--on-ink, #fff); }
+  .pen-sw span { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform .15s; }
+  .pen-sw.sel span { transform: scale(1.12); box-shadow: 0 0 0 2px var(--card, #fff), 0 0 0 4px var(--text, #1c1e21); }
+  .pen-c-red span { background: var(--g-red, #D32F2F); }
+  .pen-c-blue span { background: var(--g-blue, #1E66D0); }
+  .pen-c-green span { background: var(--g-green, #2E9E4F); }
+  .pen-c-yellow span { background: #FFC400; }
+  .pen-c-ink span { background: var(--ink, #000); }
+  .pen-sep { width: 1px; height: 26px; background: var(--line, #ced0d4); margin: 0 4px; }
+  html.pen-on body, html.pen-on body * { cursor: crosshair; }
+  html.pen-on.pen-erase body, html.pen-on.pen-erase body * { cursor: cell; }
+  html.pen-on .pen-bar, html.pen-on .pen-bar * { cursor: pointer; }
+  html.pen-finger { touch-action: none; }
+  html.pen-on body { -webkit-user-select: none; user-select: none; }
+  @media (max-width: 560px) {
+    .pen-bar { right: 8px; bottom: 8px; gap: 2px; }
+    .pen-bar button { width: 32px; height: 32px; }
+    .pen-sw span { width: 19px; height: 19px; }
+    .pen-sep { margin: 0 1px; }
+  }
+  @media print { #penCanvas, .pen-bar { display: none !important; } }
+  /* ═══ END ปากกาสี ═══ */
+/* ── theme:end ── */
+</style>
+</head>
+<body>
+
+<header>
+  <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  <div class="lesson-cover" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="120" height="120" fill="#5B4BA8"/><circle cx="12" cy="110" r="46" fill="#000" fill-opacity=".14"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14 V100 M16 92 H106"/><path d="M28 92 H68 V46" stroke-dasharray="6 6"/><circle cx="68" cy="42" r="6" fill="#fff"/><text x="74" y="30" font-size="24" font-weight="700" fill="#fff" stroke="none" text-anchor="middle" font-family="Anuphan, system-ui, sans-serif">(x, y)</text></g></svg></div>
+  <a href="./index.html" class="back-link">← กลับหน้ากราฟและความสัมพันธ์เชิงเส้น</a>
+  <h1>คู่อันดับและกราฟของคู่อันดับ</h1>
+  <p>คู่อันดับ แกน X แกน Y การลงจุด การอ่านพิกัด • ม.1</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('pair', this)">คู่อันดับและการลงจุด</button>
+</nav>
+
+<main>
+  <section id="tab-pair" class="tab-panel active">
+    <div class="card">
+      <div class="scene-bar">
+        <button class="btn ghost" id="o-prev" onclick="O.go(O.i - 1)">◀ ย้อน</button>
+        <button class="btn" id="o-next" onclick="O.go(O.i + 1)">ถัดไป ▶</button>
+        <span class="scene-title" id="o-title"></span>
+        <div class="dots" id="o-dots"></div>
+      </div>
+      <div id="o-body"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="btn ghost" id="o-sum-btn" onclick="toggleSum('o')">เปิดสรุป</button>
+        <span class="hint">ถามให้นักเรียนคิดก่อน แล้วค่อยกดเปิด</span>
+      </div>
+      <div class="sum" id="o-sum"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:center"><button class="btn big-btn" onclick="showQR(true)">เกมสายสืบล่าพิกัด สำหรับกลุ่ม (QR)</button></div>
+      <div class="game-sub" style="margin:10px 0 0">ตามรอยแมวหาย 5 จุด แตะพิกัดบนแผนที่ แล้วอ่านพิกัดของรอยเท้า · สแกนเล่นในมือถือของกลุ่ม</div>
+    </div>
+
+    <div class="card">
+      <details class="edit">
+        <summary>เปลี่ยนตัวเลข</summary>
+        <div class="edit-grid" id="o-edit-grid"></div>
+        <div class="warn" id="o-warn"></div>
+        <div class="row">
+          <button class="btn" id="o-apply" onclick="O.apply()">ใช้ตัวเลขนี้</button>
+          <button class="btn ghost" onclick="O.reset()">กลับเลขตามแผน</button>
+          <span class="hint">ที่นั่งใช้กับฉาก 1, 2, 3 · จุดใช้กับฉาก 4 · ราคาใช้กับฉาก 6</span>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- QR เกมกลุ่ม (pairs-tracker.html) ลิงก์เว็บแชร์ ไม่มีรหัส · ส่วน qr:… สร้างโดย tools/make_qr.py ห้ามแก้มือ -->
+<div class="qr-modal" id="qr-modal" hidden onclick="if (event.target === this) showQR(false)">
+  <div class="qr-box">
+    <div class="game-title">เกมสายสืบล่าพิกัด</div>
+    <div class="game-sub">แต่ละกลุ่มสแกน QR กรอกห้องและเลขที่ · เล่นจบแล้วแคปหน้าคะแนนส่งในไลน์กลุ่ม</div>
+    <!-- qr:m1/linear-graphs/pairs-tracker.html:start --><div class="qr-svg"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM17,2H18V3H17zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM22,2H23V3H22zM23,2H24V3H23zM24,2H25V3H24zM26,2H27V3H26zM27,2H28V3H27zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM15,3H16V4H15zM20,3H21V4H20zM21,3H22V4H21zM23,3H24V4H23zM24,3H25V4H24zM27,3H28V4H27zM28,3H29V4H28zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM28,4H29V5H28zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM12,5H13V6H12zM16,5H17V6H16zM18,5H19V6H18zM19,5H20V6H19zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM28,5H29V6H28zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM18,6H19V7H18zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM17,7H18V8H17zM18,7H19V8H18zM20,7H21V8H20zM24,7H25V8H24zM26,7H27V8H26zM27,7H28V8H27zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM16,9H17V10H16zM17,9H18V10H17zM22,9H23V10H22zM26,9H27V10H26zM29,9H30V10H29zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM14,10H15V11H14zM17,10H18V11H17zM20,10H21V11H20zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM2,11H3V12H2zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM9,11H10V12H9zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM19,11H20V12H19zM23,11H24V12H23zM27,11H28V12H27zM28,11H29V12H28zM30,11H31V12H30zM35,11H36V12H35zM37,11H38V12H37zM3,12H4V13H3zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM12,12H13V13H12zM13,12H14V13H13zM14,12H15V13H14zM15,12H16V13H15zM22,12H23V13H22zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM31,12H32V13H31zM32,12H33V13H32zM35,12H36V13H35zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM7,13H8V14H7zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM16,13H17V14H16zM18,13H19V14H18zM23,13H24V14H23zM25,13H26V14H25zM30,13H31V14H30zM32,13H33V14H32zM34,13H35V14H34zM35,13H36V14H35zM38,13H39V14H38zM2,14H3V15H2zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM8,14H9V15H8zM14,14H15V15H14zM19,14H20V15H19zM22,14H23V15H22zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM9,15H10V16H9zM10,15H11V16H10zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM30,15H31V16H30zM33,15H34V16H33zM37,15H38V16H37zM3,16H4V17H3zM8,16H9V17H8zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM19,16H20V17H19zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM7,17H8V18H7zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM24,17H25V18H24zM29,17H30V18H29zM30,17H31V18H30zM31,17H32V18H31zM33,17H34V18H33zM34,17H35V18H34zM37,17H38V18H37zM38,17H39V18H38zM2,18H3V19H2zM4,18H5V19H4zM5,18H6V19H5zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM12,18H13V19H12zM13,18H14V19H13zM16,18H17V19H16zM18,18H19V19H18zM23,18H24V19H23zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM3,19H4V20H3zM4,19H5V20H4zM10,19H11V20H10zM12,19H13V20H12zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM20,19H21V20H20zM22,19H23V20H22zM24,19H25V20H24zM26,19H27V20H26zM27,19H28V20H27zM30,19H31V20H30zM33,19H34V20H33zM36,19H37V20H36zM37,19H38V20H37zM5,20H6V21H5zM7,20H8V21H7zM8,20H9V21H8zM11,20H12V21H11zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM24,20H25V21H24zM29,20H30V21H29zM30,20H31V21H30zM37,20H38V21H37zM38,20H39V21H38zM4,21H5V22H4zM7,21H8V22H7zM9,21H10V22H9zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM15,21H16V22H15zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM26,21H27V22H26zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM38,21H39V22H38zM2,22H3V23H2zM3,22H4V23H3zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM21,22H22V23H21zM24,22H25V23H24zM27,22H28V23H27zM29,22H30V23H29zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM2,23H3V24H2zM4,23H5V24H4zM5,23H6V24H5zM10,23H11V24H10zM11,23H12V24H11zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM25,23H26V24H25zM27,23H28V24H27zM28,23H29V24H28zM30,23H31V24H30zM35,23H36V24H35zM4,24H5V25H4zM7,24H8V25H7zM8,24H9V25H8zM10,24H11V25H10zM13,24H14V25H13zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM24,24H25V25H24zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM38,24H39V25H38zM2,25H3V26H2zM5,25H6V26H5zM6,25H7V26H6zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM26,25H27V26H26zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM37,25H38V26H37zM38,25H39V26H38zM3,26H4V27H3zM5,26H6V27H5zM8,26H9V27H8zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM17,26H18V27H17zM20,26H21V27H20zM21,26H22V27H21zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM32,26H33V27H32zM33,26H34V27H33zM34,26H35V27H34zM36,26H37V27H36zM2,27H3V28H2zM7,27H8V28H7zM9,27H10V28H9zM11,27H12V28H11zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM31,27H32V28H31zM33,27H34V28H33zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM9,28H10V29H9zM12,28H13V29H12zM13,28H14V29H13zM15,28H16V29H15zM16,28H17V29H16zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM29,28H30V29H29zM30,28H31V29H30zM32,28H33V29H32zM34,28H35V29H34zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM5,29H6V30H5zM6,29H7V30H6zM11,29H12V30H11zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM20,29H21V30H20zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM31,29H32V30H31zM32,29H33V30H32zM37,29H38V30H37zM2,30H3V31H2zM4,30H5V31H4zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM19,30H20V31H19zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM15,31H16V32H15zM16,31H17V32H16zM18,31H19V32H18zM19,31H20V32H19zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM37,31H38V32H37zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM28,32H29V33H28zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM12,33H13V34H12zM13,33H14V34H13zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM16,34H17V35H16zM17,34H18V35H17zM18,34H19V35H18zM21,34H22V35H21zM23,34H24V35H23zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM13,35H14V36H13zM14,35H15V36H14zM15,35H16V36H15zM17,35H18V36H17zM20,35H21V36H20zM22,35H23V36H22zM24,35H25V36H24zM26,35H27V36H26zM27,35H28V36H27zM30,35H31V36H30zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM35,35H36V36H35zM37,35H38V36H37zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM14,36H15V37H14zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM21,36H22V37H21zM24,36H25V37H24zM27,36H28V37H27zM28,36H29V37H28zM31,36H32V37H31zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM12,37H13V38H12zM13,37H14V38H13zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM12,38H13V39H12zM13,38H14V39H13zM14,38H15V39H14zM15,38H16V39H15zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM21,38H22V39H21zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM32,38H33V39H32zM34,38H35V39H34zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div><div class="qr-link">https://thaweepon98.github.io/math-share-by-p-earth/m5kuvnbtit/</div><!-- qr:m1/linear-graphs/pairs-tracker.html:end -->
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" onclick="showQR(false)">ปิด</button></div>
+  </div>
+</div>
+
+<script>
+/* ───────── ทั่วไป ───────── */
+const $ = id => document.getElementById(id);
+function toggleSum(p) {
+  const s = $(p + '-sum'), on = s.classList.toggle('show');
+  $(p + '-sum-btn').textContent = on ? 'ปิดสรุป' : 'เปิดสรุป';
+}
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+}
+const qBox = (en, th, ans, id) =>
+  `<div class="q"><div class="q-en">${en}</div><div class="q-th">(${th})</div>` +
+  `<button class="btn" onclick="revealAns('${id}', this)">เฉลย</button><div class="q-ans" id="${id}">${ans}</div></div>`;
+function revealAns(id, btn) { $(id).classList.add('show'); btn.style.display = 'none'; O.onReveal(id); }
+function showQR(on, id = 'qr-modal') { document.querySelectorAll('.qr-modal').forEach(m => { m.hidden = !(on && m.id === id); }); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showQR(false); });
+const OR = 'var(--syrup-d)', BL = 'var(--g-blue)', GR = 'var(--ok)';
+const pr = (x, y) => `<span class="pr">(<span class="cA">${x}</span>, <span class="cB">${y}</span>)</span>`;   // เลขตัวแรก = ส้ม เลขตัวที่สอง = น้ำเงิน ทั้งหน้า
+
+/* ───────── ตัววาด: ช่องละ 50 จุดกำเนิดที่ X(0), Y(0) ───────── */
+const U = 50, PX = 62, PY = 46;
+const txt = (x, y, s, col = 'var(--text)', size = 22, an = 'middle') => `<text x="${x}" y="${y}" text-anchor="${an}" font-size="${size}" font-weight="700" style="fill:${col}">${s}</text>`;
+const arrow = (x1, y1, x2, y2, col, w = 6) => {
+  const h = Math.hypot(x2 - x1, y2 - y1); if (!h) return '';
+  const u = (x2 - x1) / h, v = (y2 - y1) / h, bx = x2 - 15 * u, by = y2 - 15 * v;
+  return `<path d="M${x1} ${y1}L${bx} ${by}" style="stroke:${col}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${bx - 9 * v} ${by + 9 * u}L${bx + 9 * v} ${by - 9 * u}Z" style="fill:${col}"/>`;
+};
+function plane(o) {   // o: nx ny · seats dots grid ax ay org = เปิดชั้นไหนบ้าง · pts [{x,y,t,col,dx,dy}] · extra(X,Y) · tap = ชื่อเมธอด · lab = คำอ่านจอ
+  const { nx, ny } = o, X = v => PX + v * U, Y = v => PY + (ny - v) * U, W = X(nx) + 62, H = Y(0) + 62;
+  let s = '';
+  if (o.grid) s += `<path d="${Array.from({ length: nx }, (_, k) => `M${X(k + 1)} ${Y(0)}V${Y(ny)}`).join('') + Array.from({ length: ny }, (_, k) => `M${X(0)} ${Y(k + 1)}H${X(nx)}`).join('')}" style="stroke:var(--border)" stroke-width="2" fill="none"/>`;
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    if (o.seats) s += `<path d="M${X(i) - 14} ${Y(j) - 18}h28v24h-28z" style="fill:var(--card);stroke:var(--water-line)" stroke-width="2"/><rect x="${X(i) - 20}" y="${Y(j) + 5}" width="40" height="13" rx="4" style="fill:var(--water-line)"/>`;
+    if (o.dots) s += `<circle cx="${X(i)}" cy="${Y(j)}" r="4.5" style="fill:var(--water-line)"/>`;
+  }
+  if (o.ax || o.seats || o.dots) for (let i = 1; i <= nx; i++) s += txt(X(i), Y(0) + (o.ax ? 28 : 6), i, OR);
+  if (o.ay || o.seats || o.dots) for (let j = 1; j <= ny; j++) s += txt(X(0) - (o.ay ? 18 : 4), Y(j) + 8, j, BL);
+  if (o.ax) s += arrow(X(0) - 34, Y(0), X(nx) + 36, Y(0), 'var(--text)', 3) + txt(X(nx) + 49, Y(0) + 8, 'X', OR, 26);
+  if (o.ay) s += arrow(X(0), Y(0) + 34, X(0), Y(ny) - 34, 'var(--text)', 3) + txt(X(0) + 20, Y(ny) - 18, 'Y', BL, 26);
+  if (o.org) s += txt(X(0) - 17, Y(0) + 28, 'O', 'var(--text)', 24);
+  if (o.seats) s += `<rect x="${X(1) - 24}" y="${Y(0) + 24}" width="${(nx - 1) * U + 48}" height="26" rx="5" style="fill:var(--primary)"/>` + txt(X((nx + 1) / 2), Y(0) + 43, 'จอหนัง', 'var(--card)', 18);
+  if (o.extra) s += o.extra(X, Y);
+  (o.pts || []).forEach(p => {
+    if (o.seats) s += `<rect x="${X(p.x) - 23}" y="${Y(p.y) - 22}" width="46" height="44" rx="8" style="fill:${p.col}"/>` + txt(X(p.x), Y(p.y) + 7, p.t, 'var(--card)', 19);
+    else s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="9" style="fill:${p.col}"/>` + (p.t ? `<text x="${X(p.x) + (p.t.length > 3 && p.x > nx - 1 ? -13 : 13)}" y="${Y(p.y) - 12}" text-anchor="${p.t.length > 3 && p.x > nx - 1 ? 'end' : 'start'}" font-size="24" font-weight="700" style="fill:${p.col};paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round">${p.t}</text>` : '');
+  });
+  if (o.tap) for (const [x, y] of o.at || Array.from({ length: nx * ny }, (_, k) => [k % nx + 1, Math.floor(k / nx) + 1])) s += `<rect class="hit" x="${X(x) - 25}" y="${Y(y) - 25}" width="50" height="50" fill="transparent" onclick="O.${o.tap}(${x},${y})"/>`;
+  return `<svg class="pl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.lab || 'ระนาบ'}">${s}</svg>`;
+}
+const down = (x, y, col = OR, col2 = BL) => (X, Y) =>   // เส้นประลากจากจุดไปหาแกนทั้งสอง
+  `<path d="M${X(x)} ${Y(y)}V${Y(0)}" style="stroke:${col}" stroke-width="4" stroke-dasharray="9 7"/><path d="M${X(x)} ${Y(y)}H${X(0)}" style="stroke:${col2}" stroke-width="4" stroke-dasharray="9 7"/>` +
+  `<circle cx="${X(x)}" cy="${Y(0)}" r="6" style="fill:${col}"/><circle cx="${X(0)}" cy="${Y(y)}" r="6" style="fill:${col2}"/>`;
+
+/* ───────── คู่อันดับและการลงจุด (แผนที่ 13) ─────────
+   ตัวอย่างชุดเดียวกับชีตห้องเรียนคาบที่ 13 (ที่นั่ง 3, 2 · จุด (2, 4) · จุด A-E · น้ำส้มแก้วละ 20 บาท) โจทย์หนังสืออยู่ในชีตเท่านั้น
+   แกน: เลขสองตัวบอกตำแหน่งได้ ถ้าตกลงกันว่าเลขไหนมาก่อน → ผังที่นั่งกลายเป็นแกน X แกน Y → ลงจุด อ่านจุด → ใช้กับสองปริมาณ
+   คาบนี้มีเฉพาะจำนวนบวกกับศูนย์ จำนวนลบและจตุภาคอยู่คาบ 14 */
+const PLAN13 = { a: 3, b: 2, x: 2, y: 4, p: 20 };
+const READ = [['A', 1, 3], ['B', 4, 5], ['C', 6, 2], ['D', 0, 4], ['E', 3, 0]];
+const O = {
+  i: 0, nums: { ...PLAN13 }, draft: { ...PLAN13 }, who: {}, st: 0, sp: 0, pt: [2, 4], rd: '', all: false, cup: 0, sw: false,
+  scenes() {
+    const { a, b, x, y, p } = this.nums;
+    return [
+      { title: `นัดกันที่ที่นั่ง ${a}, ${b}`, init: () => { this.who = {}; this.meet(); },
+        html: `<div class="say">ต้นกับฟ้านัดกันไปดูหนัง ฟ้าส่งข้อความว่า <b>"เจอกันที่ที่นั่ง ${a}, ${b}"</b></div><div class="h-area"><div id="o-g1"></div><div>` +
+          `<div class="c-shop"><h3 class="cA">ต้น</h3><button class="btn" onclick="O.walk('a')">ดูว่าต้นไปไหน</button><div class="tell" id="o-wa"></div></div>` +
+          `<div class="c-shop" style="margin-top:14px"><h3 class="cB">ฟ้า</h3><button class="btn" onclick="O.walk('b')">ดูว่าฟ้าไปไหน</button><div class="tell" id="o-wb"></div></div></div></div>` +
+          qBox('Same numbers, different seats. Why?', 'ตัวเลขชุดเดียวกัน ทำไมได้คนละที่นั่ง',
+            `เพราะไม่ได้ตกลงกันว่าเลขไหนมาก่อน<span class="note">ต้นนับจากซ้ายไปขวาก่อน ฟ้านับแถวจากล่างขึ้นบนก่อน ไม่มีใครนับผิด แค่เริ่มนับคนละแบบ</span><span class="joke">หนังจบแล้ว ยังไม่ได้เจอกันเลย</span>`, 'o-a1') },
+      { title: 'ตกลงกันก่อน เรียกว่า คู่อันดับ', init: () => this.seat(a, b),
+        html: `<div class="say">ตกลงกันว่า <span class="cA">เลขตัวแรกนับจากซ้ายไปขวา</span> <span class="cB">เลขตัวที่สองนับจากล่างขึ้นบน</span><br>แตะที่นั่งเพื่อดูว่าเขียนอย่างไร</div><div class="h-area"><div id="o-g2"></div><div class="c-shop" id="o-t2"></div></div>` +
+          qBox(`Are (${a}, ${b}) and (${b}, ${a}) the same?`, `(${a}, ${b}) กับ (${b}, ${a}) เป็นคู่อันดับเดียวกันไหม`,
+            `ไม่ใช่ สลับที่แล้วได้คนละที่นั่ง<span class="note">(a, b) เรียกว่า คู่อันดับ (ordered pair) มี a เป็นสมาชิกตัวที่หนึ่ง b เป็นสมาชิกตัวที่สอง</span><span class="note">คู่อันดับเท่ากัน เมื่อตัวที่หนึ่งเท่ากัน และตัวที่สองเท่ากัน ถ้า (a, b) = (4, 7) แสดงว่า a = 4 และ b = 7</span>`, 'o-a2') },
+      { title: 'เปลี่ยนผังที่นั่งเป็นแกน', init: () => { this.st = 0; this.axes(); },
+        html: `<div class="say">ไม่ต้องมีเก้าอี้ก็บอกตำแหน่งได้ ใช้เส้นจำนวน 2 เส้นแทน</div><div class="h-area"><div id="o-g3"></div><div class="c-shop"><div class="c-price" id="o-t3"></div></div></div><div class="ops"><button class="btn" id="o-step" onclick="O.st++; O.axes()"></button></div>` +
+          qBox('What is the ordered pair for point O?', 'จุด O เขียนเป็นคู่อันดับอะไร',
+            `(0, 0) เรียกว่า จุดกำเนิด (origin)<span class="note">ยังไม่ได้เดินไปทางขวา และยังไม่ได้เดินขึ้น จึงเป็น 0 ทั้งคู่</span><span class="note">ผู้ริเริ่มแนวคิดนี้คือ เรอเน เดการ์ต (René Descartes) นักคณิตศาสตร์ชาวฝรั่งเศส <span class="hint">(ที่มา: หนังสือเรียนคณิตศาสตร์ ม.1 เล่ม 2 สสวท.)</span></span><span class="joke">มีเรื่องเล่ากันว่า เดการ์ตคิดได้ตอนนอนมองแมลงวันบนเพดาน แต่ไม่มีหลักฐานยืนยัน แมลงวันก็ไม่ได้ออกมาให้สัมภาษณ์</span>`, 'o-a3') },
+      { title: 'การลงจุด', init: () => this.plot(x, y),
+        html: `<div class="say">เริ่มที่ O ทุกครั้ง <span class="cA">เลขตัวแรกเดินไปทางขวา</span> <span class="cB">เลขตัวที่สองเดินขึ้น</span></div><div class="v-pick" id="o-pk"></div><div class="h-area"><div id="o-g4"></div><div class="c-shop"><div id="o-t4"></div></div></div><div class="ops"><button class="btn" id="o-go4" onclick="O.sp++; O.draw4()"></button></div>` +
+          qBox('Where are (5, 0) and (0, 3)?', '(5, 0) กับ (0, 3) อยู่ตรงไหน',
+            `(5, 0) อยู่บนแกน X ส่วน (0, 3) อยู่บนแกน Y<span class="note">เลข 0 แปลว่าไม่ต้องเดินในทิศนั้น เลขตัวที่สองเป็น 0 จึงไม่ได้ขึ้นจากแกน X</span><span class="note">จุดที่ได้เรียกว่า กราฟของคู่อันดับ คู่อันดับ 1 คู่ มีกราฟเป็นจุด 1 จุด</span>`, 'o-a4') },
+      { title: 'การอ่านพิกัดของจุด', init: () => { this.rd = ''; this.all = false; this.read(); },
+        html: `<div class="say">แตะจุดที่อยากอ่าน</div><div class="h-area"><div id="o-g5"></div><div class="c-shop"><div id="o-t5"></div></div></div>` +
+          qBox('How do we read the coordinates of a point?', 'อ่านพิกัดของจุดอย่างไร',
+            `มองลงไปที่แกน X ได้เลขตัวแรก แล้วมองไปที่แกน Y ได้เลขตัวที่สอง<span class="note">${READ.map(([n, u, v]) => `${n}(${u}, ${v})`).join(' &nbsp; ')}</span><span class="note">พิกัด (coordinates) คือคู่อันดับที่บอกตำแหน่งของจุด เขียนไว้หลังชื่อจุดได้เลย</span>`, 'o-a5') },
+      { title: 'คู่อันดับของสองปริมาณ', init: () => { this.cup = 0; this.sw = false; this.sell(); },
+        html: `<div class="say">แม่ของฟ้าขายน้ำส้มแก้วละ ${p} บาท<br>ให้ <span class="cA">ตัวที่หนึ่งเป็นจำนวนแก้ว</span> <span class="cB">ตัวที่สองเป็นราคา</span> แตะที่ตารางทีละช่อง</div><div id="o-g6"></div>` +
+          qBox(`Can we swap the numbers in (3, ${3 * p})?`, `สลับเลขใน (3, ${3 * p}) ได้ไหม`,
+            `ไม่ได้ ความหมายเปลี่ยน<span class="note">(3, ${3 * p}) คือ 3 แก้ว ${3 * p} บาท แต่ (${3 * p}, 3) คือ ${3 * p} แก้ว 3 บาท</span><span class="joke">ขายแบบหลัง แม่ของฟ้าปิดร้านตั้งแต่วันแรก</span>`, 'o-a6') }
+    ];
+  },
+  /* ฉาก 1 */
+  walk(w) { this.who[w] = true; this.meet(); },
+  meet() {
+    const { a, b } = this.nums, W = this.who, pts = [];
+    if (W.a) pts.push({ x: a, y: b, t: 'ต้น', col: OR });
+    if (W.b) pts.push({ x: b, y: a, t: 'ฟ้า', col: BL });
+    $('o-g1').innerHTML = plane({ nx: 5, ny: 5, seats: 1, pts, lab: 'ผังที่นั่งโรงหนัง 5 แถว แถวละ 5 ที่' });
+    $('o-wa').innerHTML = W.a ? `นับจากซ้ายไปขวา ${a}<br>แล้วนับจากล่างขึ้นบน ${b}` : '&nbsp;<br>&nbsp;';
+    $('o-wb').innerHTML = W.b ? `นับจากล่างขึ้นบน ${a}<br>แล้วนับจากซ้ายไปขวา ${b}` : '&nbsp;<br>&nbsp;';
+  },
+  /* ฉาก 2 */
+  seat(x, y) {
+    $('o-g2').innerHTML = plane({ nx: 5, ny: 5, seats: 1, pts: [{ x, y, t: '★', col: GR }], tap: 'seat', lab: `ผังที่นั่ง เลือกที่นั่ง (${x}, ${y})` });
+    $('o-t2').innerHTML = `<div class="big" style="margin:4px 0">${pr(x, y)}</div><div class="c-price"><span class="cA">จากซ้ายไปขวา ${x}</span><br><span class="cB">จากล่างขึ้นบน ${y}</span></div>`;
+  },
+  /* ฉาก 3 */
+  AX: [['เปลี่ยนเก้าอี้เป็นจุด', 'ผังที่นั่งเดิม'], ['ใส่เส้นจำนวนแนวนอน', 'ที่นั่ง 1 ที่ เหลือจุด 1 จุด'], ['ใส่เส้นจำนวนแนวตั้ง', '<span class="cA">แกน X</span><br>แกนนอน (horizontal axis)<br>แทนการนับจากซ้ายไปขวา'], ['ดูจุดที่แกนตัดกัน', '<span class="cB">แกน Y</span><br>แกนตั้ง (vertical axis)<br>แทนการนับจากล่างขึ้นบน'], ['', 'แกน X ตัดกับแกน Y เป็นมุมฉาก<br>ที่ 0 ของทั้งสองเส้น<br>เรียกจุดนี้ว่า O']],
+  axes() {
+    const { a, b } = this.nums, s = this.st;
+    $('o-g3').innerHTML = plane({ nx: 5, ny: 5, seats: s < 1, dots: s >= 1 && s < 4, grid: s >= 4, ax: s >= 2, ay: s >= 3, org: s >= 4, pts: [{ x: a, y: b, t: 'ต้น', col: OR }, { x: b, y: a, t: 'ฟ้า', col: BL }],
+      extra: s >= 4 ? (X, Y) => `<circle cx="${X(0)}" cy="${Y(0)}" r="10" style="fill:var(--ok)"/>` : null, lab: 'ผังที่นั่งเปลี่ยนเป็นแกน X และแกน Y' });
+    $('o-t3').innerHTML = this.AX[s][1];
+    const btn = $('o-step'); btn.disabled = s >= 4; btn.textContent = s >= 4 ? 'ครบแล้ว' : `ขั้นที่ ${s + 1} ${this.AX[s][0]}`;
+  },
+  /* ฉาก 4 */
+  plot(x, y) { this.pt = [x, y]; this.sp = 0; this.draw4(); },
+  draw4(two) {
+    const [x, y] = this.pt, s = this.sp, { x: x0, y: y0 } = this.nums, L = [[x0, y0], [y0, x0], [5, 0], [0, 3]].filter(([u, v], k, A) => A.findIndex(t => t[0] === u && t[1] === v) === k);
+    $('o-pk').innerHTML = L.map(([u, v]) => `<button class="btn${u === x && v === y && !two ? '' : ' ghost'}" onclick="O.plot(${u},${v})">(${u}, ${v})</button>`).join('');
+    $('o-g4').innerHTML = plane({ nx: 6, ny: 6, grid: 1, ax: 1, ay: 1, org: 1, lab: 'ลงจุดบนระนาบ',
+      extra: two ? null : (X, Y) => (s >= 1 && s < 4 ? `<circle cx="${X(0)}" cy="${Y(0)}" r="10" style="fill:var(--ok)"/>` : '') + (s >= 2 ? arrow(X(0), Y(0), X(x), Y(0), OR, 7) : '') + (s >= 3 ? arrow(X(x), Y(0), X(x), Y(y), BL, 7) : ''),
+      pts: two ? [{ x: 5, y: 0, t: '(5, 0)', col: OR }, { x: 0, y: 3, t: '(0, 3)', col: BL }] : s >= 4 ? [{ x, y, t: `(${x}, ${y})`, col: GR }] : [] });
+    const T = ['เริ่มที่จุด O', `<span class="cA">เลขตัวแรก ${x}</span> ${x ? `เดินไปทางขวา ${x} หน่วย` : 'ไม่ต้องเดินไปทางขวา'}`, `<span class="cB">เลขตัวที่สอง ${y}</span> ${y ? `เดินขึ้น ${y} หน่วย` : 'ไม่ต้องเดินขึ้น'}`, `ลงจุด แล้วเขียน (${x}, ${y}) กำกับ`];
+    $('o-t4').innerHTML = two ? `<div class="p-lines"><span class="cA">(5, 0) อยู่บนแกน X</span><br><span class="cB">(0, 3) อยู่บนแกน Y</span></div>` : `<div class="big" style="margin:0 0 8px">${pr(x, y)}</div><ol class="walk">${T.map((t, k) => `<li class="${s > k ? '' : 'off'}">${t}</li>`).join('')}</ol>`;
+    const b = $('o-go4'); b.disabled = !!two || s >= 4; b.textContent = two || s >= 4 ? 'ลงจุดแล้ว เลือกคู่อันดับอื่นได้' : 'เดินทีละขั้น';
+  },
+  /* ฉาก 5 */
+  tapRead(x, y) { this.rd = READ.find(r => r[1] === x && r[2] === y)[0]; this.read(); },
+  read() {
+    const c = READ.find(r => r[0] === this.rd);
+    $('o-g5').innerHTML = plane({ nx: 6, ny: 6, grid: 1, ax: 1, ay: 1, org: 1, extra: c ? down(c[1], c[2]) : null, tap: 'tapRead', at: READ.map(r => [r[1], r[2]]), lab: 'จุด A ถึง E บนระนาบ',
+      pts: READ.map(([n, x, y]) => ({ x, y, t: this.all ? `${n}(${x}, ${y})` : n, col: n === this.rd ? GR : 'var(--text)' })) });
+    $('o-t5').innerHTML = c ? `<div class="p-lines"><span class="cA">มองลงไปที่แกน X ได้ ${c[1]}</span><br><span class="cB">มองไปที่แกน Y ได้ ${c[2]}</span></div><div class="big" style="margin:10px 0 0">${c[0]}${pr(c[1], c[2])}</div>` : `<div class="p-lines">จุด A, B, C, D และ E<br>มีพิกัดเป็นอะไร</div>`;
+  },
+  /* ฉาก 6 */
+  sell(c = this.cup, sw = false) {
+    this.cup = c; this.sw = sw; const p = this.nums.p, N = [1, 2, 3, 4], on = k => k === c ? ' class="pickd"' : '';
+    $('o-g6').innerHTML = `<div class="p-scroll"><table class="p-tbl tap"><tr><th class="cA">จำนวน (แก้ว)</th>${N.map(k => `<td${on(k)} onclick="O.sell(${k})"><span class="cA">${k}</span></td>`).join('')}</tr><tr><th class="cB">ราคา (บาท)</th>${N.map(k => `<td${on(k)} onclick="O.sell(${k})"><span class="cB">${k * p}</span></td>`).join('')}</tr><tr><th>คู่อันดับ</th>${N.map(k => `<td${on(k)} onclick="O.sell(${k})">${k <= c ? pr(k, k * p) : '?'}</td>`).join('')}</tr></table></div>` +
+      `<div class="c-shop" style="margin-top:14px;min-height:150px">${c ? (sw ? `<div class="big" style="margin:0">${pr(c * p, c)}</div><div class="c-price">น้ำส้ม ${c * p} แก้ว ราคา ${c} บาท</div><button class="btn ghost" onclick="O.sell(${c})">สลับกลับ</button>` : `<div class="big" style="margin:0">${pr(c, c * p)}</div><div class="c-price">น้ำส้ม ${c} แก้ว ราคา ${c * p} บาท</div><button class="btn ghost" onclick="O.sell(${c}, true)">ลองสลับที่</button>`) : '<div class="c-price">แตะช่องในตาราง</div>'}</div>`;
+  },
+  onReveal(id) {
+    if (id === 'o-a1') { this.who = { a: true, b: true }; this.meet(); }
+    if (id === 'o-a3') { this.st = 4; this.axes(); }
+    if (id === 'o-a4') this.draw4(true);
+    if (id === 'o-a5') { this.all = true; this.read(); }
+    if (id === 'o-a6') this.sell(3, true);
+  },
+  build() {
+    this.list = this.scenes();
+    const { a, b, x, y } = this.nums;
+    $('o-dots').innerHTML = this.list.map((_, k) => `<button class="dot" onclick="O.go(${k})" title="ฉาก ${k + 1}"></button>`).join('');
+    $('o-sum').innerHTML =
+      `<b>คู่อันดับ</b> (a, b) ลำดับสำคัญ สลับที่แล้วความหมายเปลี่ยน เช่น (${a}, ${b}) ไม่เท่ากับ (${b}, ${a})<br>` +
+      `<b>แกน X</b> อยู่ในแนวนอน <b>แกน Y</b> อยู่ในแนวตั้ง ตัดกันที่ <b>จุดกำเนิด</b> O(0, 0)<br>` +
+      `<b>ลงจุด</b> เริ่มที่ O เลขตัวแรกไปทางขวา เลขตัวที่สองขึ้นบน<br>` +
+      `<b>อ่านจุด</b> มองลงไปที่แกน X ก่อน แล้วมองไปที่แกน Y<br>` +
+      `<b>จำสั้น ๆ</b> ขวาก่อน แล้วค่อยขึ้น`;
+    this.go(Math.min(this.i, this.list.length - 1));
+  },
+  go(k) {
+    if (k < 0 || k >= this.list.length) return;
+    this.i = k;
+    const sc = this.list[k];
+    $('o-title').textContent = `ฉาก ${k + 1} / ${this.list.length} · ${sc.title}`;
+    document.querySelectorAll('#o-dots .dot').forEach((d, j) => d.classList.toggle('on', j === k));
+    $('o-prev').disabled = k === 0;
+    $('o-next').disabled = k === this.list.length - 1;
+    $('o-body').innerHTML = sc.html;
+    sc.init();
+  },
+  LIM: { a: [1, 5, 1], b: [1, 5, 1], x: [0, 6, 1], y: [0, 6, 1], p: [5, 50, 5] },
+  editUI() {
+    const lab = { a: 'ที่นั่ง เลขตัวแรก', b: 'ที่นั่ง เลขตัวที่สอง', x: 'จุดที่ลง เลขตัวแรก', y: 'จุดที่ลง เลขตัวที่สอง', p: 'น้ำส้ม แก้วละ (บาท)' };
+    $('o-edit-grid').innerHTML = Object.keys(lab).map(f =>
+      `<div class="stp"><label>${lab[f]}</label><button onclick="O.bump('${f}',-1)">−</button><output id="o-n${f}">${this.draft[f]}</output><button onclick="O.bump('${f}',1)">+</button></div>`).join('');
+    this.check();
+  },
+  bump(f, s) {
+    const [lo, hi, d] = this.LIM[f], v = this.draft[f] + s * d; if (v < lo || v > hi) return;
+    this.draft[f] = v; $('o-n' + f).textContent = v; this.check();
+  },
+  check() {
+    const { a, b, x, y } = this.draft, same = a === b;
+    $('o-warn').textContent = same ? 'เลขที่นั่งสองตัวเท่ากัน ต้นกับฟ้าจะเจอกันพอดี เรื่องเลยไม่เกิด ลองเปลี่ยนให้ต่างกัน' : `ที่นั่ง ${a}, ${b} · จุด (${x}, ${y})`;
+    $('o-warn').style.color = same ? '' : 'var(--muted)';
+    $('o-apply').disabled = same;
+    return !same;
+  },
+  apply() { if (!this.check()) return; this.nums = { ...this.draft }; this.build(); },
+  reset() { this.draft = { ...PLAN13 }; this.nums = { ...PLAN13 }; this.i = 0; this.editUI(); this.build(); }
+};
+O.editUI();
+O.build();
+</script>
+<script id="pen-js">
+//  ═══ ปากกาสี (ขีดเขียนทับสื่อ) — tools/build_lessons.py ใส่ให้ทุกหน้าสื่อเป็นสคริปต์ id=pen-js (ห้ามแก้ในหน้า แก้ไฟล์นี้แล้วรันสคริปต์ใหม่) ═══
+// ปุ่มปากกามุมล่างขวา · คีย์ P เปิด/ปิด (ดูตำแหน่งปุ่ม ใช้ได้ทั้งแป้นไทย) · Esc ปิด · Ctrl+Z ย้อน
+// เส้นผูกกับกล่องที่เริ่มขีด (.card / section / main ที่ใกล้ที่สุด) → เลื่อนจอแล้วเส้นตามเนื้อหา, แท็บถูกซ่อน = เส้นซ่อน
+//   + ผูกกับฉากของ makeScenes ใน lesson_kit (host.dataset.scene) → เปลี่ยนฉาก เส้นซ่อน กลับมาฉากเดิมเส้นยังอยู่
+//   เส้นไม่ได้บันทึกถาวร (รีเฟรชหน้า = หาย) · ไม่พึ่งโค้ดของหน้า (ภาษาอ่านจาก <html lang>)
+// อุปกรณ์: เมาส์/ปากกา stylus ขีดได้ · นิ้วขีดได้จนกว่าจะเห็นปากกา stylus ครั้งแรก จากนั้นนิ้วกลับไปเลื่อนจอ/ลากของในฉาก (กันฝ่ามือ)
+// สีอ่านจาก --g-red/--g-blue/--g-green/--ink ทุกครั้งที่วาด → สลับโหมดมืดแล้วสีเปลี่ยนตาม
+(function () {
+  if (window.__penInk) return; window.__penInk = true;
+  const COLORS = [['red', '--g-red', '#D32F2F', 'แดง', 'Red'], ['blue', '--g-blue', '#1E66D0', 'น้ำเงิน', 'Blue'],
+    ['green', '--g-green', '#2E9E4F', 'เขียว', 'Green'], ['yellow', null, '#FFC400', 'เหลือง', 'Yellow'], ['ink', '--ink', '#000000', 'ดำ/ขาว', 'Black/White']];
+  const S = { on: false, tool: 'pen', color: 'red', strokes: [], hist: [], sawPen: false, cur: null, eraseDel: null, id: null, eatUntil: 0 };
+  const ICON = {
+    pen: '<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z"/><path d="M14.5 6.1l3.4 3.4"/></svg>',
+    hl: '<svg viewBox="0 0 24 24"><path d="M9 14l-3 3v3h6l1-1"/><path d="M9 14l7.5-9.5a2 2 0 0 1 2.9-.3l.4.4a2 2 0 0 1-.3 2.9L10 15z"/><path d="M14 20h6"/></svg>',
+    eraser: '<svg viewBox="0 0 24 24"><path d="M8.5 20H20"/><path d="M4.6 15.4l9.9-9.9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7.2z"/><path d="M9 11l5 5"/></svg>',
+    undo: '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    clear: '<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M5.5 7l1 13h11l1-13"/><path d="M9 7V4h6v3"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  const LBL = { pen: ['ปากกา (P)', 'Pen (P)'], hl: ['ปากกาเน้นข้อความ', 'Highlighter'], eraser: ['ยางลบ (ลบทีละเส้น)', 'Eraser (whole stroke)'],
+    undo: ['ย้อนกลับ (Ctrl+Z)', 'Undo (Ctrl+Z)'], clear: ['ล้างเส้นในหน้านี้', 'Clear this view'], close: ['ปิดปากกา (Esc)', 'Close pen (Esc)'] };
+  const isEn = () => document.documentElement.lang === 'en';
+  const L = k => LBL[k][isEn() ? 1 : 0];
+
+  let cv, ctx, bar, dpr = 1, W = 0, H = 0, queued = false;
+  const colorOf = c => { const d = COLORS.find(x => x[0] === c) || COLORS[0]; if (d[1]) { const v = getComputedStyle(document.documentElement).getPropertyValue(d[1]).trim(); if (v) return v; } return d[2]; };
+  const visible = s => s.anchor.isConnected && s.anchor.getClientRects().length > 0 && (!s.host || (s.host.isConnected && s.host.dataset.scene === s.scene));
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1; W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); paint();
+  }
+  function schedule() { if (queued || (!S.strokes.length && !S.cur)) return; queued = true; requestAnimationFrame(() => { queued = false; paint(); }); }
+  function strokePath(s, ox, oy, perSeg) {
+    const p = s.pts, n = p.length;
+    if (n === 1) { ctx.beginPath(); ctx.arc(ox + p[0][0], oy + p[0][1], s.w * (perSeg ? .4 + p[0][2] * 1.2 : 1) / 2, 0, Math.PI * 2); ctx.fill(); return; }
+    if (!perSeg) {
+      ctx.beginPath(); ctx.moveTo(ox + p[0][0], oy + p[0][1]);
+      for (let i = 1; i < n - 1; i++) ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + (p[i][0] + p[i + 1][0]) / 2, oy + (p[i][1] + p[i + 1][1]) / 2);
+      ctx.lineTo(ox + p[n - 1][0], oy + p[n - 1][1]); ctx.stroke(); return;
+    }
+    let sx = p[0][0], sy = p[0][1];
+    for (let i = 1; i < n; i++) {
+      const last = i === n - 1, ex = last ? p[i][0] : (p[i][0] + p[i + 1][0]) / 2, ey = last ? p[i][1] : (p[i][1] + p[i + 1][1]) / 2;
+      ctx.lineWidth = s.w * (.4 + p[i][2] * 1.2);
+      ctx.beginPath(); ctx.moveTo(ox + sx, oy + sy);
+      if (last) ctx.lineTo(ox + ex, oy + ey); else ctx.quadraticCurveTo(ox + p[i][0], oy + p[i][1], ox + ex, oy + ey);
+      ctx.stroke(); sx = ex; sy = ey;
+    }
+  }
+  function paint() {
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const rects = new Map();
+    for (const s of S.strokes) {
+      if (!s.pts.length || !visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const c = colorOf(s.color);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = c; ctx.fillStyle = c;
+      if (s.tool === 'hl') { ctx.globalAlpha = .32; ctx.lineWidth = s.w; strokePath(s, r.left, r.top, false); }
+      else strokePath(s, r.left, r.top, true);
+      ctx.restore();
+    }
+  }
+
+  // ── รับการขีด ──
+  const inBar = e => e.target && e.target.closest && e.target.closest('#penBar');
+  function claims(e) {
+    if (!S.on || inBar(e)) return false;
+    if (e.pointerType === 'pen') { if (!S.sawPen) { S.sawPen = true; syncMode(); } return true; }
+    if (e.pointerType === 'mouse') return e.button === 0;
+    return e.pointerType === 'touch' && !S.sawPen;
+  }
+  const swallow = e => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+  // ยางลบ: ลากผ่านเส้นไหน ลบทั้งเส้น — เช็คระยะจาก "แนวที่ลาก" (จุดก่อน→จุดนี้) ถึงทุกช่วงของเส้น ลากเร็วก็ไม่พลาด
+  const segDist = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+  let eLast = null;
+  function eraseAt(x, y) {
+    const from = eLast || [x, y], steps = Math.max(1, Math.ceil(Math.hypot(x - from[0], y - from[1]) / 6)), rects = new Map();
+    eLast = [x, y];
+    for (let i = S.strokes.length - 1; i >= 0; i--) {
+      const s = S.strokes[i]; if (!visible(s)) continue;
+      let r = rects.get(s.anchor); if (!r) { r = s.anchor.getBoundingClientRect(); rects.set(s.anchor, r); }
+      const pad = 10 + s.w / 2, p = s.pts;
+      let hit = false;
+      for (let k = 0; k <= steps && !hit; k++) {
+        const qx = from[0] + (x - from[0]) * k / steps - r.left, qy = from[1] + (y - from[1]) * k / steps - r.top;
+        for (let j = 0; j < p.length && !hit; j++) { const b = p[Math.min(j + 1, p.length - 1)]; hit = segDist(qx, qy, p[j][0], p[j][1], b[0], b[1]) < pad; }
+      }
+      if (hit) { S.strokes.splice(i, 1); S.eraseDel.push(s); }
+    }
+    paint();
+  }
+  function addPts(e) {
+    const s = S.cur, r = s.anchor.getBoundingClientRect();
+    const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of (co.length ? co : [e])) {
+      const x = ev.clientX - r.left, y = ev.clientY - r.top, last = s.pts[s.pts.length - 1];
+      if (last && Math.hypot(x - last[0], y - last[1]) < 1.2) continue;
+      s.pts.push([x, y, ev.pointerType === 'pen' && ev.pressure > 0 ? ev.pressure : .5]);
+    }
+  }
+  window.addEventListener('pointerdown', e => {
+    if (!claims(e) || S.id !== null) return;
+    swallow(e); S.id = e.pointerId;
+    if (S.tool === 'eraser') { S.eraseDel = []; eLast = null; eraseAt(e.clientX, e.clientY); return; }
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const anchor = (under && under.closest('.card, section, main')) || document.querySelector('main') || document.body;
+    const host = under && under.closest('[data-scene]');
+    S.cur = { anchor, host: host || null, scene: host ? host.dataset.scene : null, tool: S.tool, color: S.color, w: S.tool === 'hl' ? 20 : 3.6, pts: [] };
+    S.strokes.push(S.cur); addPts(e); paint();
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e);
+    if (S.cur) { addPts(e); schedule(); } else if (S.eraseDel) eraseAt(e.clientX, e.clientY);
+  }, true);
+  const end = e => {
+    if (e.pointerId !== S.id) return;
+    swallow(e); S.id = null; S.eatUntil = Date.now() + 250;
+    if (S.cur) { S.hist.push({ add: S.cur }); S.cur = null; }
+    if (S.eraseDel) { if (S.eraseDel.length) S.hist.push({ del: S.eraseDel }); S.eraseDel = null; }
+    paint();
+  };
+  window.addEventListener('pointerup', end, true);
+  window.addEventListener('pointercancel', end, true);
+  // ขีดเสร็จแล้วอย่าให้ "คลิก" หลุดไปกดปุ่ม/ชิปที่อยู่ใต้เส้น
+  window.addEventListener('click', e => { if (S.on && Date.now() < S.eatUntil && !inBar(e)) swallow(e); }, true);
+  // iPad: ปากกา Apple Pencil ลากแล้วจอเลื่อน → กันเฉพาะสัมผัสที่มาจากปากกา (นิ้วยังเลื่อนจอได้)
+  const isStylus = e => Array.prototype.some.call(e.touches, t => t.touchType === 'stylus');
+  window.addEventListener('touchstart', e => {
+    if (!S.on || inBar(e) || !isStylus(e)) return;
+    e.preventDefault(); if (!S.sawPen) { S.sawPen = true; syncMode(); }
+  }, { capture: true, passive: false });
+  window.addEventListener('touchmove', e => { if (S.on && isStylus(e)) e.preventDefault(); }, { capture: true, passive: false });
+
+  // ── ประวัติ ──
+  function undo() {
+    const h = S.hist.pop(); if (!h) return;
+    if (h.add) { const i = S.strokes.indexOf(h.add); if (i >= 0) S.strokes.splice(i, 1); }
+    if (h.del) S.strokes.push(...h.del);
+    paint();
+  }
+  function clearView() {
+    const del = S.strokes.filter(visible); if (!del.length) return;
+    S.strokes = S.strokes.filter(s => !del.includes(s)); S.hist.push({ del }); paint();
+  }
+
+  // ── แถบเครื่องมือ ──
+  function syncMode() {
+    const root = document.documentElement;
+    root.classList.toggle('pen-on', S.on);
+    root.classList.toggle('pen-finger', S.on && !S.sawPen);
+    root.classList.toggle('pen-erase', S.on && S.tool === 'eraser');
+    if (!bar) return;
+    bar.classList.toggle('open', S.on);
+    bar.querySelectorAll('.pen-sw').forEach(b => b.classList.toggle('sel', S.tool !== 'eraser' && b.dataset.c === S.color));
+    bar.querySelector('[data-t="hl"]').classList.toggle('sel', S.tool === 'hl');
+    bar.querySelector('[data-t="eraser"]').classList.toggle('sel', S.tool === 'eraser');
+    const m = bar.querySelector('.pen-main'); m.setAttribute('aria-pressed', S.on ? 'true' : 'false');
+    m.innerHTML = S.on ? ICON.close : ICON.pen;
+  }
+  function setOn(v) { S.on = v; if (!v) { S.id = null; S.cur = null; S.eraseDel = null; } syncMode(); relabel(); }
+  function relabel() {
+    if (!bar) return;
+    bar.querySelectorAll('[data-l]').forEach(b => { const k = b.dataset.l; const t = k === 'main' ? (S.on ? L('close') : L('pen')) : L(k); b.title = t; b.setAttribute('aria-label', t); });
+    bar.querySelectorAll('.pen-sw').forEach(b => { const d = COLORS.find(x => x[0] === b.dataset.c); const t = isEn() ? d[4] : d[3]; b.title = t; b.setAttribute('aria-label', t); });
+  }
+  function build() {
+    cv = document.createElement('canvas'); cv.id = 'penCanvas'; cv.setAttribute('aria-hidden', 'true');
+    ctx = cv.getContext('2d'); document.body.appendChild(cv);
+    bar = document.createElement('div'); bar.id = 'penBar'; bar.className = 'pen-bar';
+    bar.innerHTML = '<div class="pen-tools">'
+      + COLORS.map(c => `<button type="button" class="pen-sw pen-c-${c[0]}" data-c="${c[0]}"><span></span></button>`).join('')
+      + '<span class="pen-sep"></span>'
+      + `<button type="button" class="pen-btn" data-t="hl" data-l="hl">${ICON.hl}</button>`
+      + `<button type="button" class="pen-btn" data-t="eraser" data-l="eraser">${ICON.eraser}</button>`
+      + `<button type="button" class="pen-btn" data-a="undo" data-l="undo">${ICON.undo}</button>`
+      + `<button type="button" class="pen-btn" data-a="clear" data-l="clear">${ICON.clear}</button>`
+      + '</div>'
+      + `<button type="button" class="pen-main" data-l="main" aria-pressed="false">${ICON.pen}</button>`;
+    document.body.appendChild(bar);
+    // iPad + Apple Pencil: จิ้มด้วยปากกามักขยับนิดนึง → Safari ไม่ยิง "click" ให้ ปุ่มเลยกดไม่ติด (นิ้วกดได้ปกติ)
+    // → ปากกา stylus ให้ทำงานตอนยกปากกา (pointerup) บนปุ่มเดียวกับที่จิ้มลง แล้วกัน click ที่อาจตามมาไม่ให้กดซ้ำ
+    let penBtn = null, penTapAt = 0;
+    bar.addEventListener('pointerdown', e => { penBtn = e.pointerType === 'pen' ? e.target.closest('button') : null; });
+    bar.addEventListener('pointerup', e => {
+      if (e.pointerType !== 'pen' || !penBtn) return;
+      const b = penBtn; penBtn = null;
+      const r = b.getBoundingClientRect(), slop = 14;   // ยกปากกาเลยขอบปุ่มได้นิดหน่อย
+      if (e.clientX < r.left - slop || e.clientX > r.right + slop || e.clientY < r.top - slop || e.clientY > r.bottom + slop) return;
+      e.preventDefault(); penTapAt = Date.now(); act(b);
+    });
+    bar.addEventListener('pointercancel', () => { penBtn = null; });
+    bar.addEventListener('click', e => {
+      if (Date.now() - penTapAt < 700) return;
+      const b = e.target.closest('button'); if (b) act(b);
+    });
+    function act(b) {
+      if (b.classList.contains('pen-main')) { setOn(!S.on); return; }
+      if (b.dataset.c) { S.color = b.dataset.c; if (S.tool === 'eraser') S.tool = 'pen'; }
+      else if (b.dataset.t) S.tool = S.tool === b.dataset.t ? 'pen' : b.dataset.t;
+      else if (b.dataset.a === 'undo') undo();
+      else if (b.dataset.a === 'clear') clearView();
+      syncMode();
+    }
+    resize(); syncMode(); relabel();
+    window.addEventListener('resize', resize);
+    window.addEventListener('scroll', schedule, true);
+    window.addEventListener('themechange', () => paint());
+    new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'data-scene', 'data-theme', 'style'] });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(schedule).observe(document.body);
+    new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (typing) return;
+    if (e.code === 'KeyP' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setOn(!S.on); }
+    else if (e.key === 'Escape' && S.on) setOn(false);
+    else if (S.on && (e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { e.preventDefault(); undo(); }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+//  ═══ END ปากกาสี ═══
+</script>
+<script id="theme-js">
+// ── ปุ่มสลับโหมดสว่าง/มืด (สร้างโดย tools/build_lessons.py) — จำค่าไว้ใน localStorage 'siteTheme' ──
+// สื่อที่วาดด้วย canvas หรือเก็บสีไว้ในตัวแปร ให้ฟัง window 'themechange' แล้ววาดใหม่
+function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function syncThemeButton() {
+  const b = document.getElementById('themeToggle');
+  if (!b) return;
+  const dark = currentTheme() === 'dark';
+  b.innerHTML = dark ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+  const en = document.documentElement.lang === 'en';
+  b.title = dark ? (en ? 'Switch to light mode' : 'เปลี่ยนเป็นโหมดสว่าง') : (en ? 'Switch to dark mode' : 'เปลี่ยนเป็นโหมดมืด');
+  b.setAttribute('aria-label', b.title);
+}
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('siteTheme', next); } catch (e) {}
+  syncThemeButton();
+  window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+}
+// ── ตัวปรับสีโหมดมืดตอนรัน: สีที่ JS เขียนตรงๆ ลงกราฟ SVG (fill/stroke) หรือ style="" ──
+// โหมดมืด: สีเข้ม → สว่าง (คงเฉดเดิม), พื้นอ่อน → เข้ม, สีสดกลางๆ คงไว้ — กลับโหมดสว่างจะคืนค่าเดิม
+(function () {
+  function parse(c) {
+    c = String(c).trim().toLowerCase();
+    if (c === 'white') c = '#ffffff'; else if (c === 'black') c = '#000000';
+    let m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+    if (m) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255, 1]; }
+    m = c.match(/^rgba?\(([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+    m = c.match(/^color\(srgb ([^)]+)\)$/);
+    if (m) { const p = m[1].split(/[ /]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    return null;
+  }
+  function toHsl(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+  function hue(p, q, t) { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return p + (q - p) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6; return p; }
+  function toRgb(h, s, l) { if (!s) return [l, l, l]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [hue(p, q, h + 1 / 3), hue(p, q, h), hue(p, q, h - 1 / 3)]; }
+  function fmt(rgb, a) { const v = rgb.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255)); return a < 1 ? 'rgba(' + v.join(',') + ',' + a + ')' : '#' + v.map(x => x.toString(16).padStart(2, '0')).join(''); }
+  // role: 'fg' ตัวหนังสือ, 'bg' พื้น, 'shape' พื้นของรูปใน SVG, 'stroke' เส้นใน SVG
+  function remap(c, role) {
+    const p = parse(c); if (!p) return null;
+    const hsl = toHsl(p[0], p[1], p[2]), h = hsl[0], s = hsl[1], l = hsl[2];
+    if (role === 'fg' && l >= .6) return null;
+    if ((role === 'fg' && l < .6) || ((role === 'shape' || role === 'stroke') && l < .5)) { return fmt(toRgb(h, Math.min(s, .85), .9 - l * .35), p[3]); }
+    if (role === 'stroke') { if (l <= .82) return null; return l > .97 && s < .1 ? 'var(--card)' : fmt(toRgb(h, Math.min(s, .3), .2 + (1 - l) * .5), p[3]); }
+    if (l <= .72) return null;
+    if (p[3] < 1) return fmt(toRgb(h, Math.min(s, .6), .55), p[3]);
+    return fmt(toRgb(h, Math.min(s, .45), .09 + (1 - l) * .55), 1);
+  }
+  const SKIP = 'header, header *, .lesson-cover, .lesson-cover *';
+  function adapt() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    for (const el of document.querySelectorAll('svg [fill], svg [stroke]')) {
+      if (el.matches(SKIP)) continue;
+      for (const prop of ['fill', 'stroke']) {
+        const flag = 'data-dk-' + prop;
+        if (!dark) { if (el.hasAttribute(flag)) { el.style.removeProperty(prop); el.removeAttribute(flag); } continue; }
+        const v = el.getAttribute(prop);
+        if (!v || v.includes('var(')) continue;
+        const tag = el.tagName.toLowerCase();
+        const role = prop === 'stroke' ? 'stroke' : (tag === 'text' || tag === 'tspan') ? 'fg' : 'shape';
+        const m = remap(v, role);
+        if (m && el.style.getPropertyValue(prop) !== m) { el.style.setProperty(prop, m); el.setAttribute(flag, ''); }
+      }
+    }
+    for (const el of document.querySelectorAll('body [style]')) {
+      if (el.matches(SKIP) || el.closest('svg')) continue;
+      if (!dark) { if (el.hasAttribute('data-dk-style')) { el.style.cssText = el.getAttribute('data-dk-style'); el.removeAttribute('data-dk-style'); } continue; }
+      if (el.hasAttribute('data-dk-style')) continue;
+      const st = el.style, orig = st.cssText;
+      let changed = false;
+      const bgKept = st.backgroundColor && !remap(st.backgroundColor, 'bg');
+      for (const pr of [['background-color', 'bg'], ['color', 'fg'], ['border-color', 'stroke']]) {
+        const v = st.getPropertyValue(pr[0]);
+        if (!v || v.includes('var(') || (pr[1] === 'fg' && bgKept)) continue;
+        let m = remap(v, pr[1]);
+        // แถบสีเล็กๆ (ตัวอย่างสีในคำอธิบายกราฟ) ที่เป็นสีเข้ม → ทำแบบเส้น: ยกให้สว่าง
+        if (!m && pr[1] === 'bg' && el.offsetWidth * el.offsetHeight < 1500) m = remap(v, 'stroke');
+        if (m) { st.setProperty(pr[0], m); changed = true; }
+      }
+      if (changed) el.setAttribute('data-dk-style', orig);
+    }
+    clearTimeout(fcTimer);
+    fcTimer = setTimeout(() => { mo.disconnect(); fixContrast(); watch(); }, 300);
+  }
+  let fcTimer = 0;
+  function rgbOf(c) { const p = parse(c); return p ? p : null; }
+  function lum(p) { const f = v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(p[0]) + .7152 * f(p[1]) + .0722 * f(p[2]); }
+  function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function bgBehind(el) {
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage !== 'none') return null;
+      const c = rgbOf(cs.backgroundColor);
+      if (!c) return null;
+      if (c[3] >= .9) return c;
+    }
+    return rgbOf(getComputedStyle(document.body).backgroundColor);
+  }
+  function readable(fg, bg) {
+    const hsl = toHsl(fg[0], fg[1], fg[2]), darker = lum(bg) > .4;
+    for (let l = hsl[2], i = 0; i < 25; i++) {
+      l = darker ? l - .035 : l + .035;
+      if (l < .05 || l > .97) break;
+      const c = toRgb(hsl[0], Math.min(hsl[1], .9), l);
+      if (contrast([c[0], c[1], c[2], 1], bg) >= 3.6) return fmt(c, 1);
+    }
+    return darker ? '#121212' : '#ffffff';
+  }
+  function fixContrast() {
+    for (const el of document.querySelectorAll('[data-dk-c]')) { el.style.color = el.getAttribute('data-dk-c'); el.removeAttribute('data-dk-c'); }
+    for (const el of document.querySelectorAll('body *')) {
+      if (el.closest('svg, header, script, style')) continue;
+      let own = false;
+      for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { own = true; break; }
+      if (!own) continue;
+      const fg = rgbOf(getComputedStyle(el).color), bg = bgBehind(el);
+      if (!fg || !bg || fg[3] < .5) continue;
+      if (contrast(fg, bg) >= 3) continue;
+      el.setAttribute('data-dk-c', el.style.color || '');
+      el.style.color = readable(fg, bg);
+    }
+    // ตัวเลขแกน/ป้ายสีเทากลางๆ ในกราฟ (#94A3B8 บนพื้นขาว) — ปรับเฉพาะสีเทา ไม่แตะตัวหนังสือขาวบนป้ายสี
+    for (const el of document.querySelectorAll('[data-dk-sf]')) { el.style.fill = el.getAttribute('data-dk-sf'); el.removeAttribute('data-dk-sf'); }
+    for (const el of document.querySelectorAll('svg text')) {
+      if (el.closest('header, .lesson-cover')) continue;
+      const fg = rgbOf(getComputedStyle(el).fill);
+      if (!fg) continue;
+      const hsl = toHsl(fg[0], fg[1], fg[2]);
+      if (hsl[1] > .3 || hsl[2] < .3 || hsl[2] > .8) continue;
+      const bg = bgBehind(el.ownerSVGElement || el);
+      if (!bg || contrast(fg, bg) >= 3.2) continue;
+      el.setAttribute('data-dk-sf', el.style.fill || '');
+      el.style.fill = readable(fg, bg);
+    }
+  }
+  let queued = false;
+  const mo = new MutationObserver(schedule);
+  function watch() { mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['fill', 'stroke', 'style'] }); }
+  function schedule() { if (queued) return; queued = true; setTimeout(() => { queued = false; mo.disconnect(); adapt(); watch(); }, 30); }
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  watch(); schedule();
+})();
+syncThemeButton();
+new MutationObserver(syncThemeButton).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+// แถบแท็บบนจอแคบเลื่อนซ้าย-ขวาได้: กดแท็บแล้วเลื่อนปุ่มนั้นมาให้เห็นทั้งปุ่ม
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('nav .tab-btn');
+  if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
